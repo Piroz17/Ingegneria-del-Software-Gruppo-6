@@ -11,12 +11,12 @@ import java.util.Objects;
  * @author Simone
  */
 public class Docente {
+
     // Docente è composto da email, nome, cognome ed un ID registrato come Hash.
     private String email;
     private String nome;
     private String cognome;
-    private int ID;
-    private final String AUTH_mail = "@docente.unisa.it";
+    private int id;
     
     /**
      *
@@ -34,7 +34,7 @@ public class Docente {
         }
         this.nome = nome;
         this.cognome = cognome;
-        this.ID = hashCode();
+        this.id = hashCode();
     }
     
     // Metodi per ottenere dati
@@ -64,7 +64,7 @@ public class Docente {
     
     public void modifyDocente() {
         // DA FINIRE
-        this.ID = hashCode();
+        this.id = hashCode();
     }
     
     @Override
