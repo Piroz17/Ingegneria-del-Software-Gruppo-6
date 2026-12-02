@@ -16,11 +16,11 @@ public class Aula {
     
     private Map<String, Prenotazione> prenotazioni;
     private static int sharedID = 0;
-    private final int ID;
-    private final String edificio;
-    private final String nome;
-    private final int capacity;
-    private final int floor;
+    private int ID;
+    private String edificio;
+    private String nome;
+    private int capacity;
+    private int floor;
     
     public Aula(String nome, String edificio, int floor, int capacity) {
         this.nome = nome;
@@ -33,7 +33,7 @@ public class Aula {
         sharedID = sharedID + 1;
     }
     
-    // Adoro le funzioni get
+    // Metodi Get
     public String getNome() {
         return this.nome;
     }
@@ -48,6 +48,17 @@ public class Aula {
     }
     public int getID() {
         return this.ID;
+    }
+    
+    // Metodi di Modifica
+    public void modifyName(String nome) {
+        this.nome = nome;
+    }
+    public void modifyEdificio(String edificio) {
+        this.edificio = edificio;
+    }
+    public void modifyFloor(int n) {
+        this.floor = n;
     }
     
     public void aggiungiPrenotazione(Prenotazione p) {
