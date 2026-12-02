@@ -14,13 +14,13 @@ public class Docente {
     private final String email;
     private final String nome;
     private final String cognome;
-    private final int hash;
+    private final int id;
     
     public Docente(String email, String nome, String cognome) {
         this.email = email;
         this.nome = nome;
         this.cognome = cognome;
-        this.hash = hashCode();
+        this.id = hashCode();
     }
     
     public String getEmail() {
