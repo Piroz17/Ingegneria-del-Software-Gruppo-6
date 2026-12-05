@@ -42,7 +42,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @pre capienza > 0
      */
     public Aula(String id, String nome, String edificio, int piano, int capienza) {
-       
+        throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
@@ -50,7 +50,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @return Il nome dell'aula.
      */
     public String getNome() {
-      
+      throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
@@ -58,7 +58,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @return Il nome o codice dell'edificio.
      */
     public String getEdificio() {
-       
+       throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
@@ -66,7 +66,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @return Il numero del piano.
      */
     public int getPiano() {
-       
+       throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
@@ -74,7 +74,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @return Il numero massimo di posti disponibili.
      */
     public int getCapienza() {
-        
+        throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
@@ -82,7 +82,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @return L'identificativo dell'aula.
      */
     public String getId() {
-        
+        throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
@@ -90,7 +90,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @param nome Il nuovo nome dell'aula (non nullo).
      */
     public void setNome(String nome) {
-        
+        throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
@@ -99,7 +99,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @pre capienza > 0
      */
     public void setCapienza(int capienza) {
-        
+        throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
@@ -114,7 +114,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      */
     @Override
     public int compareTo(Aula altra) {
-       
+       throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
@@ -127,7 +127,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      */
     @Override
     public boolean equals(Object o) {
-     
+        throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
@@ -136,7 +136,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      */
     @Override
     public int hashCode() {
-   
+        throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
@@ -145,6 +145,6 @@ public class Aula implements Comparable<Aula>, Serializable {
      */
     @Override
     public String toString() {
-        
+        throw new UnsupportedOperationException("Da implementare");
     }
 }
