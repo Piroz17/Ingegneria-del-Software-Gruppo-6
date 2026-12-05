@@ -1,4 +1,8 @@
 ﻿target/
 .DS_Store
 /Progetto_Netbeans/applicazione_in_javafx/nbproject/private/
+<<<<<<< HEAD
+.vscode/
+=======
 /target/
+>>>>>>> b19fec59c67108d84d924e6e2efea8c33cd1781f
