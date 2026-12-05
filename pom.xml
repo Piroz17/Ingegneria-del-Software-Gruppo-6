@@ -54,7 +54,7 @@
         <version>0.0.8</version>
         <configuration>
           <!-- Cambia con il nome completo della vostra classe principale -->
-          <mainClass>it.unisa.ids.App</mainClass>
+          <mainClass>it.unisa.ids</mainClass>
         </configuration>
       </plugin>
     </plugins>

@@ -1,0 +1,150 @@
+/**
+ * @file Aula.java
+ * @brief Rappresenta un'aula universitaria gestita dal sistema di prenotazione.
+ */
+package it.unisa.ids.logic;
+
+import java.io.Serializable;
+
+/**
+ * @class Aula
+ * @brief Entità che modella un'aula del dipartimento.
+ *
+ * Ogni aula è identificata univocamente dal proprio codice (@ref id) e può essere
+ * confrontata con altre aule per edificio (ordine alfabetico) e capienza crescente.
+ * Implementa @c Serializable per consentire la persistenza su file dell'archivio.
+ */
+public class Aula implements Comparable<Aula>, Serializable {
+
+    /** Codice identificativo univoco dell'aula (non nullo). */
+    private String id;
+
+    /** Edificio in cui si trova l'aula (non nullo). */
+    private String edificio;
+
+    /** Nome dell'aula (non nullo). */
+    private String nome;
+
+    /** Capienza massima dell'aula (strettamente maggiore di 0). */
+    private int capienza;
+
+    /** Piano in cui si trova l'aula. */
+    private int piano;
+
+    /**
+     * @brief Costruisce una nuova istanza di Aula.
+     *
+     * @param id       Codice identificativo univoco dell'aula (non nullo e non vuoto).
+     * @param nome     Nome dell'aula (non nullo).
+     * @param edificio Edificio in cui è situata l'aula (non nullo).
+     * @param piano    Piano dell'edificio in cui si trova l'aula.
+     * @param capienza Capienza dell'aula.
+     * @pre capienza > 0
+     */
+    public Aula(String id, String nome, String edificio, int piano, int capienza) {
+       
+    }
+
+    /**
+     * @brief Restituisce il nome dell'aula.
+     * @return Il nome dell'aula.
+     */
+    public String getNome() {
+      
+    }
+
+    /**
+     * @brief Restituisce l'edificio in cui si trova l'aula.
+     * @return Il nome o codice dell'edificio.
+     */
+    public String getEdificio() {
+       
+    }
+
+    /**
+     * @brief Restituisce il piano in cui si trova l'aula.
+     * @return Il numero del piano.
+     */
+    public int getPiano() {
+       
+    }
+
+    /**
+     * @brief Restituisce la capienza dell'aula.
+     * @return Il numero massimo di posti disponibili.
+     */
+    public int getCapienza() {
+        
+    }
+
+    /**
+     * @brief Restituisce il codice identificativo univoco dell'aula.
+     * @return L'identificativo dell'aula.
+     */
+    public String getId() {
+        
+    }
+
+    /**
+     * @brief Modifica il nome dell'aula.
+     * @param nome Il nuovo nome dell'aula (non nullo).
+     */
+    public void setNome(String nome) {
+        
+    }
+
+    /**
+     * @brief Modifica la capienza dell'aula.
+     * @param capienza La nuova capienza dell'aula.
+     * @pre capienza > 0
+     */
+    public void setCapienza(int capienza) {
+        
+    }
+
+    /**
+     * @brief Confronta questa aula con un'altra.
+     *
+     * L'ordinamento avviene prima per edificio in ordine alfabetico crescente,
+     * poi per capienza in ordine crescente.
+     *
+     * @param altra L'aula con cui effettuare il confronto.
+     * @return Un valore negativo, zero o positivo se questa aula precede,
+     *         è equivalente o segue @p altra.
+     */
+    @Override
+    public int compareTo(Aula altra) {
+       
+    }
+
+    /**
+     * @brief Verifica l'uguaglianza tra questa aula e un altro oggetto.
+     *
+     * Due aule sono considerate uguali se hanno lo stesso codice identificativo (@ref id).
+     *
+     * @param o L'oggetto da confrontare.
+     * @return @c true se i due oggetti rappresentano la stessa aula, @c false altrimenti.
+     */
+    @Override
+    public boolean equals(Object o) {
+     
+    }
+
+    /**
+     * @brief Calcola il codice hash dell'aula basato sul suo codice identificativo.
+     * @return Il valore hash dell'aula.
+     */
+    @Override
+    public int hashCode() {
+   
+    }
+
+    /**
+     * @brief Restituisce una rappresentazione testuale dell'aula.
+     * @return Stringa descrittiva contenente i dati dell'aula.
+     */
+    @Override
+    public String toString() {
+        
+    }
+}
