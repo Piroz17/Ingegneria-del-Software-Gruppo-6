@@ -1,0 +1,106 @@
+/**
+ * @file ElencoAule.java
+ * @brief Gestisce la collezione delle aule universitarie registrate nel sistema.
+ */
+package it.unisa.ids.logic;
+
+import java.io.Serializable;
+import java.util.Iterator;
+import java.util.List;
+
+/**
+ * @class ElencoAule
+ * @brief Contenitore e gestore dell'elenco delle aule del dipartimento.
+ *
+ * Consente di inserire, modificare, cercare e visualizzare le aule registrate.
+ * La rimozione ha visibilità di package affinché possa essere invocata solo da
+ * @ref Archivio, garantendo la cancellazione contestuale delle prenotazioni associate.
+ * Implementa @c Iterable<Aula> per consentire l'iterazione diretta sulle aule e
+ * @c Serializable per la persistenza su file.
+ */
+public class ElencoAule implements Iterable<Aula>, Serializable {
+
+    /** Lista delle aule registrate nel sistema. */
+    private List<Aula> aule;
+
+    /**
+     * @brief Costruisce un nuovo elenco aule vuoto.
+     */
+    public ElencoAule() {
+    }
+
+    /**
+     * @brief Inserisce una nuova aula nell'elenco.
+     *
+     * @param a L'aula da registrare.
+     * @return @c true se l'inserimento va a buon fine, @c false se esiste già
+     *         un'aula con lo stesso codice identificativo.
+     */
+    public boolean inserisciAula(Aula a) {
+        return false;
+    }
+
+    /**
+     * @brief Modifica il nome e la capienza di un'aula esistente.
+     *
+     * Individua l'aula tramite il codice identificativo e ne aggiorna nome e capienza
+     * tramite i setter, mantenendo intatti i collegamenti con le prenotazioni esistenti.
+     *
+     * @param codice        Il codice identificativo dell'aula da modificare.
+     * @param nuovoNome     Il nuovo nome dell'aula.
+     * @param nuovaCapienza La nuova capienza dell'aula (deve essere maggiore di 0).
+     * @return @c true se la modifica riesce, @c false se l'aula non esiste.
+     */
+    public boolean modificaAula(String codice, String nuovoNome, int nuovaCapienza) {
+        return false;
+    }
+
+    /**
+     * @brief Elimina l'aula associata al codice identificativo specificato.
+     *
+     * Metodo con visibilità di package: viene invocato esclusivamente da
+     * @ref Archivio::rimuoviAula per evitare di rimuovere un'aula senza
+     * eliminare le prenotazioni associate.
+     *
+     * @param codice Il codice identificativo dell'aula da eliminare.
+     * @return @c true se l'aula è stata trovata ed eliminata, @c false altrimenti.
+     */
+    boolean eliminaAula(String codice) {
+        return false;
+    }
+
+    /**
+     * @brief Cerca le aule che soddisfano i criteri di filtro specificati.
+     *
+     * I risultati vengono restituiti ordinati in ordine alfabetico crescente per
+     * edificio e, a parità di edificio, per capienza crescente.
+     *
+     * @param codice         Codice identificativo dell'aula da cercare.
+     * @param nome           Nome dell'aula da cercare.
+     * @param edificio       Edificio in cui si trova l'aula.
+     * @param capienzaMinima Capienza minima richiesta per l'aula.
+     * @return La lista delle aule corrispondenti ai criteri di ricerca, ordinata per edificio e capienza.
+     */
+    public List<Aula> cercaAule(String codice, String nome, String edificio, int capienzaMinima) {
+        return aule;
+    }
+
+    /**
+     * @brief Restituisce tutte le aule registrate nell'elenco.
+     *
+     * @return La lista completa delle aule.
+     */
+    public List<Aula> getTutteLeAule() {
+        return aule;
+    }
+
+    /**
+     * @brief Restituisce un iteratore per scorrere le aule presenti nell'elenco.
+     *
+     * @return Un @c Iterator sugli oggetti @ref Aula contenuti nella lista.
+     */
+    @Override
+    public Iterator<Aula> iterator() {
+        return null;
+    }
+}
