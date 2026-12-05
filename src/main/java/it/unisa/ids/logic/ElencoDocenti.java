@@ -1,0 +1,94 @@
+/**
+ * @file ElencoDocenti.java
+ * @brief Gestisce la collezione dei docenti registrati nel sistema.
+ */
+package it.unisa.ids.logic;
+
+import java.io.Serializable;
+import java.util.List;
+
+/**
+ * @class ElencoDocenti
+ * @brief Contenitore e gestore dell'elenco dei docenti.
+ *
+ * Permette di inserire, modificare, cercare e visualizzare i docenti registrati.
+ * L'eliminazione ha visibilità di package affinché possa essere invocata solo da
+ * @ref Archivio, garantendo la rimozione contestuale delle prenotazioni associate.
+ * Implementa @c Serializable per consentire la persistenza su file.
+ */
+public class ElencoDocenti implements Serializable {
+
+    /** Lista dei docenti registrati nel sistema. */
+    private List<Docente> docenti;
+
+    /**
+     * @brief Costruisce un nuovo elenco docenti vuoto.
+     */
+    public ElencoDocenti() {
+    }
+
+    /**
+     * @brief Elimina il docente associato all'email specificata.
+     *
+     * Metodo con visibilità di package: viene invocato esclusivamente da
+     * @ref Archivio::rimuoviDocente per evitare di rimuovere un docente senza
+     * eliminare le sue prenotazioni.
+     *
+     * @param mail L'email istituzionale del docente da eliminare.
+     * @return @c true se il docente è stato trovato ed eliminato, @c false altrimenti.
+     */
+    boolean eliminaDocente(String mail) {
+        return false;
+    }
+
+    /**
+     * @brief Inserisce un nuovo docente nell'elenco.
+     *
+     * @param docente Il docente da registrare.
+     * @return @c true se l'inserimento va a buon fine, @c false se esiste già un docente
+     *         con la stessa email.
+     */
+    public boolean inserisciDocente(Docente docente) {
+        return false;
+    }
+
+    /**
+     * @brief Cerca i docenti il cui cognome o la cui email contiene il testo indicato.
+     *
+     * I risultati vengono restituiti in ordine alfabetico crescente per cognome e nome.
+     *
+     * @param testo La stringa di ricerca da confrontare con cognome ed email.
+     * @return La lista dei docenti corrispondenti al criterio di ricerca, ordinata.
+     */
+    public List<Docente> cercaDocente(String testo) {
+        return docenti;
+    }
+
+    /**
+     * @brief Modifica i dati anagrafici e/o l'email di un docente esistente.
+     *
+     * Individua il docente tramite l'email attuale e ne aggiorna i dati tramite i setter,
+     * mantenendo intatti i collegamenti con le sue prenotazioni.
+     *
+     * @param email        L'email attuale del docente da modificare.
+     * @param nuovoNome    Il nuovo nome del docente.
+     * @param nuovoCognome Il nuovo cognome del docente.
+     * @param nuovaEmail   La nuova email istituzionale del docente.
+     * @return @c true se la modifica riesce, @c false se il docente non esiste o se
+     *         @p nuovaEmail è già associata a un altro docente.
+     * @throws EmailNonValidaException Se @p nuovaEmail non termina con "@unisa.it".
+     */
+    public boolean modificaDocente(String email, String nuovoNome, String nuovoCognome,
+                                   String nuovaEmail) throws EmailNonValidaException {
+        return false;
+    }
+
+    /**
+     * @brief Restituisce tutti i docenti registrati nell'elenco.
+     *
+     * @return La lista completa dei docenti ordinati in ordine alfabetico per cognome e nome.
+     */
+    public List<Docente> getTuttiIDocenti() {
+        return docenti;
+    }
+}
