@@ -1,0 +1,141 @@
+/**
+ * @file Docente.java
+ * @brief Rappresenta un docente universitario gestito dal sistema di prenotazione.
+ */
+package it.unisa.ids.logic;
+
+import java.io.Serializable;
+
+/**
+ * @class Docente
+ * @brief Entità che modella un docente del dipartimento.
+ *
+ * Ogni docente è identificato univocamente dalla propria email istituzionale (@ref email)
+ * che deve terminare con "@unisa.it". Può essere confrontato con altri docenti in ordine
+ * alfabetico per cognome e nome. Implementa @c Serializable per la persistenza su file.
+ */
+public class Docente implements Comparable<Docente>, Serializable {
+
+    /** Email istituzionale univoca del docente (non nulla, termina con "@unisa.it"). */
+    private String email;
+
+    /** Nome del docente (non nullo). */
+    private String nome;
+
+    /** Cognome del docente (non nullo). */
+    private String cognome;
+
+    /**
+     * @brief Costruisce una nuova istanza di Docente.
+     *
+     * @param email   Email istituzionale del docente (deve terminare con "@unisa.it").
+     * @param nome    Nome del docente (non nullo).
+     * @param cognome Cognome del docente (non nullo).
+     * @throws EmailNonValidaException Se l'email fornita non termina con "@unisa.it".
+     */
+    public Docente(String email, String nome, String cognome) throws EmailNonValidaException {
+    }
+
+    /**
+     * @brief Restituisce l'email istituzionale del docente.
+     * @return L'email del docente.
+     */
+    public String getEmail() {
+        return email;
+    }
+
+    /**
+     * @brief Restituisce il nome del docente.
+     * @return Il nome del docente.
+     */
+    public String getNome() {
+        return nome;
+    }
+
+    /**
+     * @brief Restituisce il cognome del docente.
+     * @return Il cognome del docente.
+     */
+    public String getCognome() {
+        return cognome;
+    }
+
+    /**
+     * @brief Modifica il nome del docente.
+     * @param nome Il nuovo nome del docente (non nullo).
+     */
+    public void setNome(String nome) {
+    }
+
+    /**
+     * @brief Modifica il cognome del docente.
+     * @param cognome Il nuovo cognome del docente (non nullo).
+     */
+    public void setCognome(String cognome) {
+    }
+
+    /**
+     * @brief Modifica l'email istituzionale del docente.
+     *
+     * @param email La nuova email del docente (deve terminare con "@unisa.it").
+     * @throws EmailNonValidaException Se la nuova email non termina con "@unisa.it".
+     */
+    public void setEmail(String email) throws EmailNonValidaException {
+    }
+
+    /**
+     * @brief Verifica che l'email appartenga al dominio istituzionale dell'università.
+     *
+     * @param email L'indirizzo email da validare.
+     * @return @c true se l'email termina con "@unisa.it", @c false altrimenti.
+     */
+    private boolean isMailUnisa(String email) {
+        return false;
+    }
+
+    /**
+     * @brief Confronta questo docente con un altro.
+     *
+     * L'ordinamento avviene in ordine alfabetico crescente prima per cognome
+     * e, a parità di cognome, per nome.
+     *
+     * @param altro Il docente con cui effettuare il confronto.
+     * @return Un valore negativo, zero o positivo se questo docente precede,
+     *         è equivalente o segue @p altro.
+     */
+    @Override
+    public int compareTo(Docente altro) {
+        return 0;
+    }
+
+    /**
+     * @brief Verifica l'uguaglianza tra questo docente e un altro oggetto.
+     *
+     * Due docenti sono considerati uguali se hanno la stessa email (@ref email).
+     *
+     * @param o L'oggetto da confrontare.
+     * @return @c true se i due oggetti rappresentano lo stesso docente, @c false altrimenti.
+     */
+    @Override
+    public boolean equals(Object o) {
+        return false;
+    }
+
+    /**
+     * @brief Calcola il codice hash del docente basato sulla sua email.
+     * @return Il valore hash del docente.
+     */
+    @Override
+    public int hashCode() {
+        return 0;
+    }
+
+    /**
+     * @brief Restituisce una rappresentazione testuale del docente.
+     * @return Stringa descrittiva contenente i dati del docente.
+     */
+    @Override
+    public String toString() {
+        return "";
+    }
+}
