@@ -29,11 +29,10 @@ public class ControllerPrincipale {
     
     public ControllerPrincipale(Memoria memoria) {
         this.memoria = memoria;
-        throw new UnsupportedOperationException("Da implementare");
     }
     
     /**
-     * @brief Inzializza il controller caricando l'archivio all'avvio 
+     * @brief Inizializza il controller caricando l'archivio all'avvio 
      * 
      * Invoca memoria.carica() e, in caso di errore o file assente,
      * gestisce l'inizializzazione di un archivio vuoto e la notifica tramite Alert.
