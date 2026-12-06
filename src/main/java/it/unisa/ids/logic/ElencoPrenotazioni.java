@@ -1,0 +1,133 @@
+/**
+ * @file ElencoPrenotazioni.java
+ * @brief Gestisce le prenotazioni delle aule registrate nel sistema.
+ */
+package it.unisa.ids.logic;
+
+import java.io.Serializable;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
+
+/**
+ * @class ElencoPrenotazioni
+ * @brief Contenitore e gestore delle prenotazioni delle aule del dipartimento.
+ *
+ * Gestisce le prenotazioni, controlla le sovrapposizioni di aula e docente, 
+ * i metodi di eliminazione a cascata hanno visibilità di package e li chiama solo 
+ * @ref Archivio.
+ */
+public class ElencoPrenotazioni implements Serializable {
+    /** Lista delle prenotazioni registrate nel sistema. */
+    private List<Prenotazione> prenotazioni;
+
+    /**
+     * @brief Costruisce un nuovo elenco prenotazioni vuoto.
+     */
+    public ElencoPrenotazioni() {
+    }
+
+    /**
+     * @brief Inserisce una prenotazione singola o una serie settimanale.
+     *
+     * Se @p dataFineRicorrenza è @c null inserisce una prenotazione singola;
+     * altrimenti genera un nuovo identificativo di serie e crea una prenotazione
+     * per ogni settimana, fino a @p dataFineRicorrenza inclusa.
+     * Controlla le sovrapposizioni sia dell'aula (RF11.2) sia del docente (RF11.4):
+     * se c'è anche un solo conflitto non inserisce nulla (RF11.3).
+     *
+     * @param p                  La prenotazione da inserire (per una serie, la prima occorrenza).
+     * @param dataFineRicorrenza Data dell'ultima occorrenza della serie, oppure @c null per una prenotazione singola.
+     * @return La lista delle date in conflitto: vuota se l'inserimento è riuscito.
+     */
+    public List<LocalDate> inserisciPrenotazione(Prenotazione p, LocalDate dataFineRicorrenza) {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+    
+    /**
+     * @brief Modifica una prenotazione esistente (RF17).
+     * 
+     * Sostituisce la prenotazione individuata dal @p codice con la prenotazione indicata in @p aggiornata.
+     * Se @p modificaSerieFutura è @c true e la prenotazione fa parte di una serie, a ogni occorrenza futura della serie applica 
+     * l'aula e l'orario di @p aggiornata, mantenendo la data di ciascuna (RF17.4).
+     * Nel controllo delle sovrapposizioni di aula e docente ignora le prenotazioni che sta modificando. 
+     * 
+     * @param codice                Il codice della prenotazione da modificare.
+     * @param aggiornata            La prenotazione che dovrà sostituire quella modificata.
+     * @param modificaSerieFutura   @c true per applicare la modifica anche alle occorrenze future della serie.
+     * @return Le date in conflitto: una lista vuota significa che la modifica è salvata; se c'è anche un solo conflitto non modifica nulla (RF17.2)
+     */
+    public List<LocalDate> modificaPrenotazione(String codice, Prenotazione aggiornata, boolean modificaSerieFutura){
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Elimina una prenotazione (RF12).
+     *
+     * Elimina la prenotazione individuata da @p codice.
+     * Se @p eliminaSerieFutura è @c true e la prenotazione fa parte di una serie,
+     * elimina anche tutte le occorrenze future della serie (RF12.2).
+     *
+     * @param codice             Il codice della prenotazione da eliminare.
+     * @param eliminaSerieFutura @c true per eliminare anche le occorrenze future della serie.
+     * @return @c true se la prenotazione esisteva ed è stata eliminata, @c false se non esiste.
+     */
+    public boolean eliminaPrenotazione(String codice, boolean eliminaSerieFutura) {
+        throw new UnsupportedOperationException("Da implementare");
+    }  
+
+    /**
+     * @brief Restituisce le prenotazioni non ancora decorse (RF14.1).
+     *
+     * Le prenotazioni sono ordinate per data e ora di inizio.
+     * I due parametri sono filtri facoltativi (RF14.3): se @p aula è @c null
+     * non si filtra per aula, se @p docente è @c null non si filtra per docente.
+     * Se sono entrambi @c null restituisce tutte le prenotazioni non decorse.
+     *
+     * @param aula    L'aula di cui mostrare le prenotazioni, oppure @c null per non filtrare.
+     * @param docente Il docente di cui mostrare le prenotazioni, oppure @c null per non filtrare.
+     * @return La lista delle prenotazioni non decorse che rispettano i filtri, eventualmente vuota.
+     */
+    public List<Prenotazione> getPrenotazioniNonDecorse(Aula aula, Docente docente) {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+    
+    /**
+     * @brief Verifica se un'aula è occupata in una fascia oraria.
+     *
+     * @param aula   L'aula da controllare.
+     * @param inizio Data e ora di inizio della fascia oraria.
+     * @param fine   Data e ora di fine della fascia oraria.
+     * @return @c true se l'aula ha almeno una prenotazione sovrapposta alla fascia indicata,
+     *         @c false se è libera.
+     */
+    public boolean isAulaOccupata(Aula aula, LocalDateTime inizio, LocalDateTime fine) {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Elimina tutte le prenotazioni di un docente (RF3.2).
+     *
+     * Metodo con visibilità di package: viene invocato esclusivamente da
+     * @ref Archivio::rimuoviDocente, così un docente non può essere rimosso
+     * lasciando nell'archivio le sue prenotazioni.
+     *
+     * @param docente Il docente di cui eliminare tutte le prenotazioni, passate e future.
+     */
+    void eliminaPrenotazioniDocente(Docente docente) {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Elimina tutte le prenotazioni di un'aula (RF8.2).
+     *
+     * Metodo con visibilità di package: viene invocato esclusivamente da
+     * @ref Archivio::rimuoviAula, così un'aula non può essere rimossa
+     * lasciando nell'archivio le sue prenotazioni.
+     *
+     * @param aula L'aula di cui eliminare tutte le prenotazioni, passate e future.
+     */
+    void eliminaPrenotazioniAula(Aula aula) {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+}
