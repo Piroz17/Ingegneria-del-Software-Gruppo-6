@@ -1,39 +1,48 @@
+/**
+ * @file MemoriaFile.java
+ * @brief Implementazione dell'interfaccia Memoria basata su file.
+ */
 package it.unisa.ids.logic;
 
 import java.io.IOException;
+
 /**
- *
- * 
+ * @brief Gestisce il salvataggio e il caricamento dell'archivio su un file locale.
  */
 public class MemoriaFile implements Memoria {
+
+    /** @brief Percorso del file su cui salvare e da cui caricare l'archivio. */
     private final String percorsoFile;
-    
+
     /**
-     * @brief Costruisce un nuovo file memoria.
+     * @brief Costruisce un nuovo gestore di memoria su file.
+     *
+     * @param percorsoFile Il percorso del file da utilizzare per la persistenza.
      */
     public MemoriaFile(String percorsoFile) {
         this.percorsoFile = percorsoFile;
     }
-    
+
     /**
-     * @brief Salva l'archivio nel documento indicato.
+     * @brief Salva l'archivio nel file specificato.
      *
-     * Tutti i dati, se gia' presenti, vengono sovrascritti.
+     * Tutti i dati, se già presenti, vengono sovrascritti.
      *
-     * @param archivio Indica l'archivio da salvare.
-     * @return Nulla.
+     * @param archivio L'archivio da salvare.
+     * @throws IOException Se si verifica un errore durante la scrittura sul file.
      */
     @Override
     public void salva(Archivio archivio) throws IOException {
         throw new UnsupportedOperationException("Da implementare");
     }
-    
+
     /**
-     * @brief Carica l'archivio salvato.
+     * @brief Carica l'archivio salvato dal file specificato.
      *
-     * L'archivio e' uno solo.
-     * 
-     * @return Una dato di tipo Archivio.
+     * L'archivio gestito dal sistema è unico.
+     *
+     * @return L'oggetto Archivio caricato dal file.
+     * @throws IOException Se si verifica un errore durante la lettura del file.
      */
     @Override
     public Archivio carica() throws IOException {

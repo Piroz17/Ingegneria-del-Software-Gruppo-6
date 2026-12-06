@@ -1,30 +1,34 @@
+/**
+ * @file Memoria.java
+ * @brief Definizione dell'interfaccia Memoria per la persistenza dell'archivio.
+ */
 package it.unisa.ids.logic;
 
 import java.io.IOException;
 
 /**
- *
- * 
+ * @brief Interfaccia per il salvataggio e il caricamento persistente dell'archivio.
  */
 public interface Memoria {
-    
+
     /**
-     * @brief Salva l'archivio nel documento indicato.
+     * @brief Salva l'archivio nel supporto di memorizzazione configurato.
      *
-     * Tutti i dati, se gia' presenti, vengono sovrascritti.
+     * Tutti i dati, se già presenti, vengono sovrascritti.
      *
-     * @param archivio Indica l'archivio da salvare.
-     * @return Nulla.
+     * @param archivio L'archivio da salvare.
+     * @throws IOException Se si verifica un errore durante la scrittura dei dati.
      */
-    public abstract void salva(Archivio archivio) throws IOException;
-    
+    void salva(Archivio archivio) throws IOException;
+
     /**
      * @brief Carica l'archivio salvato.
      *
-     * L'archivio e' uno solo.
-     * 
-     * @return Una dato di tipo Archivio.
+     * L'archivio gestito dal sistema è unico.
+     *
+     * @return L'oggetto Archivio caricato.
+     * @throws IOException Se si verifica un errore durante la lettura dei dati.
      */
-    public abstract Archivio carica() throws IOException;
-    
+    Archivio carica() throws IOException;
+
 }

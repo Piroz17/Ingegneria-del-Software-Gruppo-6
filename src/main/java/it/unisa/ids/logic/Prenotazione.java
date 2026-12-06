@@ -1,43 +1,61 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file Prenotazione.java
+ * @brief Definizione della classe Prenotazione per la gestione delle prenotazioni delle aule.
  */
 package it.unisa.ids.logic;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+
 /**
+ * @brief Rappresenta una prenotazione di un'aula per una specifica attività didattica o evento.
  *
- * 
+ * La classe gestisce i metadati della prenotazione (responsabile, nome, tipo, fascia oraria,
+ * aula assegnata ed eventuale appartenenza a una serie ricorrente) ed è serializzabile per
+ * consentirne la persistenza su archivio.
  */
 public class Prenotazione implements Serializable {
-    
-    /* Codice Univoco generato dal costruttore */
+
+    /** @brief Codice univoco della prenotazione generato dal costruttore. */
     private final String codice;
-    
-    /* Nome della attivita */
+
+    /** @brief Nome dell'attività associata alla prenotazione. */
     private String nome;
-    
-    /* */
+
+    /** @brief Docente responsabile della prenotazione. */
     private Docente responsabile;
-    
-    /* Tipo della attivita */
+
+    /** @brief Tipologia dell'attività (es. lezione, esame, seminario). */
     private String tipo;
-    
-    /* Inizio e Fine registrati in LocalDateTime */
+
+    /** @brief Data e ora di inizio della prenotazione. */
     private LocalDateTime inizio;
+
+    /** @brief Data e ora di fine della prenotazione. */
     private LocalDateTime fine;
-    
-    /* Serie ID */
+
+    /** @brief Identificativo della serie nel caso di prenotazione ricorrente. */
     private String serieId;
-    
-    /* Variabile indicante della ricorrenza */
+
+    /** @brief Flag che indica se la prenotazione appartiene a una serie ricorrente. */
     private boolean ricorrenza;
-    
-    /* Aula a cui e assegnata la prenotazione */
+
+    /** @brief Aula a cui è assegnata la prenotazione. */
     private Aula aula;
-    
+
+    /**
+     * @brief Costruttore della classe Prenotazione.
+     *
+     * Inizializza i campi principali della prenotazione e genera il codice univoco.
+     *
+     * @param responsabile Il docente responsabile dell'attività.
+     * @param nome Il nome dell'attività.
+     * @param tipo La tipologia dell'attività.
+     * @param inizio La data e ora di inizio della prenotazione.
+     * @param fine La data e ora di fine della prenotazione.
+     * @param aula L'aula assegnata alla prenotazione.
+     * @param serieId L'identificativo della serie ricorrente (null se singola).
+     */
     public Prenotazione(Docente responsabile, String nome, String tipo, LocalDateTime inizio, LocalDateTime fine, Aula aula, String serieId) {
         this.responsabile = responsabile;
         this.nome = nome;
@@ -48,54 +66,113 @@ public class Prenotazione implements Serializable {
         this.serieId = serieId;
         throw new UnsupportedOperationException("Da implementare");
     }
-    
-    // Metodi get per le variabili indicate
+
+    /**
+     * @brief Restituisce il docente responsabile della prenotazione.
+     * @return Il docente responsabile.
+     */
     public Docente getResponsabile() {
         return this.responsabile;
     }
+
+    /**
+     * @brief Restituisce il nome dell'attività prenotata.
+     * @return Il nome dell'attività.
+     */
     public String getNome() {
         return this.nome;
     }
+
+    /**
+     * @brief Restituisce la tipologia dell'attività.
+     * @return Il tipo di attività.
+     */
     public String getTipo() {
         return this.tipo;
     }
+
+    /**
+     * @brief Restituisce la data e l'ora di inizio della prenotazione.
+     * @return L'istante di inizio come LocalDateTime.
+     */
     public LocalDateTime getInizio() {
         return this.inizio;
     }
+
+    /**
+     * @brief Restituisce la data e l'ora di fine della prenotazione.
+     * @return L'istante di fine come LocalDateTime.
+     */
     public LocalDateTime getFine() {
         return this.fine;
     }
+
+    /**
+     * @brief Restituisce l'aula assegnata alla prenotazione.
+     * @return L'oggetto Aula associato.
+     */
     public Aula getAula() {
         return this.aula;
     }
+
+    /**
+     * @brief Restituisce l'identificativo della serie ricorrente.
+     * @return La stringa serieId, oppure null se la prenotazione non è ricorrente.
+     */
     public String getSerieId() {
         return this.serieId;
     }
+
+    /**
+     * @brief Restituisce il codice univoco della prenotazione.
+     * @return Il codice identificativo univoco.
+     */
     public String getCodice() {
         return this.codice;
     }
-    
-    // Metodo di controllo ricorrenza
+
+    /**
+     * @brief Verifica se la prenotazione fa parte di una serie ricorrente.
+     * @return true se la prenotazione è ricorrente, false altrimenti.
+     */
     public boolean isRicorrente() {
-        throw new UnsupportedOperationException("Da implementare"); 
+        throw new UnsupportedOperationException("Da implementare");
     }
-    
-    // Controllo sovrapposizione
+
+    /**
+     * @brief Verifica se questa prenotazione si sovrappone temporalmente e spazialmente a un'altra.
+     *
+     * @param p La prenotazione con cui verificare la sovrapposizione.
+     * @return true se le due prenotazioni occupano la stessa aula in fasce orarie sovrapposte, false altrimenti.
+     */
     public boolean siSovrappone(Prenotazione p) {
         throw new UnsupportedOperationException("Da implementare");
     }
-    
-    // Funzioni Sovrascritte
+
+    /**
+     * @brief Calcola il codice hash della prenotazione.
+     * @return Il valore intero dell'hash basato sugli attributi identificativi della prenotazione.
+     */
     @Override
     public int hashCode() {
         throw new UnsupportedOperationException("Da implementare");
     }
-    
+
+    /**
+     * @brief Confronta questa prenotazione con un altro oggetto per verificarne l'uguaglianza.
+     *
+     * @param o L'oggetto da confrontare con questa prenotazione.
+     * @return true se gli oggetti rappresentano la stessa prenotazione, false altrimenti.
+     */
     @Override
     public boolean equals(Object o) {
         throw new UnsupportedOperationException("Da implementare");
     }
-    
+
+    /**
+     * @brief Restituisce una rappresentazione testuale della prenotazione.
+     * @return Una stringa descrittiva contenente i dettagli principali della prenotazione.
+     */
     @Override
     public String toString() {
         throw new UnsupportedOperationException("Da implementare");
