@@ -1,0 +1,122 @@
+/**
+ * @file ControllerPrenotazioni.java
+ * @brief Definizione della classe ControllerPrenotazioni per la gestione della schermata delle prenotazioni.
+ */
+package it.unisa.ids.controller;
+
+import it.unisa.ids.logic.Archivio;
+import it.unisa.ids.logic.Aula;
+import it.unisa.ids.logic.Memoria;
+
+/**
+ * @brief Controller della schermata di gestione delle prenotazioni.
+ *
+ * Riceve le azioni dell'amministratore dalla SchermataPrenotazioni e le traduce
+ * in chiamate all'Archivio: inserimento, modifica ed eliminazione delle
+ * prenotazioni, singole o ricorrenti, e visualizzazione di quelle non ancora
+ * decorse. Dopo ogni operazione confermata salva l'archivio tramite Memoria
+ * (RF15.1). Gli errori sono mostrati con finestre di dialogo.
+ */
+public class ControllerPrenotazioni {
+
+    /**@brief Archivio centrale contenente docenti, aule e prenotazioni. */
+    private Archivio archivio;
+
+    /**@brief Gestore della persistenza per il salvataggio dell'archivio. */
+    private Memoria memoria;
+
+    /**
+     * @brief Costruisce il controller delle prenotazioni.
+     *
+     * Viene creato da ControllerPrincipale quando apre la SchermataPrenotazioni.
+     *
+     * @param archivio L'archivio condiviso da tutte le schermate.
+     * @param memoria  L'istanza di Memoria da usare per salvare l'archivio.
+     */
+    public ControllerPrenotazioni(Archivio archivio, Memoria memoria) {
+        this.archivio = archivio;
+        this.memoria = memoria;
+    }
+
+    /**
+     * @brief Preseleziona un'aula nel modulo della nuova prenotazione.
+     *
+     * Usato quando la schermata viene aperta dal bottone "Prenota Aula
+     * Selezionata" della SchermataAule.
+     *
+     * @param aula L'aula da preselezionare.
+     */
+    public void selezionaAula(Aula aula) {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Registra una nuova prenotazione con i dati inseriti (RF11).
+     *
+     * Se un dato obbligatorio manca o non è valido non registra nulla e indica
+     * il dato da correggere. Se è selezionato "Ricorrente settimanale" crea una
+     * serie fino alla data di fine ricorrenza. Chiama
+     * ElencoPrenotazioni::inserisciPrenotazione: se ci sono conflitti mostra le
+     * date in conflitto (RF11.3) e le aule alternative suggerite da
+     * Archivio::suggerisciAuleAlternative (RF16); altrimenti salva l'archivio.
+     */
+    public void confermaPrenotazione() {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Salva le modifiche alla prenotazione selezionata (RF17).
+     *
+     * Se un campo obbligatorio è vuoto non modifica nulla (RF17.1). Se è
+     * selezionato "Applica modifica a serie futura" la modifica vale per tutte
+     * le occorrenze future della serie (RF17.4). Chiama
+     * ElencoPrenotazioni::modificaPrenotazione: se ci sono conflitti mostra le
+     * date in conflitto (RF17.2); altrimenti salva l'archivio.
+     */
+    public void salvaModifica() {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Elimina la prenotazione selezionata (RF12).
+     *
+     * Chiede conferma all'amministratore; se la prenotazione fa parte di una
+     * serie chiede anche se eliminare tutte le occorrenze future (RF12.2).
+     * Chiama ElencoPrenotazioni::eliminaPrenotazione e salva l'archivio.
+     */
+    public void eliminaPrenotazioneSelezionata() {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Mostra le prenotazioni non decorse filtrate per aula e/o docente (RF14).
+     *
+     * Usa ElencoPrenotazioni::getPrenotazioniNonDecorse con l'aula e il docente
+     * scelti nei filtri; "Tutte le aule" e "Tutti i docenti" corrispondono a
+     * nessun filtro (RF14.3).
+     */
+    public void applicaFiltri() {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Azzera i filtri e mostra tutte le prenotazioni non decorse.
+     */
+    public void mostraTutteLePrenotazioni() {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Svuota i campi del riquadro "Nuova / Modifica Prenotazione".
+     */
+    public void pulisciCampi() {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Chiude la schermata delle prenotazioni e torna alla schermata principale.
+     */
+    public void tornaAllaHome() {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+}
