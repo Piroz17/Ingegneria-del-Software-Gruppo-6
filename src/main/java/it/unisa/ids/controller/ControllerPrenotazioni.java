@@ -67,7 +67,8 @@ public class ControllerPrenotazioni {
     /**
      * @brief Salva le modifiche alla prenotazione selezionata (RF17).
      *
-     * Se un campo obbligatorio è vuoto non modifica nulla (RF17.1). Se è
+     * I campi lasciati vuoti mantengono il valore attuale della prenotazione
+     * (RF17.1). Se è
      * selezionato "Applica modifica a serie futura" la modifica vale per tutte
      * le occorrenze future della serie (RF17.4). Chiama
      * ElencoPrenotazioni::modificaPrenotazione: se ci sono conflitti mostra le
