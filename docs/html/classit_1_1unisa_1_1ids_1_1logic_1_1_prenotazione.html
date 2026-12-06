@@ -144,7 +144,7 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:a9794d3e87c27c2ca98e3e7822cae0eda" id="r_a9794d3e87c27c2ca98e3e7822cae0eda"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a9794d3e87c27c2ca98e3e7822cae0eda">isRicorrente</a> ()</td></tr>
 <tr class="memdesc:a9794d3e87c27c2ca98e3e7822cae0eda"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se la prenotazione fa parte di una serie ricorrente.  <br /></td></tr>
 <tr class="memitem:a4b60afe9ef323d7385450ccf129537a7" id="r_a4b60afe9ef323d7385450ccf129537a7"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a4b60afe9ef323d7385450ccf129537a7">siSovrappone</a> (<a class="el" href="#a3f5523e6cdd063b0d94e86e98a8fbfec">Prenotazione</a> p)</td></tr>
-<tr class="memdesc:a4b60afe9ef323d7385450ccf129537a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se questa prenotazione si sovrappone temporalmente e spazialmente a un'altra.  <br /></td></tr>
+<tr class="memdesc:a4b60afe9ef323d7385450ccf129537a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se questa prenotazione è in conflitto con un'altra.  <br /></td></tr>
 <tr class="memitem:a8e305946438e2730efa524b1d5a89e3f" id="r_a8e305946438e2730efa524b1d5a89e3f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a8e305946438e2730efa524b1d5a89e3f">hashCode</a> ()</td></tr>
 <tr class="memdesc:a8e305946438e2730efa524b1d5a89e3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcola il codice hash della prenotazione.  <br /></td></tr>
 <tr class="memitem:acc05ee4991f773fde18ee8fd73f42304" id="r_acc05ee4991f773fde18ee8fd73f42304"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#acc05ee4991f773fde18ee8fd73f42304">equals</a> (Object o)</td></tr>
@@ -480,14 +480,15 @@ Attributi privati</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Verifica se questa prenotazione si sovrappone temporalmente e spazialmente a un'altra. </p>
+<p>Verifica se questa prenotazione è in conflitto con un'altra. </p>
+<p>Due prenotazioni sono in conflitto se le loro fasce orarie si sovrappongono (anche solo in parte) e occupano la stessa aula oppure hanno lo stesso docente responsabile.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">p</td><td>La prenotazione con cui verificare la sovrapposizione. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>true se le due prenotazioni occupano la stessa aula in fasce orarie sovrapposte, false altrimenti. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>true se le due prenotazioni sono in conflitto, false altrimenti. </dd></dl>
 
 </div>
 </div>
