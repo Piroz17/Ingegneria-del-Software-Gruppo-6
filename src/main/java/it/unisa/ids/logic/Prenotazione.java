@@ -140,10 +140,14 @@ public class Prenotazione implements Serializable {
     }
 
     /**
-     * @brief Verifica se questa prenotazione si sovrappone temporalmente e spazialmente a un'altra.
+     * @brief Verifica se questa prenotazione è in conflitto con un'altra.
+     *
+     * Due prenotazioni sono in conflitto se le loro fasce orarie si sovrappongono
+     * (anche solo in parte) e occupano la stessa aula oppure hanno lo stesso
+     * docente responsabile.
      *
      * @param p La prenotazione con cui verificare la sovrapposizione.
-     * @return true se le due prenotazioni occupano la stessa aula in fasce orarie sovrapposte, false altrimenti.
+     * @return true se le due prenotazioni sono in conflitto, false altrimenti.
      */
     public boolean siSovrappone(Prenotazione p) {
         throw new UnsupportedOperationException("Da implementare");
