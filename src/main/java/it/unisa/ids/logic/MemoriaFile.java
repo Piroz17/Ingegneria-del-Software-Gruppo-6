@@ -40,6 +40,7 @@ public class MemoriaFile implements Memoria {
      * @brief Carica l'archivio salvato dal file specificato.
      *
      * L'archivio gestito dal sistema è unico.
+     * Se il file non esiste restituisce un archivio vuoto (primo avvio, RF15.3).
      *
      * @return L'oggetto Archivio caricato dal file.
      * @throws IOException Se si verifica un errore durante la lettura del file.

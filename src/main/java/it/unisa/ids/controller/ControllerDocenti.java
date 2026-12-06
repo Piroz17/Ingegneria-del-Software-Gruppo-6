@@ -55,6 +55,7 @@ public class ControllerDocenti {
      * Usa ElencoDocenti::modificaDocente; se l'email non è valida o è già usata
      * da un altro docente mostra un messaggio di errore (RF2.3). Se la modifica
      * riesce salva l'archivio.
+     * I campi lasciati vuoti mantengono il valore attuale del docente (RF2.4).
      */
     public void salvaModifiche() {
         throw new UnsupportedOperationException("Da implementare");

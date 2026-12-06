@@ -34,7 +34,7 @@ public class ControllerPrincipale {
     /**
      * @brief Inizializza il controller caricando l'archivio all'avvio 
      * 
-     * Invoca memoria.carica() e, in caso di errore o file assente,
+     * Se memoria.carica() lancia IOException mostra un errore con un Alert e parte con un archivio vuoto (NF3).,
      * gestisce l'inizializzazione di un archivio vuoto e la notifica tramite Alert.
      */
     public void inizializza() {
