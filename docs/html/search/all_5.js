@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['getarchivio_0',['getArchivio',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_principale.html#a2c6307aa944591a532e5142cd67096be',1,'it::unisa::ids::controller::ControllerPrincipale']]],
+  ['getaula_1',['getAula',['../classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#af02bba5cba5c8dc2d862bf97d1a97c0a',1,'it::unisa::ids::logic::Prenotazione']]],
+  ['getauledisponibili_2',['getAuleDisponibili',['../classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html#a0b2993657ba83be638b5e7e2b9639a17',1,'it::unisa::ids::logic::Archivio']]],
+  ['getcapienza_3',['getCapienza',['../classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html#a1a4c5934b10e2234641fc8bb365152bf',1,'it::unisa::ids::logic::Aula']]],
+  ['getcodice_4',['getCodice',['../classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a21af5859cc2e61cca6281b106d51b013',1,'it::unisa::ids::logic::Prenotazione']]],
+  ['getcognome_5',['getCognome',['../classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html#aee09021f520bc15cb696b49edc447ca0',1,'it::unisa::ids::logic::Docente']]],
+  ['getedificio_6',['getEdificio',['../classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html#a6bdf2bf0312ba025e1e47a9ff58ac7fe',1,'it::unisa::ids::logic::Aula']]],
+  ['getelencoaule_7',['getElencoAule',['../classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html#a8939cd0b1196bdcead789aeed33b498e',1,'it::unisa::ids::logic::Archivio']]],
+  ['getelencodocenti_8',['getElencoDocenti',['../classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html#a336013340a00c2237f7746e3963534b0',1,'it::unisa::ids::logic::Archivio']]],
+  ['getelencoprenotazioni_9',['getElencoPrenotazioni',['../classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html#ad715599c42ab58f47901ab6b79a64265',1,'it::unisa::ids::logic::Archivio']]],
+  ['getemail_10',['getEmail',['../classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html#a168fcc1ed754f10bc6418e63c330eb1d',1,'it::unisa::ids::logic::Docente']]],
+  ['getfine_11',['getFine',['../classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a405e38706ce356f6c11a037da44819b8',1,'it::unisa::ids::logic::Prenotazione']]],
+  ['getid_12',['getId',['../classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html#ae262f6f52d8790ec366c616f8ae107cc',1,'it::unisa::ids::logic::Aula']]],
+  ['getinizio_13',['getInizio',['../classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#ac33287b90c3d8463a8b05980f936d681',1,'it::unisa::ids::logic::Prenotazione']]],
+  ['getmemoria_14',['getMemoria',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_principale.html#a2b2ef11a37ee5b43de714c856e418615',1,'it::unisa::ids::controller::ControllerPrincipale']]],
+  ['getnome_15',['getNome',['../classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html#a34502d251b7544c0d2918c4653f8dc7f',1,'it.unisa.ids.logic.Aula.getNome()'],['../classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html#a52f6da0e8e93a2b987daf651acca91ec',1,'it.unisa.ids.logic.Docente.getNome()'],['../classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a3918b18f494b16ed4671ed06484fa68c',1,'it.unisa.ids.logic.Prenotazione.getNome()']]],
+  ['getpiano_16',['getPiano',['../classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html#a4c78383ee75926dcb856f2cd3663d27c',1,'it::unisa::ids::logic::Aula']]],
+  ['getprenotazioninondecorse_17',['getPrenotazioniNonDecorse',['../classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_prenotazioni.html#ada8d9388f7a23b2285aaa54df4723d3a',1,'it::unisa::ids::logic::ElencoPrenotazioni']]],
+  ['getresponsabile_18',['getResponsabile',['../classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a136227e2822cbb686475dbbe2f324648',1,'it::unisa::ids::logic::Prenotazione']]],
+  ['getserieid_19',['getSerieId',['../classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#ac4e51a6eccf3ca6e2259bba26fd11548',1,'it::unisa::ids::logic::Prenotazione']]],
+  ['gettipo_20',['getTipo',['../classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a97ef59fdc855dec106fbe1be78492263',1,'it::unisa::ids::logic::Prenotazione']]],
+  ['gettutteleaule_21',['getTutteLeAule',['../classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_aule.html#a4bda12ca52276a23815593e71e29be17',1,'it::unisa::ids::logic::ElencoAule']]],
+  ['gettuttiidocenti_22',['getTuttiIDocenti',['../classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_docenti.html#a49da88fcdf1f7e3b8fed9ba467d533ad',1,'it::unisa::ids::logic::ElencoDocenti']]]
+];

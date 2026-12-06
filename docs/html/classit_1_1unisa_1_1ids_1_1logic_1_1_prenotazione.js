@@ -1,0 +1,26 @@
+var classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione =
+[
+    [ "Prenotazione", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a3f5523e6cdd063b0d94e86e98a8fbfec", null ],
+    [ "equals", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#acc05ee4991f773fde18ee8fd73f42304", null ],
+    [ "getAula", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#af02bba5cba5c8dc2d862bf97d1a97c0a", null ],
+    [ "getCodice", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a21af5859cc2e61cca6281b106d51b013", null ],
+    [ "getFine", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a405e38706ce356f6c11a037da44819b8", null ],
+    [ "getInizio", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#ac33287b90c3d8463a8b05980f936d681", null ],
+    [ "getNome", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a3918b18f494b16ed4671ed06484fa68c", null ],
+    [ "getResponsabile", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a136227e2822cbb686475dbbe2f324648", null ],
+    [ "getSerieId", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#ac4e51a6eccf3ca6e2259bba26fd11548", null ],
+    [ "getTipo", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a97ef59fdc855dec106fbe1be78492263", null ],
+    [ "hashCode", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a8e305946438e2730efa524b1d5a89e3f", null ],
+    [ "isRicorrente", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a9794d3e87c27c2ca98e3e7822cae0eda", null ],
+    [ "siSovrappone", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a4b60afe9ef323d7385450ccf129537a7", null ],
+    [ "toString", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a8824e66fcbe33c2affcc19acac0e587f", null ],
+    [ "aula", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a3604418d2eefb4ef776ccaf700d858d0", null ],
+    [ "codice", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a1e0bea752e3834087704ebb360019993", null ],
+    [ "fine", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#ac3e6a2eb0a2562590383f4ee2fead7a7", null ],
+    [ "inizio", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a441d01a8bc838de00960fa1684185e73", null ],
+    [ "nome", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#ae72c19bf55c4088246e96c1b3ea4573d", null ],
+    [ "responsabile", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a9111f7c71bc3a8a270ac35e04c2fb4b7", null ],
+    [ "ricorrenza", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#ad35c1d522a1d245c6936355ccc81c925", null ],
+    [ "serieId", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a2e2aaedf902494ec36af1245ecfeedff", null ],
+    [ "tipo", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a7a3138ce349f1b25b8fe410858c4d497", null ]
+];
