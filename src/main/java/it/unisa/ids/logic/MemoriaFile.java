@@ -3,8 +3,7 @@ package it.unisa.ids.logic;
 import java.io.IOException;
 /**
  *
- * @author Simone
- * @author Francesco Marrazzo
+ * 
  */
 public class MemoriaFile implements Memoria {
     private final String percorsoFile;

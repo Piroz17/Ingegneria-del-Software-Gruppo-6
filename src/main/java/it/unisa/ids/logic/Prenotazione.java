@@ -9,8 +9,7 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 /**
  *
- * @author Simone
- * @author Francesco Marrazzo
+ * 
  */
 public class Prenotazione implements Serializable {
     

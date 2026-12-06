@@ -4,8 +4,7 @@ import java.io.IOException;
 
 /**
  *
- * @author Simone
- * @author Francesco Marrazzo
+ * 
  */
 public interface Memoria {
     
