@@ -1,13 +1,10 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package it.unisa.ids.logic;
 
+import java.io.IOException;
 /**
  *
  * @author Deet
+ * @author Francesco Marrazzo
  */
 public class MemoriaFile implements Memoria {
     private final String percorsoFile;
@@ -17,12 +14,12 @@ public class MemoriaFile implements Memoria {
     }
     
     @Override
-    public void salva(Archivio archivio) {
-        throw new MethodNotFinishedException("Metodo non finito");
+    public void salva(Archivio archivio) throws IOException {
+        throw new UnsupportedOperationException("Da implementare");
     }
     
     @Override
     public Archivio carica() throws IOException {
-        throw new MethodNotFinishedException("Metodo non finito");
+        throw new UnsupportedOperationException("Da implementare");
     }
 }

@@ -10,6 +10,7 @@ import java.time.LocalDateTime;
 /**
  *
  * @author Simone
+ * @author Francesco Marrazzo
  */
 public class Prenotazione implements Serializable {
     
@@ -38,14 +39,15 @@ public class Prenotazione implements Serializable {
     /* Aula a cui e assegnata la prenotazione */
     private Aula aula;
     
-    public Prenotazione(Docente responsabile, String nome, String tipo, LocalDateTime inizio, LocalDateTime fine, Aula aula, String serieId) throws MethodNotFinishedException {
+    public Prenotazione(Docente responsabile, String nome, String tipo, LocalDateTime inizio, LocalDateTime fine, Aula aula, String serieId) {
         this.responsabile = responsabile;
         this.nome = nome;
         this.tipo = tipo;
         this.inizio = inizio;
         this.fine = fine;
         this.aula = aula;
-        throw new MethodNotFinishedException("Il metodo non e' concluso.");
+        this.serieId = serieId;
+        throw new UnsupportedOperationException("Da implementare");
     }
     
     // Metodi get per le variabili indicate
@@ -59,7 +61,7 @@ public class Prenotazione implements Serializable {
         return this.tipo;
     }
     public LocalDateTime getInizio() {
-        return this.inizo;
+        return this.inizio;
     }
     public LocalDateTime getFine() {
         return this.fine;
@@ -76,27 +78,27 @@ public class Prenotazione implements Serializable {
     
     // Metodo di controllo ricorrenza
     public boolean isRicorrente() {
-        throw new MethodNotFinishedException("Il metodo non e' concluso."); 
+        throw new UnsupportedOperationException("Da implementare"); 
     }
     
     // Controllo sovrapposizione
     public boolean siSovrappone(Prenotazione p) {
-        throw new MethodNotFinishedException("Il metodo non e' concluso.");
+        throw new UnsupportedOperationException("Da implementare");
     }
     
     // Funzioni Sovrascritte
     @Override
     public int hashCode() {
-        throw new MethodNotFinishedException("Il metodo non e' concluso.");
+        throw new UnsupportedOperationException("Da implementare");
     }
     
     @Override
     public boolean equals(Object o) {
-        throw new MethodNotFinishedException("Il metodo non e' concluso.");
+        throw new UnsupportedOperationException("Da implementare");
     }
     
     @Override
     public String toString() {
-        throw new MethodNotFinishedException("Il metodo non e' concluso.");
+        throw new UnsupportedOperationException("Da implementare");
     }
 }
