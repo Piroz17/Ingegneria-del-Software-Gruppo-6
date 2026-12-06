@@ -1,8 +1,118 @@
-/**@file Archivio.java*/
+/**
+ * @file Archivio.java
+ * @brief Contiene la classe che raccoglie tutti i dati su cui lavora il sistema.
+ */
 package it.unisa.ids.logic;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.util.List;
 
-public class Archivio implements Serializable{
-    
+/**
+ * @class Archivio
+ * @brief Punto di accesso unico ai dati del sistema: docenti, aule e prenotazioni.
+ *
+ * Coordina i tre elenchi e gestisce le operazioni che ne coinvolgono più di uno:
+ * le rimozioni a cascata (un docente o un'aula vengono rimossi insieme a tutte
+ * le loro prenotazioni) e la ricerca delle aule disponibili.
+ *
+ * Archivio non conosce @ref Memoria: il salvataggio lo fa il controller,
+ * che dopo ogni inserimento, modifica o rimozione confermata chiama
+ * Memoria::salva (RF15.1) e all'avvio chiama Memoria::carica (RF15.2, RF15.3).
+ */
+public class Archivio implements Serializable {
+
+    /** Elenco dei docenti registrati. */
+    private ElencoDocenti elencoDocenti;
+
+    /** Elenco delle aule registrate. */
+    private ElencoAule elencoAule;
+
+    /** Elenco delle prenotazioni registrate. */
+    private ElencoPrenotazioni elencoPrenotazioni;
+
+    /**
+     * @brief Costruisce un archivio vuoto.
+     */
+    public Archivio() {
+    }
+
+    /**
+     * @brief Restituisce l'elenco dei docenti.
+     * @return L'elenco dei docenti registrati.
+     */
+    public ElencoDocenti getElencoDocenti() {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Restituisce l'elenco delle aule.
+     * @return L'elenco delle aule registrate.
+     */
+    public ElencoAule getElencoAule() {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Restituisce l'elenco delle prenotazioni.
+     * @return L'elenco delle prenotazioni registrate.
+     */
+    public ElencoPrenotazioni getElencoPrenotazioni() {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Rimuove un docente e tutte le sue prenotazioni (RF3.2).
+     *
+     * Elimina prima le prenotazioni del docente con
+     * ElencoPrenotazioni::eliminaPrenotazioniDocente e poi il docente con
+     * ElencoDocenti::eliminaDocente, così non restano prenotazioni senza docente.
+     *
+     * @param email L'email del docente da rimuovere.
+     * @return @c true se il docente esisteva ed è stato rimosso, @c false se non esiste.
+     */
+    public boolean rimuoviDocente(String email) {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Rimuove un'aula e tutte le sue prenotazioni (RF8.2).
+     *
+     * Elimina prima le prenotazioni dell'aula con
+     * ElencoPrenotazioni::eliminaPrenotazioniAula e poi l'aula con
+     * ElencoAule::eliminaAula, così non restano prenotazioni senza aula.
+     *
+     * @param codice Il codice dell'aula da rimuovere.
+     * @return @c true se l'aula esisteva ed è stata rimossa, @c false se non esiste.
+     */
+    public boolean rimuoviAula(String codice) {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Restituisce le aule libere in una fascia oraria (RF13.1).
+     *
+     * Si trova in Archivio e non in ElencoAule perché serve sia l'elenco
+     * delle aule sia quello delle prenotazioni.
+     *
+     * @param inizio         Data e ora di inizio della fascia oraria.
+     * @param fine           Data e ora di fine della fascia oraria.
+     * @param capienzaMinima Capienza minima richiesta.
+     * @return Le aule con capienza almeno @p capienzaMinima e senza prenotazioni
+     *         sovrapposte alla fascia indicata, eventualmente nessuna.
+     */
+    public List<Aula> getAuleDisponibili(LocalDateTime inizio, LocalDateTime fine, int capienzaMinima) {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Suggerisce aule alternative per una prenotazione in conflitto (RF16).
+     *
+     * @param p La prenotazione che non si è potuta inserire.
+     * @return Le aule libere nella stessa fascia oraria di @p p, con capienza
+     *         almeno uguale a quella dell'aula scelta, eventualmente nessuna.
+     */
+    public List<Aula> suggerisciAuleAlternative(Prenotazione p) {
+        throw new UnsupportedOperationException("Da implementare");
+    }
 }
