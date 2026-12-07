@@ -37,10 +37,9 @@ public class ElencoPrenotazioni implements Serializable {
      * se c'è anche un solo conflitto non inserisce nulla (RF11.3).
      *
      * @param p                  La prenotazione da inserire (per una serie, la prima occorrenza).
-     * @param dataFineRicorrenza Data dell'ultima occorrenza della serie, oppure @c null per una prenotazione singola.
      * @return La lista delle date in conflitto: vuota se l'inserimento è riuscito.
      */
-    public List<LocalDate> inserisciPrenotazione(Prenotazione p, LocalDate dataFineRicorrenza) {
+    public List<LocalDate> inserisciPrenotazione(Prenotazione p) {
         throw new UnsupportedOperationException("Da implementare");
     }
     
@@ -54,10 +53,9 @@ public class ElencoPrenotazioni implements Serializable {
      * 
      * @param codice                Il codice della prenotazione da modificare.
      * @param aggiornata            La prenotazione che dovrà sostituire quella modificata.
-     * @param modificaSerieFutura   @c true per applicare la modifica anche alle occorrenze future della serie.
      * @return Le date in conflitto: una lista vuota significa che la modifica è salvata; se c'è anche un solo conflitto non modifica nulla (RF17.2)
      */
-    public List<LocalDate> modificaPrenotazione(String codice, Prenotazione aggiornata, boolean modificaSerieFutura){
+    public List<LocalDate> modificaPrenotazione(String codice, Prenotazione aggiornata){
         throw new UnsupportedOperationException("Da implementare");
     }
 
@@ -69,10 +67,9 @@ public class ElencoPrenotazioni implements Serializable {
      * elimina anche tutte le occorrenze future della serie (RF12.2).
      *
      * @param codice             Il codice della prenotazione da eliminare.
-     * @param eliminaSerieFutura @c true per eliminare anche le occorrenze future della serie.
      * @return @c true se la prenotazione esisteva ed è stata eliminata, @c false se non esiste.
      */
-    public boolean eliminaPrenotazione(String codice, boolean eliminaSerieFutura) {
+    public boolean eliminaPrenotazione(String codice) {
         throw new UnsupportedOperationException("Da implementare");
     }  
 
