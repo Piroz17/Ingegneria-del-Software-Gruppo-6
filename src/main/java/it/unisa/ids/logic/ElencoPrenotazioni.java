@@ -25,6 +25,7 @@ public class ElencoPrenotazioni implements Serializable {
      * @brief Costruisce un nuovo elenco prenotazioni vuoto.
      */
     public ElencoPrenotazioni() {
+        throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
@@ -35,6 +36,12 @@ public class ElencoPrenotazioni implements Serializable {
      * per ogni settimana, fino a @p dataFineRicorrenza inclusa.
      * Controlla le sovrapposizioni sia dell'aula (RF11.2) sia del docente (RF11.4):
      * se c'è anche un solo conflitto non inserisce nulla (RF11.3).
+     * 
+     * @pre: p non e' un dato nullo.
+     * @pre: I dati di p sono validi ed operabili.
+     * 
+     * @post Se il risultato è @c true, la prenotazione è presente nel sistema senza conflitti di aula o docente.
+     * @post Se il risultato è @c false, lo stato delle prenotazioni nel sistema rimane invariato. 
      *
      * @param p                  La prenotazione da inserire (per una serie, la prima occorrenza).
      * @return True se l'inserimento ha avuto successo, false se c'e' stato un conflitto.
@@ -51,6 +58,13 @@ public class ElencoPrenotazioni implements Serializable {
      * l'aula e l'orario di @p aggiornata, mantenendo la data di ciascuna (RF17.4).
      * Nel controllo delle sovrapposizioni di aula e docente ignora le prenotazioni che sta modificando. 
      * 
+     * @pre: codice e' un codice valido.
+     * @pre: Il dato di tipo Prenotazione non e' nullo.
+     * @pre: I dati proposti sono validi ed operabili.
+     * 
+     * @post Se il risultato è @c true, la prenotazione viene modificata a dovere il dato modificato viene reso presente nel sistema.
+     * @post Se il risultato è @c false, la modifica non e' andata a buon fine. 
+     * 
      * @param codice                Il codice della prenotazione da modificare.
      * @param aggiornata            La prenotazione che dovrà sostituire quella modificata.
      * @return True se la modifica e' andata a buon fine, false se c'e' stato un errore. (RF17.2)
@@ -65,6 +79,12 @@ public class ElencoPrenotazioni implements Serializable {
      * Elimina la prenotazione individuata da @p codice.
      * Se @p eliminaSerieFutura è @c true e la prenotazione fa parte di una serie,
      * elimina anche tutte le occorrenze future della serie (RF12.2).
+     * 
+     * @pre: codice e' un codice valido.
+     * @pre: I dati proposti sono validi ed operabili.
+     * 
+     * @post Se il risultato è @c true, la prenotazione viene eliminata dal sistema.
+     * @post Se il risultato è @c false, la modifica non e' andata a buon fine. 
      *
      * @param codice             Il codice della prenotazione da eliminare.
      * @return @c true se la prenotazione esisteva ed è stata eliminata, @c false se non esiste.

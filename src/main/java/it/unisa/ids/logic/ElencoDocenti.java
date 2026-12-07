@@ -25,6 +25,7 @@ public class ElencoDocenti implements Serializable {
      * @brief Costruisce un nuovo elenco docenti vuoto.
      */
     public ElencoDocenti() {
+        throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
