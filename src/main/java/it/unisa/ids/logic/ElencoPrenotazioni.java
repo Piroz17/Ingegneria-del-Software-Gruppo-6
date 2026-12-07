@@ -44,9 +44,10 @@ public class ElencoPrenotazioni implements Serializable {
      * @post Se il risultato è @c false, lo stato delle prenotazioni nel sistema rimane invariato. 
      *
      * @param p                  La prenotazione da inserire (per una serie, la prima occorrenza).
-     * @return True se l'inserimento ha avuto successo, false se c'e' stato un conflitto.
+     * @param dataFineRicorrenza Data della fine della ricorrenza
+     * @return LocalDateList
      */
-    public boolean inserisciPrenotazione(Prenotazione p) {
+    public List<LocalDate> inserisciPrenotazione(Prenotazione p, LocalDate dataFineRicorrenza) {
         throw new UnsupportedOperationException("Da implementare");
     }
     
@@ -67,9 +68,10 @@ public class ElencoPrenotazioni implements Serializable {
      * 
      * @param codice                Il codice della prenotazione da modificare.
      * @param aggiornata            La prenotazione che dovrà sostituire quella modificata.
-     * @return True se la modifica e' andata a buon fine, false se c'e' stato un errore. (RF17.2)
+     * @param modificaSerieFutura   Se modificare istanze future.
+     * @return ListLocalDate (RF17.2)
      */
-    public boolean modificaPrenotazione(String codice, Prenotazione aggiornata){
+    public List<LocalDate> modificaPrenotazione(String codice, Prenotazione aggiornata, boolean modificaSerieFutura){
         throw new UnsupportedOperationException("Da implementare");
     }
 
@@ -87,9 +89,10 @@ public class ElencoPrenotazioni implements Serializable {
      * @post Se il risultato è @c false, la modifica non e' andata a buon fine. 
      *
      * @param codice             Il codice della prenotazione da eliminare.
-     * @return @c true se la prenotazione esisteva ed è stata eliminata, @c false se non esiste.
+     * @param dataFineRicorrenza Data della fine della ricorrenza.
+     * @return ListLocalDate
      */
-    public boolean eliminaPrenotazione(String codice) {
+    public boolean eliminaPrenotazione(String codice, LocalDate dataFineRicorrenza) {
         throw new UnsupportedOperationException("Da implementare");
     }  
 
@@ -131,7 +134,7 @@ public class ElencoPrenotazioni implements Serializable {
      *
      * @param docente Il docente di cui eliminare tutte le prenotazioni, passate e future.
      */
-    void eliminaPrenotazioniDocente(Docente docente) {
+    void boolean eliminaPrenotazioniDocente(Docente docente, boolean eliminaSerieFutura) {
         throw new UnsupportedOperationException("Da implementare");
     }
 

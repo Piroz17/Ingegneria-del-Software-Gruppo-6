@@ -40,6 +40,9 @@ public class Prenotazione implements Serializable {
     /** @brief Aula a cui è assegnata la prenotazione. */
     private final Aula aula;
 
+   //* @brief campo ricorrenza */
+    private final boolean ricorrenza;
+
     /**
      * @brief Costruttore della classe Prenotazione.
      *
@@ -61,7 +64,7 @@ public class Prenotazione implements Serializable {
         this.fine = fine;
         this.aula = aula;
         this.serieId = serieId;
-        this.codice = hashCode();
+        this.codice = String.valueOf(hashCode());
         throw new UnsupportedOperationException("Da implementare");
     }
 
@@ -134,7 +137,7 @@ public class Prenotazione implements Serializable {
      * @return true se la prenotazione è ricorrente, false altrimenti.
      */
     public boolean isRicorrente() {
-        return (sereID != null);
+        return (serieID != null);
     }
 
     /**
