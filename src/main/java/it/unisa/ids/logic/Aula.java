@@ -10,14 +10,14 @@ import java.io.Serializable;
  * @class Aula
  * @brief Entità che modella un'aula del dipartimento.
  *
- * Ogni aula è identificata univocamente dal proprio codice (@ref id) e può essere
+ * Ogni aula è identificata univocamente dal proprio codice (@ref codice) e può essere
  * confrontata con altre aule per edificio (ordine alfabetico) e capienza crescente.
  * Implementa @c Serializable per consentire la persistenza su file dell'archivio.
  */
 public class Aula implements Comparable<Aula>, Serializable {
 
     /** Codice identificativo univoco dell'aula (non nullo). */
-    private String id;
+    private String codice;
 
     /** Edificio in cui si trova l'aula (non nullo). */
     private String edificio;
@@ -34,14 +34,14 @@ public class Aula implements Comparable<Aula>, Serializable {
     /**
      * @brief Costruisce una nuova istanza di Aula.
      *
-     * @param id       Codice identificativo univoco dell'aula (non nullo e non vuoto).
+     * @param codice   Codice identificativo univoco dell'aula (non nullo e non vuoto).
      * @param nome     Nome dell'aula (non nullo).
      * @param edificio Edificio in cui è situata l'aula (non nullo).
      * @param piano    Piano dell'edificio in cui si trova l'aula.
      * @param capienza Capienza dell'aula.
      * @pre capienza > 0
      */
-    public Aula(String id, String nome, String edificio, int piano, int capienza) {
+    public Aula(String codice, String nome, String edificio, int piano, int capienza) {
         throw new UnsupportedOperationException("Da implementare");
     }
 
@@ -79,9 +79,9 @@ public class Aula implements Comparable<Aula>, Serializable {
 
     /**
      * @brief Restituisce il codice identificativo univoco dell'aula.
-     * @return L'identificativo dell'aula.
+     * @return Il codice identificativo dell'aula.
      */
-    public String getId() {
+    public String getCodice() {
         throw new UnsupportedOperationException("Da implementare");
     }
 
@@ -120,7 +120,7 @@ public class Aula implements Comparable<Aula>, Serializable {
     /**
      * @brief Verifica l'uguaglianza tra questa aula e un altro oggetto.
      *
-     * Due aule sono considerate uguali se hanno lo stesso codice identificativo (@ref id).
+     * Due aule sono considerate uguali se hanno lo stesso codice identificativo (@ref codice).
      *
      * @param o L'oggetto da confrontare.
      * @return @c true se i due oggetti rappresentano la stessa aula, @c false altrimenti.
