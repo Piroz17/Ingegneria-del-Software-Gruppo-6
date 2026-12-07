@@ -34,8 +34,7 @@ public class ControllerPrincipale {
     /**
      * @brief Inizializza il controller caricando l'archivio all'avvio 
      * 
-     * Se memoria.carica() lancia IOException mostra un errore con un Alert e parte con un archivio vuoto (NF3).,
-     * gestisce l'inizializzazione di un archivio vuoto e la notifica tramite Alert.
+     * Se memoria.carica() lancia IOException mostra un errore con un Alert e parte con un archivio vuoto (NF3).
      */
     public void inizializza() {
         throw new UnsupportedOperationException("Da implementare");
