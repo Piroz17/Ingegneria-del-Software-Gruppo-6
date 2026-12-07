@@ -37,9 +37,9 @@ public class ElencoPrenotazioni implements Serializable {
      * se c'è anche un solo conflitto non inserisce nulla (RF11.3).
      *
      * @param p                  La prenotazione da inserire (per una serie, la prima occorrenza).
-     * @return La lista delle date in conflitto: vuota se l'inserimento è riuscito.
+     * @return True se l'inserimento ha avuto successo, false se c'e' stato un conflitto.
      */
-    public List<LocalDate> inserisciPrenotazione(Prenotazione p) {
+    public boolean inserisciPrenotazione(Prenotazione p) {
         throw new UnsupportedOperationException("Da implementare");
     }
     
@@ -53,9 +53,9 @@ public class ElencoPrenotazioni implements Serializable {
      * 
      * @param codice                Il codice della prenotazione da modificare.
      * @param aggiornata            La prenotazione che dovrà sostituire quella modificata.
-     * @return Le date in conflitto: una lista vuota significa che la modifica è salvata; se c'è anche un solo conflitto non modifica nulla (RF17.2)
+     * @return True se la modifica e' andata a buon fine, false se c'e' stato un errore. (RF17.2)
      */
-    public List<LocalDate> modificaPrenotazione(String codice, Prenotazione aggiornata){
+    public boolean modificaPrenotazione(String codice, Prenotazione aggiornata){
         throw new UnsupportedOperationException("Da implementare");
     }
 

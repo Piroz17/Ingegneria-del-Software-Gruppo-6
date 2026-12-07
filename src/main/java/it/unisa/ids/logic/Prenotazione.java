@@ -20,28 +20,25 @@ public class Prenotazione implements Serializable {
     private final String codice;
 
     /** @brief Nome dell'attività associata alla prenotazione. */
-    private String nome;
+    private final String nome;
 
     /** @brief Docente responsabile della prenotazione. */
-    private Docente responsabile;
+    private final Docente responsabile;
 
     /** @brief Tipologia dell'attività (es. lezione, esame, seminario). */
-    private String tipo;
+    private final String tipo;
 
     /** @brief Data e ora di inizio della prenotazione. */
-    private LocalDateTime inizio;
+    private final LocalDateTime inizio;
 
     /** @brief Data e ora di fine della prenotazione. */
-    private LocalDateTime fine;
+    private final LocalDateTime fine;
 
     /** @brief Identificativo della serie nel caso di prenotazione ricorrente. */
-    private String serieId;
-
-    /** @brief Flag che indica se la prenotazione appartiene a una serie ricorrente. */
-    private boolean ricorrenza;
+    private final String serieId;
 
     /** @brief Aula a cui è assegnata la prenotazione. */
-    private Aula aula;
+    private final Aula aula;
 
     /**
      * @brief Costruttore della classe Prenotazione.
@@ -64,6 +61,7 @@ public class Prenotazione implements Serializable {
         this.fine = fine;
         this.aula = aula;
         this.serieId = serieId;
+        this.codice = hashCode();
         throw new UnsupportedOperationException("Da implementare");
     }
 
@@ -136,7 +134,7 @@ public class Prenotazione implements Serializable {
      * @return true se la prenotazione è ricorrente, false altrimenti.
      */
     public boolean isRicorrente() {
-        throw new UnsupportedOperationException("Da implementare");
+        return (sereID != null);
     }
 
     /**
