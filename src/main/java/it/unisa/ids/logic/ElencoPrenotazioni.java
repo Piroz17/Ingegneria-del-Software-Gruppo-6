@@ -37,15 +37,14 @@ public class ElencoPrenotazioni implements Serializable {
      * Controlla le sovrapposizioni sia dell'aula (RF11.2) sia del docente (RF11.4):
      * se c'è anche un solo conflitto non inserisce nulla (RF11.3).
      * 
-     * @pre: p non e' un dato nullo.
-     * @pre: I dati di p sono validi ed operabili.
-     * 
-     * @post Se il risultato è @c true, la prenotazione è presente nel sistema senza conflitti di aula o docente.
-     * @post Se il risultato è @c false, lo stato delle prenotazioni nel sistema rimane invariato. 
+     * @pre p non è nullo e i suoi dati sono validi.
+     *
+     * @post Se la lista restituita è vuota, la prenotazione (o l'intera serie) è presente nel sistema senza conflitti di aula o docente.
+     * @post Se la lista non è vuota, lo stato delle prenotazioni nel sistema rimane invariato. 
      *
      * @param p                  La prenotazione da inserire (per una serie, la prima occorrenza).
      * @param dataFineRicorrenza Data della fine della ricorrenza
-     * @return LocalDateList
+     * @return Le date in conflitto (RF11.3); lista vuota se l'inserimento è riuscito.
      */
     public List<LocalDate> inserisciPrenotazione(Prenotazione p, LocalDate dataFineRicorrenza) {
         throw new UnsupportedOperationException("Da implementare");
@@ -59,17 +58,16 @@ public class ElencoPrenotazioni implements Serializable {
      * l'aula e l'orario di @p aggiornata, mantenendo la data di ciascuna (RF17.4).
      * Nel controllo delle sovrapposizioni di aula e docente ignora le prenotazioni che sta modificando. 
      * 
-     * @pre: codice e' un codice valido.
-     * @pre: Il dato di tipo Prenotazione non e' nullo.
-     * @pre: I dati proposti sono validi ed operabili.
-     * 
-     * @post Se il risultato è @c true, la prenotazione viene modificata a dovere il dato modificato viene reso presente nel sistema.
-     * @post Se il risultato è @c false, la modifica non e' andata a buon fine. 
+     * @pre codice è il codice di una prenotazione esistente.
+     * @pre aggiornata non è nulla e i suoi dati sono validi.
+     *
+     * @post Se la lista restituita è vuota, la prenotazione (ed eventualmente le occorrenze future della serie) è stata modificata.
+     * @post Se la lista non è vuota, lo stato delle prenotazioni nel sistema rimane invariato. 
      * 
      * @param codice                Il codice della prenotazione da modificare.
      * @param aggiornata            La prenotazione che dovrà sostituire quella modificata.
      * @param modificaSerieFutura   Se modificare istanze future.
-     * @return ListLocalDate (RF17.2)
+     * @return Le date in conflitto (RF17.2); lista vuota se la modifica è riuscita.
      */
     public List<LocalDate> modificaPrenotazione(String codice, Prenotazione aggiornata, boolean modificaSerieFutura){
         throw new UnsupportedOperationException("Da implementare");
@@ -82,17 +80,16 @@ public class ElencoPrenotazioni implements Serializable {
      * Se @p eliminaSerieFutura è @c true e la prenotazione fa parte di una serie,
      * elimina anche tutte le occorrenze future della serie (RF12.2).
      * 
-     * @pre: codice e' un codice valido.
-     * @pre: I dati proposti sono validi ed operabili.
-     * 
-     * @post Se il risultato è @c true, la prenotazione viene eliminata dal sistema.
-     * @post Se il risultato è @c false, la modifica non e' andata a buon fine. 
+     * @pre codice non è nullo.
+     *
+     * @post Se il risultato è @c true, la prenotazione (ed eventualmente le occorrenze future della serie) non è più presente nel sistema.
+     * @post Se il risultato è @c false, lo stato delle prenotazioni nel sistema rimane invariato. 
      *
      * @param codice             Il codice della prenotazione da eliminare.
-     * @param dataFineRicorrenza Data della fine della ricorrenza.
-     * @return ListLocalDate
+     * @param eliminaSerieFutura Se @c true elimina anche le occorrenze future della serie.
+     * @return @c true se la prenotazione è stata eliminata, @c false se non esiste.
      */
-    public boolean eliminaPrenotazione(String codice, LocalDate dataFineRicorrenza) {
+    public boolean eliminaPrenotazione(String codice, boolean eliminaSerieFutura) {
         throw new UnsupportedOperationException("Da implementare");
     }  
 
@@ -134,7 +131,7 @@ public class ElencoPrenotazioni implements Serializable {
      *
      * @param docente Il docente di cui eliminare tutte le prenotazioni, passate e future.
      */
-    void boolean eliminaPrenotazioniDocente(Docente docente, boolean eliminaSerieFutura) {
+    void eliminaPrenotazioniDocente(Docente docente) {
         throw new UnsupportedOperationException("Da implementare");
     }
 

@@ -6,6 +6,7 @@ package it.unisa.ids.logic;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 /**
  * @brief Rappresenta una prenotazione di un'aula per una specifica attività didattica o evento.
@@ -40,9 +41,6 @@ public class Prenotazione implements Serializable {
     /** @brief Aula a cui è assegnata la prenotazione. */
     private final Aula aula;
 
-   //* @brief campo ricorrenza */
-    private final boolean ricorrenza;
-
     /**
      * @brief Costruttore della classe Prenotazione.
      *
@@ -64,7 +62,7 @@ public class Prenotazione implements Serializable {
         this.fine = fine;
         this.aula = aula;
         this.serieId = serieId;
-        this.codice = String.valueOf(hashCode());
+        this.codice = UUID.randomUUID().toString();
         throw new UnsupportedOperationException("Da implementare");
     }
 
@@ -137,7 +135,7 @@ public class Prenotazione implements Serializable {
      * @return true se la prenotazione è ricorrente, false altrimenti.
      */
     public boolean isRicorrente() {
-        return (serieID != null);
+        return serieId != null;
     }
 
     /**
