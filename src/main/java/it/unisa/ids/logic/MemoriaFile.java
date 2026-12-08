@@ -51,10 +51,18 @@ public class MemoriaFile implements Memoria {
      * Se il file non esiste restituisce un archivio vuoto (primo avvio, RF15.3).
      *
      * @return L'oggetto Archivio caricato dal file.
-     * @throws IOException Se si verifica un errore durante la lettura del file.
+     * @throws IOException Se si verifica un errore durante la lettura del file
+     *  o se il file non contiene un archivio valido.
      */
     @Override
     public Archivio carica() throws IOException {
-        throw new UnsupportedOperationException("Da implementare");
+        if (!Files.exists(Paths.get(percorsoFile))) {
+            return new Archivio();
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(percorsoFile))) {
+            return (Archivio) in.readObject();
+        } catch (ClassNotFoundException | ClassCastException e) {
+            throw new IOException("Il file " + percorsoFile + " non contiene un archivio valido", e);
+        }
     }
 }
