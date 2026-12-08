@@ -5,12 +5,11 @@
 package it.unisa.ids.logic;
 
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 
 /**
  * @brief Gestisce il salvataggio e il caricamento dell'archivio su un file locale.
@@ -56,13 +55,12 @@ public class MemoriaFile implements Memoria {
      */
     @Override
     public Archivio carica() throws IOException {
-        if (!Files.exists(Paths.get(percorsoFile))) {
-            return new Archivio();
-        }
         try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(percorsoFile))) {
             return (Archivio) in.readObject();
+        } catch (FileNotFoundException e) {
+            return new Archivio();
         } catch (ClassNotFoundException | ClassCastException e) {
-            throw new IOException("Il file " + percorsoFile + " non contiene un archivio valido", e);
+            throw new IOException("Il file " + percorsoFile + " non contiene un archivio valido");
         }
     }
 }
