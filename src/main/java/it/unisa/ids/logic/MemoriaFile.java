@@ -4,7 +4,13 @@
  */
 package it.unisa.ids.logic;
 
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 /**
  * @brief Gestisce il salvataggio e il caricamento dell'archivio su un file locale.
@@ -33,7 +39,9 @@ public class MemoriaFile implements Memoria {
      */
     @Override
     public void salva(Archivio archivio) throws IOException {
-        throw new UnsupportedOperationException("Da implementare");
+        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(percorsoFile))) {
+            out.writeObject(archivio);
+        }
     }
 
     /**
