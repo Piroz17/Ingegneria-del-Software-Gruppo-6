@@ -64,24 +64,16 @@ public class ElencoPrenotazioni implements Serializable {
                     
             while (!inizioCorrente.toLocalDate().isAfter(dataFineRicorrenza)) {
                 
-                Prenotazione occorrenza = new Prenotazione(
-                    UUID.randomUUID().toString(),
-                    p.getAula(),
-                    p.getResponsabile(),
-                    p.getTipo(),
-                    datainizio,
-                    datafine,
-                    serieId
-                );
+                Prenotazione occorrenza = new Prenotazione(p.getResponsabile(), p.getNome(), p.getTipo(), dataInizio, dataFine, p.getAula(), serieId);
 
-                candidate.add(occorrenza);
-                inizioCorrente = inizioCorrente.plusWeeks(1);
-                fineCorrente = fineCorrente.plusWeeks(1);
+                aggiunte.add(occorrenza);
+                datainizio = inizioCorrente.plusWeeks(1);
+                datafine = fineCorrente.plusWeeks(1);
             }
         }    
         
         
-        for (Prenotazione c : candidate) {
+        for (Prenotazione c : aggiunte) {
             boolean haConflitto = false;
             for (Prenotazione esistente : this.prenotazioni) {
                 if (esistente.siSovrappone(c)) {
@@ -136,15 +128,7 @@ public class ElencoPrenotazioni implements Serializable {
         
         sostituisci.add(target);
         
-        Prenotazione principale = new Prenotazione(
-            target.getCodice(),
-            aggiornata.getAula(),
-            aggiornata.getDocente(),
-            aggiornata.getAttivita(),
-            aggiornata.getInizio(),
-            aggiornata.getFine(),
-            target.getSerieId()
-        );
+        Prenotazione principale = new Prenotazione(aggiornata.getResponsabile(), aggiornata.getNome(), aggiornata.getTipo(), aggiornata.getInizio(), aggiornata.getFine(), aggiornata.getAula(), target.getSerieId());;
         nuovo.add(principale);
         
         if (modificaSerieFutura && target.getSerieId() == null) {
@@ -156,8 +140,8 @@ public class ElencoPrenotazioni implements Serializable {
                 sostituisci.add(p);
 
                 LocalDate dataOccorrenza = p.getInizio().toLocalDate();
-                LocalDateTime nuovoInizio = dataOccorrenza.atTime(ninizio);
-                LocalDateTime nuovaFine = dataOccorrenza.atTime(nfine);
+                LocalDateTime nuovoInizio = dataOccorrenza.atTime(ninizio).toLocalTime();
+                LocalDateTime nuovaFine = dataOccorrenza.atTime(nfine).toLocalTime();
                 
                 Prenotazione futuraAggiornata = new Prenotazione(
                         p.getCodice(),

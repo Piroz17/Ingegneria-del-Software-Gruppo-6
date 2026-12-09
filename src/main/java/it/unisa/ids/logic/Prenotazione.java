@@ -188,11 +188,11 @@ public class Prenotazione implements Serializable {
      */
     @Override
     public boolean equals(Object o) {
-        if (other == this) {
+        if (o == this) {
             return true;
         }
         
-        if (other instanceof Prenotazione) {
+        if (o instanceof Prenotazione) {
             Prenotazione p = (Prenotazione) o;
             return this.codice.equals(p.getCodice());
         }
