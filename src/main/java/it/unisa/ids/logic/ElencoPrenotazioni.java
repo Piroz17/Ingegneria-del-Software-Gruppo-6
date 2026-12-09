@@ -143,15 +143,7 @@ public class ElencoPrenotazioni implements Serializable {
                 LocalDateTime nuovoInizio = dataOccorrenza.atTime(ninizio).toLocalTime();
                 LocalDateTime nuovaFine = dataOccorrenza.atTime(nfine).toLocalTime();
                 
-                Prenotazione futuraAggiornata = new Prenotazione(
-                        p.getCodice(),
-                        aggiornata.getAula(),
-                        p.getDocente(),        
-                        p.getTipo(),       
-                        nuovoInizio,
-                        nuovaFine,
-                        p.getSerieId()
-                );
+                Prenotazione futuraAggiornata = new Prenotazione(p.getResponsabile(), p.getNome(), p.getTipo(), nuovoInizio, nuovaFine, aggiornata.getAula(), p.getSerieId());
 
                 nuovo.add(futuraAggiornata);
             }
