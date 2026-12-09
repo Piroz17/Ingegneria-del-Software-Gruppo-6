@@ -9,6 +9,7 @@ import java.io.Serializable;
 /**
  * @class Aula
  * @brief Entità che modella un'aula del dipartimento.
+ * @invariant capienza > 0
  *
  * Ogni aula è identificata univocamente dal proprio @ref codice e può essere
  * confrontata con altre aule per edificio (ordine alfabetico) e capienza crescente.
@@ -39,7 +40,10 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @param edificio Edificio in cui è situata l'aula (non nullo).
      * @param piano    Piano dell'edificio in cui si trova l'aula.
      * @param capienza Capienza dell'aula.
-     * @pre capienza > 0
+     * 
+     * @pre codice non vuoto e alfanumerico (RF6.5); capienza > 0
+     * @post i get restituiscono i valori passati al costruttore
+     * 
      */
     public Aula(String codice, String nome, String edificio, int piano, int capienza) {
         throw new UnsupportedOperationException("Da implementare");
@@ -97,6 +101,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @brief Modifica la capienza dell'aula.
      * @param capienza La nuova capienza dell'aula.
      * @pre capienza > 0
+     * @post getCapienza() == capienza
      */
     public void setCapienza(int capienza) {
         throw new UnsupportedOperationException("Da implementare");

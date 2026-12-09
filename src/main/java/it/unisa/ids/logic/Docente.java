@@ -9,6 +9,7 @@ import java.io.Serializable;
 /**
  * @class Docente
  * @brief Entità che modella un docente del dipartimento.
+ * @invariant l'email termina con @unisa.it
  *
  * Ogni docente è identificato univocamente dalla propria email istituzionale (@ref email)
  * che deve terminare con "@unisa.it". Può essere confrontato con altri docenti in ordine
@@ -31,7 +32,11 @@ public class Docente implements Comparable<Docente>, Serializable {
      * @param email   Email istituzionale del docente (deve terminare con "@unisa.it").
      * @param nome    Nome del docente (non nullo).
      * @param cognome Cognome del docente (non nullo).
+     * 
      * @throws EmailNonValidaException Se l'email fornita non termina con "@unisa.it".
+     * 
+     * @pre nome e cognome non nulli 
+     * @post i get restituiscono i valori passati al costruttore
      */
     public Docente(String email, String nome, String cognome) throws EmailNonValidaException {
     }
@@ -79,6 +84,8 @@ public class Docente implements Comparable<Docente>, Serializable {
      *
      * @param email La nuova email del docente (deve terminare con "@unisa.it").
      * @throws EmailNonValidaException Se la nuova email non termina con "@unisa.it".
+     * 
+     * @post se non lancia eccezioni getEmail() == email; altrimenti l'email resta la precedente.
      */
     public void setEmail(String email) throws EmailNonValidaException {
     }

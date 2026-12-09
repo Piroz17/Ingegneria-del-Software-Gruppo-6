@@ -32,6 +32,9 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
 
     /**
      * @brief Inserisce una nuova aula nell'elenco.
+     * 
+     * @pre a != null 
+     * @post se ritorna false esisteva già un'aula con lo stesso codice e l'elenco è invariato (RF6.2).
      *
      * @param a L'aula da registrare.
      * @return @c true se l'inserimento va a buon fine, @c false se esiste già
@@ -50,6 +53,10 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
      * @param codice        Il codice identificativo dell'aula da modificare.
      * @param nuovoNome     Il nuovo nome dell'aula.
      * @param nuovaCapienza La nuova capienza dell'aula (deve essere maggiore di 0).
+     * 
+     * @pre nuovoNome non vuoto; nuovaCapienza >0
+     * @post se ritorna true nome e/o capienza sono aggiornati, gli altri rimangono invariati (RF7.1)
+     * 
      * @return @c true se la modifica riesce, @c false se l'aula non esiste.
      */
     public boolean modificaAula(String codice, String nuovoNome, int nuovaCapienza) {
@@ -62,6 +69,9 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
      * Metodo con visibilità di package: viene invocato esclusivamente da
      * @ref Archivio.rimuoviAula() per evitare di rimuovere un'aula senza
      * eliminare le prenotazioni associate.
+     * 
+     * @post se restituisce true l'aula è stata trovata ed eliminata
+     * @post se restituisce false l'elenco è invariato.
      *
      * @param codice Il codice identificativo dell'aula da eliminare.
      * @return @c true se l'aula è stata trovata ed eliminata, @c false altrimenti.
@@ -80,6 +90,9 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
      * @param nome           Nome dell'aula da cercare.
      * @param edificio       Edificio in cui si trova l'aula.
      * @param capienzaMinima Capienza minima richiesta per l'aula.
+     * 
+     * @post contiene solo le aule che rispettano i filtri indicati, ordinate per edificio e capienza (RF9.3)
+     * 
      * @return La lista delle aule corrispondenti ai criteri di ricerca, ordinata per edificio e capienza.
      */
     public List<Aula> cercaAule(String codice, String nome, String edificio, int capienzaMinima) {

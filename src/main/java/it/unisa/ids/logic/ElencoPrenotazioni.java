@@ -103,6 +103,8 @@ public class ElencoPrenotazioni implements Serializable {
      *
      * @param aula    L'aula di cui mostrare le prenotazioni, oppure @c null per non filtrare.
      * @param docente Il docente di cui mostrare le prenotazioni, oppure @c null per non filtrare.
+     * 
+     * @post contiene solo prenotazioni con inizio successivo all'istante attuale, che rispettano i filtri non nulli, ordinate per data e ora (RF14);
      * @return La lista delle prenotazioni non decorse che rispettano i filtri, eventualmente vuota.
      */
     public List<Prenotazione> getPrenotazioniNonDecorse(Aula aula, Docente docente) {
@@ -115,6 +117,10 @@ public class ElencoPrenotazioni implements Serializable {
      * @param aula   L'aula da controllare.
      * @param inizio Data e ora di inizio della fascia oraria.
      * @param fine   Data e ora di fine della fascia oraria.
+     * 
+     * @pre aula != null; inizio è prima di fine.
+     * @post restituisce true se e solo se esiste una prenotazione dell'aula nella fascia oraria indicate.
+     * 
      * @return @c true se l'aula ha almeno una prenotazione sovrapposta alla fascia indicata,
      *         @c false se è libera.
      */
@@ -130,6 +136,9 @@ public class ElencoPrenotazioni implements Serializable {
      * lasciando nell'archivio le sue prenotazioni.
      *
      * @param docente Il docente di cui eliminare tutte le prenotazioni, passate e future.
+     * 
+     * @pre docente != null
+     * @post nell'elenco non esistono più prenotazioni riferite a @ref docente.
      */
     void eliminaPrenotazioniDocente(Docente docente) {
         throw new UnsupportedOperationException("Da implementare");
@@ -143,6 +152,9 @@ public class ElencoPrenotazioni implements Serializable {
      * lasciando nell'archivio le sue prenotazioni.
      *
      * @param aula L'aula di cui eliminare tutte le prenotazioni, passate e future.
+     * 
+     * @pre aula != null
+     * @post nell'elenco non esistono più prenotazioni nell'aula indicata.
      */
     void eliminaPrenotazioniAula(Aula aula) {
         throw new UnsupportedOperationException("Da implementare");
