@@ -158,6 +158,7 @@ Attributi privati</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Entità che modella un'aula del dipartimento. </p>
+<dl class="section invariant"><dt>Invariante</dt><dd>capienza &gt; 0</dd></dl>
 <p>Ogni aula è identificata univocamente dal proprio <a class="el" href="#aed25a4d48ca1672884c322403ad3292c" title="codice">codice</a> e può essere confrontata con altre aule per edificio (ordine alfabetico) e capienza crescente. Implementa <code>Serializable</code> per consentire la persistenza su file dell'archivio. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
 <a id="a91175b18416583f408b2ceba183ff905" name="a91175b18416583f408b2ceba183ff905"></a>
@@ -201,11 +202,12 @@ Attributi privati</h2></td></tr>
     <tr><td class="paramname">nome</td><td>Nome dell'aula (non nullo). </td></tr>
     <tr><td class="paramname">edificio</td><td>Edificio in cui è situata l'aula (non nullo). </td></tr>
     <tr><td class="paramname">piano</td><td>Piano dell'edificio in cui si trova l'aula. </td></tr>
-    <tr><td class="paramname">capienza</td><td>Capienza dell'aula. </td></tr>
+    <tr><td class="paramname">capienza</td><td>Capienza dell'aula.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>capienza &gt; 0 </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>codice non vuoto e alfanumerico (RF6.5); capienza &gt; 0 </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>i get restituiscono i valori passati al costruttore </dd></dl>
 
 </div>
 </div>
@@ -407,6 +409,7 @@ Attributi privati</h2></td></tr>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondizione</dt><dd>capienza &gt; 0 </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd><a class="el" href="#a1a4c5934b10e2234641fc8bb365152bf" title="Restituisce la capienza dell&#39;aula.">getCapienza()</a> == capienza </dd></dl>
 
 </div>
 </div>
@@ -432,6 +435,8 @@ Attributi privati</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>il valore non è vuoto. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd><a class="el" href="#a34502d251b7544c0d2918c4653f8dc7f" title="Restituisce il nome dell&#39;aula.">getNome()</a> == nome. </dd></dl>
 
 </div>
 </div>

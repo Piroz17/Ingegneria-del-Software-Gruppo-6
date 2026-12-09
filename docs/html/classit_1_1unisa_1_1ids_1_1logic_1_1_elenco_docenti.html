@@ -126,7 +126,7 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:a10c6139163c5937298f3a435dac08a53" id="r_a10c6139163c5937298f3a435dac08a53"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a10c6139163c5937298f3a435dac08a53">ElencoDocenti</a> ()</td></tr>
 <tr class="memdesc:a10c6139163c5937298f3a435dac08a53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce un nuovo elenco docenti vuoto.  <br /></td></tr>
 <tr class="memitem:acbd44a018d2ea8aa439d20556c3bba99" id="r_acbd44a018d2ea8aa439d20556c3bba99"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#acbd44a018d2ea8aa439d20556c3bba99">inserisciDocente</a> (<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html">Docente</a> docente)</td></tr>
-<tr class="memdesc:acbd44a018d2ea8aa439d20556c3bba99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce un nuovo docente nell'elenco.  <br /></td></tr>
+<tr class="memdesc:acbd44a018d2ea8aa439d20556c3bba99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce un nuovo docente nell'elenco (RF1).  <br /></td></tr>
 <tr class="memitem:a4e9399e6e26f97720e561d902db5f1b8" id="r_a4e9399e6e26f97720e561d902db5f1b8"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4e9399e6e26f97720e561d902db5f1b8">cercaDocente</a> (String testo)</td></tr>
 <tr class="memdesc:a4e9399e6e26f97720e561d902db5f1b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca i docenti il cui cognome o la cui email contiene il testo indicato.  <br /></td></tr>
 <tr class="memitem:a3cb922566837367b2a3bb89cbf669731" id="r_a3cb922566837367b2a3bb89cbf669731"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a3cb922566837367b2a3bb89cbf669731">modificaDocente</a> (String email, String nuovoNome, String nuovoCognome, String nuovaEmail)  throws <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_email_non_valida_exception.html">EmailNonValidaException</a> </td></tr>
@@ -163,6 +163,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Costruisce un nuovo elenco docenti vuoto. </p>
+<dl class="section post"><dt>Postcondizione</dt><dd>l'elenco è vuoto. </dd></dl>
 
 </div>
 </div>
@@ -186,10 +187,11 @@ Attributi privati</h2></td></tr>
 <p>I risultati vengono restituiti in ordine alfabetico crescente per cognome e nome.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">testo</td><td>La stringa di ricerca da confrontare con cognome ed email. </td></tr>
+    <tr><td class="paramname">testo</td><td>La stringa di ricerca da confrontare con cognome ed email.</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>la lista è ordinata per cognome e nome e non è modificabile. </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>La lista dei docenti corrispondenti al criterio di ricerca, ordinata. </dd></dl>
 
 </div>
@@ -219,6 +221,9 @@ Attributi privati</h2></td></tr>
 
 <p>Elimina il docente associato all'email specificata. </p>
 <p>Metodo con visibilità di package: viene invocato esclusivamente da <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html#a09450e55e46aa888b47c4f6db9048cdb" title="Archivio.rimuoviDocente()">Archivio.rimuoviDocente()</a> per evitare di rimuovere un docente senza eliminare le sue prenotazioni.</p>
+<dl class="section post"><dt>Postcondizione</dt><dd>true il docente non è più nell'elenco. </dd>
+<dd>
+false l'elenco è invariato.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">mail</td><td>L'email istituzionale del docente da eliminare. </td></tr>
@@ -245,6 +250,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Restituisce tutti i docenti registrati nell'elenco. </p>
+<dl class="section post"><dt>Postcondizione</dt><dd>la lista è ordinata per cognome e nome e non è modificabile. </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>La lista completa dei docenti ordinati in ordine alfabetico per cognome e nome. </dd></dl>
 
 </div>
@@ -264,7 +270,11 @@ Attributi privati</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Inserisce un nuovo docente nell'elenco. </p>
+<p>Inserisce un nuovo docente nell'elenco (RF1). </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>docente != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se restituisce true il docente è stato inserito con successo. </dd>
+<dd>
+Se restituisce false esisteva un docente con la stessa mail e l'inserimento è fallito (RF1.3).</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">docente</td><td>Il docente da registrare. </td></tr>
@@ -311,10 +321,14 @@ Attributi privati</h2></td></tr>
     <tr><td class="paramname">email</td><td>L'email attuale del docente da modificare. </td></tr>
     <tr><td class="paramname">nuovoNome</td><td>Il nuovo nome del docente. </td></tr>
     <tr><td class="paramname">nuovoCognome</td><td>Il nuovo cognome del docente. </td></tr>
-    <tr><td class="paramname">nuovaEmail</td><td>La nuova email istituzionale del docente. </td></tr>
+    <tr><td class="paramname">nuovaEmail</td><td>La nuova email istituzionale del docente.</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>nuovoNome, nuovoCognome, nuovaEmail non vuoti(i campi vuoti li completa il controller RF2.4) </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>se restituisce true i dati sono stati aggiornati </dd>
+<dd>
+se restituisce false l'elenco è invariato (il docente non esiste o la mail è gia in elenco).</dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se la modifica riesce, <code>false</code> se il docente non esiste o se <code class="param">nuovaEmail</code> è già associata a un altro docente. </dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">

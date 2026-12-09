@@ -184,6 +184,7 @@ Attributi privati</h2></td></tr>
 
 <p>Carica l'archivio salvato dal file specificato. </p>
 <p>L'archivio gestito dal sistema è unico. Se il file non esiste restituisce un archivio vuoto (primo avvio, RF15.3).</p>
+<dl class="section post"><dt>Postcondizione</dt><dd>se il file non esiste restituisce un archivio vuoto(RF15.3).</dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>L'oggetto <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html" title="Punto di accesso unico ai dati del sistema: docenti, aule e prenotazioni.">Archivio</a> caricato dal file. </dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
@@ -215,10 +216,12 @@ Attributi privati</h2></td></tr>
 <p>Tutti i dati, se già presenti, vengono sovrascritti.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">archivio</td><td>L'archivio da salvare. </td></tr>
+    <tr><td class="paramname">archivio</td><td>L'archivio da salvare.</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>archivio != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>lanciando <a class="el" href="#aa5596ec343ab62d2be349190d2e7ee34" title="carica()">carica()</a> successivamente ci viene restituito un archivio con i dati precedentemente salvati.</dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
     <tr><td class="paramname">IOException</td><td>Se si verifica un errore durante la scrittura sul file. </td></tr>

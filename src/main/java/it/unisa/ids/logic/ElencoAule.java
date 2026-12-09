@@ -114,6 +114,8 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
      * @brief Restituisce un iteratore per scorrere le aule presenti nell'elenco.
      *
      * @return Un @c Iterator sugli oggetti @ref Aula contenuti nella lista.
+     * 
+     * @post si riescono a scorrere tutte le aule dell'elenco(facoltativo).
      */
     @Override
     public Iterator<Aula> iterator() {

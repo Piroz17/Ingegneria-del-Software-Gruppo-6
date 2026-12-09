@@ -141,6 +141,9 @@ Membri pubblici</h2></td></tr>
 <tr class="memdesc:ac4e51a6eccf3ca6e2259bba26fd11548"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'identificativo della serie ricorrente.  <br /></td></tr>
 <tr class="memitem:a21af5859cc2e61cca6281b106d51b013" id="r_a21af5859cc2e61cca6281b106d51b013"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a21af5859cc2e61cca6281b106d51b013">getCodice</a> ()</td></tr>
 <tr class="memdesc:a21af5859cc2e61cca6281b106d51b013"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il codice univoco della prenotazione.  <br /></td></tr>
+<tr class="memitem:a996a37c72c0457c42553a5f99d6fee23" id="r_a996a37c72c0457c42553a5f99d6fee23"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a996a37c72c0457c42553a5f99d6fee23">setInizio</a> (LocalDateTime inizio)</td></tr>
+<tr class="memitem:ab255d4d7eb1a676d5991d15b34ecea81" id="r_ab255d4d7eb1a676d5991d15b34ecea81"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab255d4d7eb1a676d5991d15b34ecea81">setFine</a> (LocalDateTime fine)</td></tr>
+<tr class="memitem:a196989e7a1d5cc49c869a54f6186659a" id="r_a196989e7a1d5cc49c869a54f6186659a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a196989e7a1d5cc49c869a54f6186659a">setSerieId</a> (String serieId)</td></tr>
 <tr class="memitem:a9794d3e87c27c2ca98e3e7822cae0eda" id="r_a9794d3e87c27c2ca98e3e7822cae0eda"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a9794d3e87c27c2ca98e3e7822cae0eda">isRicorrente</a> ()</td></tr>
 <tr class="memdesc:a9794d3e87c27c2ca98e3e7822cae0eda"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se la prenotazione fa parte di una serie ricorrente.  <br /></td></tr>
 <tr class="memitem:a4b60afe9ef323d7385450ccf129537a7" id="r_a4b60afe9ef323d7385450ccf129537a7"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a4b60afe9ef323d7385450ccf129537a7">siSovrappone</a> (<a class="el" href="#a3f5523e6cdd063b0d94e86e98a8fbfec">Prenotazione</a> p)</td></tr>
@@ -173,6 +176,7 @@ Attributi privati</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Rappresenta una prenotazione di un'aula per una specifica attività didattica o evento. </p>
+<dl class="section invariant"><dt>Invariante</dt><dd>inizio è temporalmente prima di fine</dd></dl>
 <p>La classe gestisce i metadati della prenotazione (responsabile, nome, tipo, fascia oraria, aula assegnata ed eventuale appartenenza a una serie ricorrente) ed è serializzabile per consentirne la persistenza su archivio. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
 <a id="a3f5523e6cdd063b0d94e86e98a8fbfec" name="a3f5523e6cdd063b0d94e86e98a8fbfec"></a>
@@ -229,10 +233,12 @@ Attributi privati</h2></td></tr>
     <tr><td class="paramname">inizio</td><td>La data e ora di inizio della prenotazione. </td></tr>
     <tr><td class="paramname">fine</td><td>La data e ora di fine della prenotazione. </td></tr>
     <tr><td class="paramname">aula</td><td>L'aula assegnata alla prenotazione. </td></tr>
-    <tr><td class="paramname">serieId</td><td>L'identificativo della serie ricorrente (null se singola). </td></tr>
+    <tr><td class="paramname">serieId</td><td>L'identificativo della serie ricorrente (null se singola).</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>responsabile, aula, inizio, fine != null; fine è dopo inizio (RF11.5). </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd><a class="el" href="#a21af5859cc2e61cca6281b106d51b013" title="Restituisce il codice univoco della prenotazione.">getCodice()</a> è univoco; gli attributi non cambiano più(immutabile). </dd></dl>
 
 </div>
 </div>
@@ -463,6 +469,57 @@ Attributi privati</h2></td></tr>
 
 </div>
 </div>
+<a id="ab255d4d7eb1a676d5991d15b34ecea81" name="ab255d4d7eb1a676d5991d15b34ecea81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab255d4d7eb1a676d5991d15b34ecea81">&#9670;&#160;</a></span>setFine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.ids.logic.Prenotazione.setFine </td>
+          <td>(</td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>fine</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a996a37c72c0457c42553a5f99d6fee23" name="a996a37c72c0457c42553a5f99d6fee23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a996a37c72c0457c42553a5f99d6fee23">&#9670;&#160;</a></span>setInizio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.ids.logic.Prenotazione.setInizio </td>
+          <td>(</td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>inizio</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a196989e7a1d5cc49c869a54f6186659a" name="a196989e7a1d5cc49c869a54f6186659a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a196989e7a1d5cc49c869a54f6186659a">&#9670;&#160;</a></span>setSerieId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.ids.logic.Prenotazione.setSerieId </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>serieId</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a4b60afe9ef323d7385450ccf129537a7" name="a4b60afe9ef323d7385450ccf129537a7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4b60afe9ef323d7385450ccf129537a7">&#9670;&#160;</a></span>siSovrappone()</h2>
 
@@ -486,7 +543,11 @@ Attributi privati</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>true se le due prenotazioni sono in conflitto, false altrimenti. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>true se le due prenotazioni sono in conflitto, false altrimenti.</dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>p != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>restituisce true se e solo se le fasce si sovrappongono (ciascuna inizia prima che l'altra finisca) </dd>
+<dd>
+e hanno la stessa aula o responsabile. </dd></dl>
 
 </div>
 </div>
