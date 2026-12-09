@@ -126,7 +126,7 @@ public class ElencoPrenotazioni implements Serializable {
      * @brief Elimina tutte le prenotazioni di un docente (RF3.2).
      *
      * Metodo con visibilità di package: viene invocato esclusivamente da
-     * @ref Archivio::rimuoviDocente, così un docente non può essere rimosso
+     * @ref Archivio.rimuoviDocente(), così un docente non può essere rimosso
      * lasciando nell'archivio le sue prenotazioni.
      *
      * @param docente Il docente di cui eliminare tutte le prenotazioni, passate e future.
@@ -139,7 +139,7 @@ public class ElencoPrenotazioni implements Serializable {
      * @brief Elimina tutte le prenotazioni di un'aula (RF8.2).
      *
      * Metodo con visibilità di package: viene invocato esclusivamente da
-     * @ref Archivio::rimuoviAula, così un'aula non può essere rimossa
+     * @ref Archivio.rimuoviAula(), così un'aula non può essere rimossa
      * lasciando nell'archivio le sue prenotazioni.
      *
      * @param aula L'aula di cui eliminare tutte le prenotazioni, passate e future.

@@ -52,7 +52,7 @@ public class ControllerAule {
      * @brief Salva le modifiche a nome e capienza dell'aula selezionata (RF7).
      *
      * I campi lasciati vuoti mantengono il valore attuale dell'aula (RF7.3):
-     * il controller passa a ElencoAule::modificaAula il nome e la capienza
+     * il controller passa a ElencoAule.modificaAula il nome e la capienza
      * attuali al posto dei campi vuoti. Se la modifica riesce salva l'archivio.
      */
     public void salvaModifiche() {
@@ -63,7 +63,7 @@ public class ControllerAule {
      * @brief Rimuove l'aula selezionata e tutte le sue prenotazioni (RF8).
      *
      * Chiede conferma all'amministratore; se confermato chiama
-     * Archivio::rimuoviAula e salva l'archivio.
+     * Archivio.rimuoviAula e salva l'archivio.
      */
     public void rimuoviAulaSelezionata() {
         throw new UnsupportedOperationException("Da implementare");
@@ -72,7 +72,7 @@ public class ControllerAule {
     /**
      * @brief Cerca le aule secondo i filtri inseriti (RF9).
      *
-     * Usa ElencoAule::cercaAule con codice, nome, edificio e capienza minima;
+     * Usa ElencoAule.cercaAule con codice, nome, edificio e capienza minima;
      * i filtri lasciati vuoti non vengono applicati. Mostra i risultati nella
      * tabella, ordinati per edificio e capienza (RF9.3).
      */
@@ -90,7 +90,7 @@ public class ControllerAule {
     /**
      * @brief Cerca le aule libere nella data e fascia oraria indicate (RF13).
      *
-     * Usa Archivio::getAuleDisponibili e mostra i risultati nella tabella.
+     * Usa Archivio.getAuleDisponibili() e mostra i risultati nella tabella.
      */
     public void cercaAuleLibere() {
         throw new UnsupportedOperationException("Da implementare");

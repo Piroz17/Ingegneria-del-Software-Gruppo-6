@@ -56,9 +56,9 @@ public class ControllerPrenotazioni {
      * Se un dato obbligatorio manca o non è valido non registra nulla e indica
      * il dato da correggere. Se è selezionato "Ricorrente settimanale" crea una
      * serie fino alla data di fine ricorrenza. Chiama
-     * ElencoPrenotazioni::inserisciPrenotazione: se ci sono conflitti mostra le
+     * ElencoPrenotazioni.inserisciPrenotazione(): se ci sono conflitti mostra le
      * date in conflitto (RF11.3) e le aule alternative suggerite da
-     * Archivio::suggerisciAuleAlternative (RF16); altrimenti salva l'archivio.
+     * Archivio.suggerisciAuleAlternative() (RF16); altrimenti salva l'archivio.
      */
     public void confermaPrenotazione() {
         throw new UnsupportedOperationException("Da implementare");
@@ -71,7 +71,7 @@ public class ControllerPrenotazioni {
      * (RF17.1). Se è
      * selezionato "Applica modifica a serie futura" la modifica vale per tutte
      * le occorrenze future della serie (RF17.4). Chiama
-     * ElencoPrenotazioni::modificaPrenotazione: se ci sono conflitti mostra le
+     * ElencoPrenotazioni.modificaPrenotazione(): se ci sono conflitti mostra le
      * date in conflitto (RF17.2); altrimenti salva l'archivio.
      */
     public void salvaModifica() {
@@ -83,7 +83,7 @@ public class ControllerPrenotazioni {
      *
      * Chiede conferma all'amministratore; se la prenotazione fa parte di una
      * serie chiede anche se eliminare tutte le occorrenze future (RF12.2).
-     * Chiama ElencoPrenotazioni::eliminaPrenotazione e salva l'archivio.
+     * Chiama ElencoPrenotazioni.eliminaPrenotazione() e salva l'archivio.
      */
     public void eliminaPrenotazioneSelezionata() {
         throw new UnsupportedOperationException("Da implementare");
@@ -92,7 +92,7 @@ public class ControllerPrenotazioni {
     /**
      * @brief Mostra le prenotazioni non decorse filtrate per aula e/o docente (RF14).
      *
-     * Usa ElencoPrenotazioni::getPrenotazioniNonDecorse con l'aula e il docente
+     * Usa ElencoPrenotazioni.getPrenotazioniNonDecorse() con l'aula e il docente
      * scelti nei filtri; "Tutte le aule" e "Tutti i docenti" corrispondono a
      * nessun filtro (RF14.3).
      */

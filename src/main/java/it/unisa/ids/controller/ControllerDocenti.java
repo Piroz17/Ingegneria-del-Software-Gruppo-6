@@ -42,7 +42,7 @@ public class ControllerDocenti {
      *
      * Se un dato manca o l'email non termina con "@unisa.it" (RF1.2) non registra
      * il docente e indica il dato da correggere. Se l'email è già usata mostra
-     * un messaggio di errore (RF1.3). Usa ElencoDocenti::inserisciDocente; se
+     * un messaggio di errore (RF1.3). Usa ElencoDocenti.inserisciDocente(); se
      * l'inserimento riesce salva l'archivio.
      */
     public void registraDocente() {
@@ -52,7 +52,7 @@ public class ControllerDocenti {
     /**
      * @brief Salva le modifiche a nome, cognome ed email del docente selezionato (RF2).
      *
-     * Usa ElencoDocenti::modificaDocente; se l'email non è valida o è già usata
+     * Usa ElencoDocenti.modificaDocente(); se l'email non è valida o è già usata
      * da un altro docente mostra un messaggio di errore (RF2.3). Se la modifica
      * riesce salva l'archivio.
      * I campi lasciati vuoti mantengono il valore attuale del docente (RF2.4).
@@ -64,7 +64,7 @@ public class ControllerDocenti {
     /**
      * @brief Rimuove il docente selezionato e tutte le sue prenotazioni (RF3).
      * Chiede conferma all'amministratore; se confermato chiama
-     * Archivio::rimuoviDocente (RF3.2) e salva l'archivio.
+     * Archivio.rimuoviDocente() (RF3.2) e salva l'archivio.
      */
     public void rimuoviDocenteSelezionato() {
         throw new UnsupportedOperationException("Da implementare");
@@ -73,7 +73,7 @@ public class ControllerDocenti {
     /**
      * @brief Cerca i docenti il cui cognome o email contiene il testo inserito (RF5).
      *
-     * Usa ElencoDocenti::cercaDocente (RF5.1) e mostra i risultati nella
+     * Usa ElencoDocenti.cercaDocente() (RF5.1) e mostra i risultati nella
      * tabella, ordinati per cognome e nome (RF5.2).
      */
     public void cercaDocenti() {
@@ -83,7 +83,7 @@ public class ControllerDocenti {
     /**
      * @brief Svuota il filtro di ricerca e mostra tutti i docenti registrati (RF4).
      *
-     * Usa ElencoDocenti::getTuttiIDocenti e mostra i risultati nella tabella,
+     * Usa ElencoDocenti.getTuttiIDocenti() e mostra i risultati nella tabella,
      * ordinati per cognome e nome (RF4.1).
      */
     public void mostraTuttiIDocenti() {

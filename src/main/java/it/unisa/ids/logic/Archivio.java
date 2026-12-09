@@ -16,9 +16,9 @@ import java.util.List;
  * le rimozioni a cascata (un docente o un'aula vengono rimossi insieme a tutte
  * le loro prenotazioni) e la ricerca delle aule disponibili.
  *
- * Archivio non dipende da @ref Memoria e non salva da solo: il salvataggio lo fa il controller,
+ * Archivio non dipende da Memoria e non salva da solo: il salvataggio lo fa il controller,
  * che dopo ogni inserimento, modifica o rimozione confermata chiama
- * Memoria::salva (RF15.1) e all'avvio chiama Memoria::carica (RF15.2, RF15.3).
+ * Memoria.salva() (RF15.1) e all'avvio chiama Memoria.carica() (RF15.2, RF15.3).
  */
 public class Archivio implements Serializable {
 
@@ -65,8 +65,8 @@ public class Archivio implements Serializable {
      * @brief Rimuove un docente e tutte le sue prenotazioni (RF3.2).
      *
      * Elimina prima le prenotazioni del docente con
-     * ElencoPrenotazioni::eliminaPrenotazioniDocente e poi il docente con
-     * ElencoDocenti::eliminaDocente, così non restano prenotazioni senza docente.
+     * ElencoPrenotazioni.eliminaPrenotazioniDocente() e poi il docente con
+     * ElencoDocenti.eliminaDocente(), così non restano prenotazioni senza docente.
      *
      * @param email L'email del docente da rimuovere.
      * @return @c true se il docente esisteva ed è stato rimosso, @c false se non esiste.
@@ -79,8 +79,8 @@ public class Archivio implements Serializable {
      * @brief Rimuove un'aula e tutte le sue prenotazioni (RF8.2).
      *
      * Elimina prima le prenotazioni dell'aula con
-     * ElencoPrenotazioni::eliminaPrenotazioniAula e poi l'aula con
-     * ElencoAule::eliminaAula, così non restano prenotazioni senza aula.
+     * ElencoPrenotazioni.eliminaPrenotazioniAula() e poi l'aula con
+     * ElencoAule.eliminaAula(), così non restano prenotazioni senza aula.
      *
      * @param codice Il codice dell'aula da rimuovere.
      * @return @c true se l'aula esisteva ed è stata rimossa, @c false se non esiste.

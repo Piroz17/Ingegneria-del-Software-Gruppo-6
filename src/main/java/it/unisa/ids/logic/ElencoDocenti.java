@@ -14,7 +14,7 @@ import java.util.List;
  * Permette di inserire, modificare, cercare e visualizzare i docenti registrati.
  * L'eliminazione ha visibilità di package affinché possa essere invocata solo da
  * @ref Archivio, garantendo la rimozione contestuale delle prenotazioni associate.
- * Implementa @c Serializable per consentire la persistenza su file.
+ * Implementa @c Serializable per consentire la persistenza su file. 
  */
 public class ElencoDocenti implements Serializable {
 
@@ -32,7 +32,7 @@ public class ElencoDocenti implements Serializable {
      * @brief Elimina il docente associato all'email specificata.
      *
      * Metodo con visibilità di package: viene invocato esclusivamente da
-     * @ref Archivio::rimuoviDocente per evitare di rimuovere un docente senza
+     * @ref Archivio.rimuoviDocente() per evitare di rimuovere un docente senza
      * eliminare le sue prenotazioni.
      *
      * @param mail L'email istituzionale del docente da eliminare.

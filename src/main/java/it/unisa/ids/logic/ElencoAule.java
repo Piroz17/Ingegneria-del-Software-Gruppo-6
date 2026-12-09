@@ -60,7 +60,7 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
      * @brief Elimina l'aula associata al codice identificativo specificato.
      *
      * Metodo con visibilità di package: viene invocato esclusivamente da
-     * @ref Archivio::rimuoviAula per evitare di rimuovere un'aula senza
+     * @ref Archivio.rimuoviAula() per evitare di rimuovere un'aula senza
      * eliminare le prenotazioni associate.
      *
      * @param codice Il codice identificativo dell'aula da eliminare.
