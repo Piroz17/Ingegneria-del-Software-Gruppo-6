@@ -12,7 +12,7 @@ di un dipartimento universitario (Ingegneria del Software, 2026/27).
 ## Requisiti
 - Java 17 o superiore
 - Maven 3.8 o superiore
-- Doxygen (solo per rigenerare la documentazione)
+- Doxygen 1.18.0 (solo per rigenerare la documentazione)
 
 ## Comandi
 Dalla cartella principale del repository:
