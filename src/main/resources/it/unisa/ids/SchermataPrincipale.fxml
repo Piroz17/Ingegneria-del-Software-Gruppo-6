@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="650.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <VBox alignment="CENTER" spacing="8.0" style="-fx-background-color: #2c3e50;" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="25.0" left="20.0" right="20.0" top="25.0" />
+         </padding>
+         <children>
+            <Label text="Sistema di Prenotazione Aule Universitarie" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="26.0" />
+               </font>
+            </Label>
+            <Label text="Pannello di Gestione Amministratore" textFill="#bdc3c7">
+               <font>
+                  <Font size="15.0" />
+               </font>
+            </Label>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <HBox alignment="CENTER" spacing="40.0" BorderPane.alignment="CENTER">
+         <children>
+            <Button fx:id="btnDocenti" mnemonicParsing="false" onAction="#apriSchermataDocenti" prefHeight="160.0" prefWidth="220.0" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 8;" text="Gestione Docenti" textAlignment="CENTER" wrapText="true">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Button>
+            <Button fx:id="btnAule" mnemonicParsing="false" onAction="#apriSchermataAule" prefHeight="160.0" prefWidth="220.0" style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-background-radius: 8;" text="Gestione Aule" textAlignment="CENTER" wrapText="true">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Button>
+            <Button fx:id="btnPrenotazioni" mnemonicParsing="false" onAction="#apriSchermataPrenotazioni" prefHeight="160.0" prefWidth="220.0" style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-background-radius: 8;" text="Gestione Prenotazioni" textAlignment="CENTER" wrapText="true">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Button>
+         </children>
+      </HBox>
+   </center>
+   <bottom>
+      <HBox alignment="CENTER_LEFT" style="-fx-background-color: #ecf0f1; -fx-border-color: #bdc3c7; -fx-border-width: 1 0 0 0;" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+         </padding>
+         <children>
+            <Label fx:id="lblStato" text="Stato: Archivio caricato correttamente." textFill="#7f8c8d" />
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>
