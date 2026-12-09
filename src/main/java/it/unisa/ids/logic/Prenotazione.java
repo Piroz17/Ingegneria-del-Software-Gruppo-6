@@ -164,7 +164,7 @@ public class Prenotazione implements Serializable {
      * @post e hanno la stessa aula o responsabile.
      */
     public boolean siSovrappone(Prenotazione p) {
-        boolean sovrappostoOrario = this.inizio.isBefore(p.getFine()) || this.fine.isAfter(p.getInizio()); // Controllo fascia oraria
+        boolean sovrappostoOrario = this.inizio.isBefore(p.getFine()) && this.fine.isAfter(p.getInizio()); // Controllo fascia oraria
         boolean sovrappostoDocente = p.getResponsabile().equals(this.responsabile); // Controllo docente
         boolean sovrappostoAula = p.getAula().equals(this.aula); // Controllo aula
         
@@ -177,7 +177,7 @@ public class Prenotazione implements Serializable {
      */
     @Override
     public int hashCode() {
-        return Objects.hashCode(this.responsabile, this.inizio, this.fine);
+        return codice.hashCode();
     }
 
     /**
@@ -194,7 +194,7 @@ public class Prenotazione implements Serializable {
         
         if (other instanceof Prenotazione) {
             Prenotazione p = (Prenotazione) o;
-            return this.codice == p.getCodice();
+            return this.codice.equals(p.getCodice());
         }
         return false;
     }
