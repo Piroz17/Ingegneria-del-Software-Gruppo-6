@@ -50,6 +50,7 @@ public class ElencoPrenotazioni implements Serializable {
      * @return Le date in conflitto (RF11.3); lista vuota se l'inserimento è riuscito.
      */
     public List<LocalDate> inserisciPrenotazione(Prenotazione p, LocalDate dataFineRicorrenza) {
+        
         List<Prenotazioni> aggiunte = new ArrayList<>;
         List<LocalDate> conflitti = new ArrayList<>;
         
@@ -72,13 +73,15 @@ public class ElencoPrenotazioni implements Serializable {
             }     
         }
         
-        for (Prenotazione p : prenotazioni) {
-            for (Prenotazione a : aggiunte) {
-                if (a.siSovrappone(p)) {
-                    conflitti.add(a.getInizio.toLocalDate());
-                }
+        for (Prenotazione p : candidate) {
+            boolean haConflitto = this.prenotazioni.stream()
+                    .anyMatch(esistente -> esistente.siSovrappone(p));
+
+            if (haConflitto) {
+                conflitti.add(p.getInizio().toLocalDate());
             }
         }
+        
         
         if (conflitti.isEmpty()) {
             this.prenotazioni.addAll(aggiunte);
@@ -107,7 +110,70 @@ public class ElencoPrenotazioni implements Serializable {
      * @return Le date in conflitto (RF17.2); lista vuota se la modifica è riuscita.
      */
     public List<LocalDate> modificaPrenotazione(String codice, Prenotazione aggiornata, boolean modificaSerieFutura){
-        throw new UnsupportedOperationException("Da implementare");
+        
+        List<Prenotazione> sostituisci = new ArrayList<>();
+        List<Prenotazione> nuovo = new ArrayList<>();
+        Prenotazione target = null;
+        
+        for (Prenotazione p : this.prenotazioni) {
+            if (p.getCodice.equals(codice)) {
+                target = p;
+                break;
+            }
+        }
+        
+        sostituisci.add(target);
+        
+        Prenotazione principale = new Prenotazione(aggiornata);
+        principale.setCodice(target.getCodice());
+        principale.setSerieId(target.getSerieId());
+        nuovo.add(principale);
+        
+        if (modificaSerieFutura && target.getSerieId() == null) {
+            LocalDate ninizio = aggiornata.getInizio().toLocalDate();
+            LocalDate nfine = aggiornata.getFine().toLocalDate();
+            
+            long durataGiorni = java.time.temporal.ChronoUnit.DAYS.between(ninizio, nfine);
+            
+            for (Prenotazione p : this.prenotazioni) {
+                
+                boolean stessaserie = target.getSerieID().equals(p.getSerieID());
+                boolean prenotazionefutura = p.getInizio().isAfter(target.getInizio());
+                
+                if (stessaserie && prenotazionefutura) {
+                    sostituisci.add(p);
+                    
+                    Prenotazione naggiornata = new Prenotazione(aggiornata);
+                    naggiornata.setCodice(p.getCodice());
+                    naggiornata.setSerieId(p.getSerieId());
+                    n.aggiornata.setAula(p.getAula());
+                    
+                    LocalDate dataoccorrenza = p.getInizio().toLocalDate();
+                    naggiornata.setInizio(LocalDateTime.of(dataoccorrenza, ninizio));
+                    naggiornata.setFine(LocalDateTime.of(dataoccorrenza, nfine));
+                    
+                    nuovo.add(naggiornata);
+                }
+            }
+        }
+        
+        List<LocalDate> conflitti = new ArrayList<>();
+        for (Prenotazione p : nuoveVersioni) {
+            boolean haConflitto = this.prenotazioni.stream()
+                    .filter(esistente -> !daSostituire.contains(esistente))
+                    .anyMatch(esistente -> esistente.siSovrappone(p));
+
+            if (haConflitto) {
+                conflitti.add(p.getInizio().toLocalDate());
+            }
+        }
+        
+        if (conflitti.isEmpty()) {
+            this.prenotazioni.removeAll(sostituisci);
+            this.prenotazioni.addAll(nuovo);
+        }
+        
+        return conflitti;
     }
 
     /**
