@@ -63,7 +63,6 @@ public class Prenotazione implements Serializable {
         this.aula = aula;
         this.serieId = serieId;
         this.codice = UUID.randomUUID().toString();
-        throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
@@ -149,7 +148,7 @@ public class Prenotazione implements Serializable {
      * @return true se le due prenotazioni sono in conflitto, false altrimenti.
      */
     public boolean siSovrappone(Prenotazione p) {
-        throw new UnsupportedOperationException("Da implementare");
+        return p.getFine() == this.getFine();
     }
 
     /**
@@ -158,7 +157,7 @@ public class Prenotazione implements Serializable {
      */
     @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("Da implementare");
+        return Objects.hashCode(this.responsabile, this.inizio, this.fine);
     }
 
     /**
@@ -169,7 +168,7 @@ public class Prenotazione implements Serializable {
      */
     @Override
     public boolean equals(Object o) {
-        throw new UnsupportedOperationException("Da implementare");
+        return (Prenotazione) o.getCodice() == this.codice;
     }
 
     /**
@@ -178,6 +177,7 @@ public class Prenotazione implements Serializable {
      */
     @Override
     public String toString() {
-        throw new UnsupportedOperationException("Da implementare");
+        return "Responabile: "+getResponsabile()+", Aula: "+getAula()+
+               "Data Inizio e Fine: "+getInizio()+", "+getFine();
     }
 }
