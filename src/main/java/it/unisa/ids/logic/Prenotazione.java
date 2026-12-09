@@ -7,6 +7,7 @@ package it.unisa.ids.logic;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.UUID;
+import java.util.Objects;
 
 /**
  * @brief Rappresenta una prenotazione di un'aula per una specifica attività didattica o evento.
@@ -214,7 +215,7 @@ public class Prenotazione implements Serializable {
      */
     public boolean siSovrappone(Prenotazione p) {
         boolean sovrappostoOrario = this.inizio.isBefore(p.getFine()) || this.fine.isAfter(p.getInizio()); // Controllo fascia oraria
-        boolean sovrappostoDocente = p.getDocente().equals(this.docente); // Controllo docente
+        boolean sovrappostoDocente = p.getResponsabile().equals(this.responsabile); // Controllo docente
         boolean sovrappostoAula = p.getAula().equals(this.aula); // Controllo aula
         
         return sovrappostoOrario && (sovrappostoDocente || sovrappostoAula);
