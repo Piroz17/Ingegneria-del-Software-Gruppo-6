@@ -9,7 +9,7 @@ import java.io.Serializable;
 /**
  * @class Docente
  * @brief Entità che modella un docente del dipartimento.
- * @invariant l'email termina con @unisa.it
+ * @invariant l'email termina con "@unisa.it"
  *
  * Ogni docente è identificato univocamente dalla propria email istituzionale (@ref email)
  * che deve terminare con "@unisa.it". Può essere confrontato con altri docenti in ordine

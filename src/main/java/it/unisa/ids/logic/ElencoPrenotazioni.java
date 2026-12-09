@@ -175,7 +175,7 @@ public class ElencoPrenotazioni implements Serializable {
      * @param docente Il docente di cui eliminare tutte le prenotazioni, passate e future.
      * 
      * @pre docente != null
-     * @post nell'elenco non esistono più prenotazioni riferite a @ref docente.
+     * @post nell'elenco non esistono più prenotazioni riferite a docente.
      */
     void eliminaPrenotazioniDocente(Docente docente) {
         throw new UnsupportedOperationException("Da implementare");

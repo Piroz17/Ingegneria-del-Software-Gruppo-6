@@ -167,6 +167,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Costruisce un nuovo elenco prenotazioni vuoto. </p>
+<dl class="section post"><dt>Postcondizione</dt><dd>l'elenco è vuoto. </dd></dl>
 
 </div>
 </div>
@@ -234,10 +235,12 @@ Se il risultato è <code>false</code>, lo stato delle prenotazioni nel sistema r
 <p>Metodo con visibilità di package: viene invocato esclusivamente da <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html#a9473a999fd9d2da23eefcbe64c088a34" title="Archivio.rimuoviAula()">Archivio.rimuoviAula()</a>, così un'aula non può essere rimossa lasciando nell'archivio le sue prenotazioni.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">aula</td><td>L'aula di cui eliminare tutte le prenotazioni, passate e future. </td></tr>
+    <tr><td class="paramname">aula</td><td>L'aula di cui eliminare tutte le prenotazioni, passate e future.</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>aula != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>nell'elenco non esistono più prenotazioni nell'aula indicata. </dd></dl>
 
 </div>
 </div>
@@ -268,10 +271,12 @@ Se il risultato è <code>false</code>, lo stato delle prenotazioni nel sistema r
 <p>Metodo con visibilità di package: viene invocato esclusivamente da <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html#a09450e55e46aa888b47c4f6db9048cdb" title="Archivio.rimuoviDocente()">Archivio.rimuoviDocente()</a>, così un docente non può essere rimosso lasciando nell'archivio le sue prenotazioni.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">docente</td><td>Il docente di cui eliminare tutte le prenotazioni, passate e future. </td></tr>
+    <tr><td class="paramname">docente</td><td>Il docente di cui eliminare tutte le prenotazioni, passate e future.</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>docente != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>nell'elenco non esistono più prenotazioni riferite a docente. </dd></dl>
 
 </div>
 </div>
@@ -299,10 +304,11 @@ Se il risultato è <code>false</code>, lo stato delle prenotazioni nel sistema r
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">aula</td><td>L'aula di cui mostrare le prenotazioni, oppure <code>null</code> per non filtrare. </td></tr>
-    <tr><td class="paramname">docente</td><td>Il docente di cui mostrare le prenotazioni, oppure <code>null</code> per non filtrare. </td></tr>
+    <tr><td class="paramname">docente</td><td>Il docente di cui mostrare le prenotazioni, oppure <code>null</code> per non filtrare.</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>contiene solo prenotazioni con inizio successivo all'istante attuale, che rispettano i filtri non nulli, ordinate per data e ora (RF14); </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>La lista delle prenotazioni non decorse che rispettano i filtri, eventualmente vuota. </dd></dl>
 
 </div>
@@ -372,10 +378,12 @@ Se la lista non è vuota, lo stato delle prenotazioni nel sistema rimane invaria
   <table class="params">
     <tr><td class="paramname">aula</td><td>L'aula da controllare. </td></tr>
     <tr><td class="paramname">inizio</td><td>Data e ora di inizio della fascia oraria. </td></tr>
-    <tr><td class="paramname">fine</td><td>Data e ora di fine della fascia oraria. </td></tr>
+    <tr><td class="paramname">fine</td><td>Data e ora di fine della fascia oraria.</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>aula != null; inizio è prima di fine. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>restituisce true se e solo se esiste una prenotazione dell'aula nella fascia oraria indicate.</dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se l'aula ha almeno una prenotazione sovrapposta alla fascia indicata, <code>false</code> se è libera. </dd></dl>
 
 </div>

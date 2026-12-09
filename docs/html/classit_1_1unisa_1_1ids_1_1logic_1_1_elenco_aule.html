@@ -165,6 +165,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Costruisce un nuovo elenco aule vuoto. </p>
+<dl class="section post"><dt>Postcondizione</dt><dd>l'elenco è vuoto. </dd></dl>
 
 </div>
 </div>
@@ -205,10 +206,11 @@ Attributi privati</h2></td></tr>
     <tr><td class="paramname">codice</td><td>Codice identificativo dell'aula da cercare. </td></tr>
     <tr><td class="paramname">nome</td><td>Nome dell'aula da cercare. </td></tr>
     <tr><td class="paramname">edificio</td><td>Edificio in cui si trova l'aula. </td></tr>
-    <tr><td class="paramname">capienzaMinima</td><td>Capienza minima richiesta per l'aula. </td></tr>
+    <tr><td class="paramname">capienzaMinima</td><td>Capienza minima richiesta per l'aula.</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>contiene solo le aule che rispettano i filtri indicati, ordinate per edificio e capienza (RF9.3)</dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>La lista delle aule corrispondenti ai criteri di ricerca, ordinata per edificio e capienza. </dd></dl>
 
 </div>
@@ -238,6 +240,9 @@ Attributi privati</h2></td></tr>
 
 <p>Elimina l'aula associata al codice identificativo specificato. </p>
 <p>Metodo con visibilità di package: viene invocato esclusivamente da <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html#a9473a999fd9d2da23eefcbe64c088a34" title="Archivio.rimuoviAula()">Archivio.rimuoviAula()</a> per evitare di rimuovere un'aula senza eliminare le prenotazioni associate.</p>
+<dl class="section post"><dt>Postcondizione</dt><dd>se restituisce true l'aula è stata trovata ed eliminata </dd>
+<dd>
+se restituisce false l'elenco è invariato.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">codice</td><td>Il codice identificativo dell'aula da eliminare. </td></tr>
@@ -284,6 +289,8 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Inserisce una nuova aula nell'elenco. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>a != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>se ritorna false esisteva già un'aula con lo stesso codice e l'elenco è invariato (RF6.2).</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">a</td><td>L'aula da registrare. </td></tr>
@@ -310,7 +317,8 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Restituisce un iteratore per scorrere le aule presenti nell'elenco. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>Un <code>Iterator</code> sugli oggetti <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html" title="Aula">Aula</a> contenuti nella lista. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Un <code>Iterator</code> sugli oggetti <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html" title="Aula">Aula</a> contenuti nella lista.</dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>si riescono a scorrere tutte le aule dell'elenco(facoltativo). </dd></dl>
 
 </div>
 </div>
@@ -344,10 +352,12 @@ Attributi privati</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">codice</td><td>Il codice identificativo dell'aula da modificare. </td></tr>
     <tr><td class="paramname">nuovoNome</td><td>Il nuovo nome dell'aula. </td></tr>
-    <tr><td class="paramname">nuovaCapienza</td><td>La nuova capienza dell'aula (deve essere maggiore di 0). </td></tr>
+    <tr><td class="paramname">nuovaCapienza</td><td>La nuova capienza dell'aula (deve essere maggiore di 0).</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>nuovoNome non vuoto; nuovaCapienza &gt;0 </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>se ritorna true nome e/o capienza sono aggiornati, gli altri rimangono invariati (RF7.1)</dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se la modifica riesce, <code>false</code> se l'aula non esiste. </dd></dl>
 
 </div>

@@ -138,7 +138,7 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:a0b2993657ba83be638b5e7e2b9639a17" id="r_a0b2993657ba83be638b5e7e2b9639a17"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a0b2993657ba83be638b5e7e2b9639a17">getAuleDisponibili</a> (LocalDateTime inizio, LocalDateTime fine, int capienzaMinima)</td></tr>
 <tr class="memdesc:a0b2993657ba83be638b5e7e2b9639a17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce le aule libere in una fascia oraria (RF13.1).  <br /></td></tr>
 <tr class="memitem:a26b847d2c2f8b2c023c2eb9e34b35ff2" id="r_a26b847d2c2f8b2c023c2eb9e34b35ff2"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a26b847d2c2f8b2c023c2eb9e34b35ff2">suggerisciAuleAlternative</a> (<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html">Prenotazione</a> p)</td></tr>
-<tr class="memdesc:a26b847d2c2f8b2c023c2eb9e34b35ff2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Suggerisce aule alternative per una prenotazione in conflitto (RF16).  <br /></td></tr>
+<tr class="memdesc:a26b847d2c2f8b2c023c2eb9e34b35ff2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Suggerisce una lista di aule alternative per la prenotazione che stiamo cercando.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Attributi privati</h2></td></tr>
@@ -167,6 +167,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Costruisce un archivio vuoto. </p>
+<dl class="section post"><dt>Postcondizione</dt><dd>i tre elenchi esistono e sono vuoti. </dd></dl>
 
 </div>
 </div>
@@ -201,10 +202,14 @@ Attributi privati</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">inizio</td><td>Data e ora di inizio della fascia oraria. </td></tr>
     <tr><td class="paramname">fine</td><td>Data e ora di fine della fascia oraria. </td></tr>
-    <tr><td class="paramname">capienzaMinima</td><td>Capienza minima richiesta. </td></tr>
+    <tr><td class="paramname">capienzaMinima</td><td>Capienza minima richiesta.</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>inizio è prima di fine; capienzaMinima &gt;= 0 </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>contiene tutte e sole le aule senza prenotazioni sovrapposte alla fascia temporale inserita </dd>
+<dd>
+e con capienza &gt;= capienzaMinima (capienza minima necessaria)(RF13).</dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>Le aule con capienza almeno <code class="param">capienzaMinima</code> e senza prenotazioni sovrapposte alla fascia indicata, eventualmente nessuna. </dd></dl>
 
 </div>
@@ -288,10 +293,14 @@ Attributi privati</h2></td></tr>
 <p>Elimina prima le prenotazioni dell'aula con <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_prenotazioni.html#a52c0f990930c9d36d9716c4800ec8113" title="Elimina tutte le prenotazioni di un&#39;aula (RF8.2).">ElencoPrenotazioni.eliminaPrenotazioniAula()</a> e poi l'aula con <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_aule.html#ab33fc913c39df4d19a2aec372f4326c7" title="Elimina l&#39;aula associata al codice identificativo specificato.">ElencoAule.eliminaAula()</a>, così non restano prenotazioni senza aula.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">codice</td><td>Il codice dell'aula da rimuovere. </td></tr>
+    <tr><td class="paramname">codice</td><td>Il codice dell'aula da rimuovere.</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>email (codice) != null. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>se restituisce true né l'aula né le sue prenotazioni sono più presenti. </dd>
+<dd>
+se restituisce false l'archivio è invariato.</dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se l'aula esisteva ed è stata rimossa, <code>false</code> se non esiste. </dd></dl>
 
 </div>
@@ -315,10 +324,14 @@ Attributi privati</h2></td></tr>
 <p>Elimina prima le prenotazioni del docente con <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_prenotazioni.html#a4546cf91e20be79ebe06f984a16de5d7" title="Elimina tutte le prenotazioni di un docente (RF3.2).">ElencoPrenotazioni.eliminaPrenotazioniDocente()</a> e poi il docente con <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_docenti.html#af7ce68d675cf32fe86bc8c1b4466d260" title="Elimina il docente associato all&#39;email specificata.">ElencoDocenti.eliminaDocente()</a>, così non restano prenotazioni senza docente.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">email</td><td>L'email del docente da rimuovere. </td></tr>
+    <tr><td class="paramname">email</td><td>L'email del docente da rimuovere.</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>email (codice) != null. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>se restituisce true né il docente né le sue prenotazioni sono più presenti. </dd>
+<dd>
+se restituisce false l'archivio è invariato.</dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se il docente esisteva ed è stato rimosso, <code>false</code> se non esiste. </dd></dl>
 
 </div>
@@ -338,13 +351,18 @@ Attributi privati</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Suggerisce aule alternative per una prenotazione in conflitto (RF16). </p>
+<p>Suggerisce una lista di aule alternative per la prenotazione che stiamo cercando. </p>
+<p>d'inserire. Si attiva nel caso in cui l'aula richiesta è occupata.(RF16).</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">p</td><td>La prenotazione che non si è potuta inserire. </td></tr>
+    <tr><td class="paramname">p</td><td>La prenotazione che non si è potuta inserire.</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>p != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>aule diverse da p.getAula(), libere nella fascia temporale di p, </dd>
+<dd>
+con capienza &gt;= quella di p.getAula() (RF16).</dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>Le aule libere nella stessa fascia oraria di <code class="param">p</code>, con capienza almeno uguale a quella dell'aula scelta, eventualmente nessuna. </dd></dl>
 
 </div>

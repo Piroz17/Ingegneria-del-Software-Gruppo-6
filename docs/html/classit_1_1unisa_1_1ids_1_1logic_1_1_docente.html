@@ -159,6 +159,7 @@ Attributi privati</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Entità che modella un docente del dipartimento. </p>
+<dl class="section invariant"><dt>Invariante</dt><dd>l'email termina con "@unisa.it"</dd></dl>
 <p>Ogni docente è identificato univocamente dalla propria email istituzionale (<a class="el" href="#ae261b8ec33ba6e8449849728170ac571" title="email">email</a>) che deve terminare con "@unisa.it". Può essere confrontato con altri docenti in ordine alfabetico per cognome e nome. Implementa <code>Serializable</code> per la persistenza su file. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
 <a id="afb38c0bdd430a1c5d1c6515ea53a852f" name="afb38c0bdd430a1c5d1c6515ea53a852f"></a>
@@ -190,16 +191,18 @@ Attributi privati</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">email</td><td>Email istituzionale del docente (deve terminare con "@unisa.it"). </td></tr>
     <tr><td class="paramname">nome</td><td>Nome del docente (non nullo). </td></tr>
-    <tr><td class="paramname">cognome</td><td>Cognome del docente (non nullo). </td></tr>
+    <tr><td class="paramname">cognome</td><td>Cognome del docente (non nullo).</td></tr>
   </table>
   </dd>
 </dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_email_non_valida_exception.html" title="Eccezione controllata per la validazione dell&#39;email istituzionale di un docente.">EmailNonValidaException</a></td><td>Se l'email fornita non termina con "@unisa.it". </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_email_non_valida_exception.html" title="Eccezione controllata per la validazione dell&#39;email istituzionale di un docente.">EmailNonValidaException</a></td><td>Se l'email fornita non termina con "@unisa.it".</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>nome e cognome non nulli </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>i get restituiscono i valori passati al costruttore </dd></dl>
 
 </div>
 </div>
@@ -390,10 +393,12 @@ Attributi privati</h2></td></tr>
 <p>Modifica il cognome del docente. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">cognome</td><td>Il nuovo cognome del docente (non nullo). </td></tr>
+    <tr><td class="paramname">cognome</td><td>Il nuovo cognome del docente (non nullo).</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>il valore non è vuoto </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd><a class="el" href="#aee09021f520bc15cb696b49edc447ca0" title="Restituisce il cognome del docente.">getCognome()</a> == Cognome. </dd></dl>
 
 </div>
 </div>
@@ -421,10 +426,11 @@ Attributi privati</h2></td></tr>
 </dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_email_non_valida_exception.html" title="Eccezione controllata per la validazione dell&#39;email istituzionale di un docente.">EmailNonValidaException</a></td><td>Se la nuova email non termina con "@unisa.it". </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_email_non_valida_exception.html" title="Eccezione controllata per la validazione dell&#39;email istituzionale di un docente.">EmailNonValidaException</a></td><td>Se la nuova email non termina con "@unisa.it".</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>se non lancia eccezioni <a class="el" href="#a168fcc1ed754f10bc6418e63c330eb1d" title="Restituisce l&#39;email istituzionale del docente.">getEmail()</a> == email; altrimenti l'email resta la precedente. </dd></dl>
 
 </div>
 </div>
@@ -446,10 +452,12 @@ Attributi privati</h2></td></tr>
 <p>Modifica il nome del docente. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">nome</td><td>Il nuovo nome del docente (non nullo). </td></tr>
+    <tr><td class="paramname">nome</td><td>Il nuovo nome del docente (non nullo).</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>il valore non è vuoto </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd><a class="el" href="#a52f6da0e8e93a2b987daf651acca91ec" title="Restituisce il nome del docente.">getNome()</a> == nome. </dd></dl>
 
 </div>
 </div>
