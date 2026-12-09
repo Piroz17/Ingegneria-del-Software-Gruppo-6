@@ -23,6 +23,8 @@ public class ElencoDocenti implements Serializable {
 
     /**
      * @brief Costruisce un nuovo elenco docenti vuoto.
+     * 
+     * @post l'elenco è vuoto.
      */
     public ElencoDocenti() {
         throw new UnsupportedOperationException("Da implementare");
@@ -34,6 +36,9 @@ public class ElencoDocenti implements Serializable {
      * Metodo con visibilità di package: viene invocato esclusivamente da
      * @ref Archivio.rimuoviDocente() per evitare di rimuovere un docente senza
      * eliminare le sue prenotazioni.
+     * 
+     * @post true il docente non è più nell'elenco.
+     * @post false l'elenco è invariato.
      *
      * @param mail L'email istituzionale del docente da eliminare.
      * @return @c true se il docente è stato trovato ed eliminato, @c false altrimenti.
@@ -43,7 +48,11 @@ public class ElencoDocenti implements Serializable {
     }
 
     /**
-     * @brief Inserisce un nuovo docente nell'elenco.
+     * @brief Inserisce un nuovo docente nell'elenco (RF1).
+     * 
+     * @pre docente != null
+     * @post Se restituisce true il docente è stato inserito con successo.
+     * @post Se restituisce false esisteva un docente con la stessa mail e l'inserimento è fallito (RF1.3).
      *
      * @param docente Il docente da registrare.
      * @return @c true se l'inserimento va a buon fine, @c false se esiste già un docente
@@ -59,6 +68,8 @@ public class ElencoDocenti implements Serializable {
      * I risultati vengono restituiti in ordine alfabetico crescente per cognome e nome.
      *
      * @param testo La stringa di ricerca da confrontare con cognome ed email.
+     * 
+     * @post la lista è ordinata per cognome e nome e non è modificabile.
      * @return La lista dei docenti corrispondenti al criterio di ricerca, ordinata.
      */
     public List<Docente> cercaDocente(String testo) {
@@ -75,6 +86,11 @@ public class ElencoDocenti implements Serializable {
      * @param nuovoNome    Il nuovo nome del docente.
      * @param nuovoCognome Il nuovo cognome del docente.
      * @param nuovaEmail   La nuova email istituzionale del docente.
+     * 
+     * @pre nuovoNome, nuovoCognome, nuovaEmail non vuoti(i campi vuoti li completa il controller RF2.4)
+     * @post se restituisce true i dati sono stati aggiornati
+     * @post se restituisce false l'elenco è invariato (il docente non esiste o la mail è gia in elenco).
+     * 
      * @return @c true se la modifica riesce, @c false se il docente non esiste o se
      *         @p nuovaEmail è già associata a un altro docente.
      * @throws EmailNonValidaException Se @p nuovaEmail non termina con "@unisa.it".
@@ -86,7 +102,7 @@ public class ElencoDocenti implements Serializable {
 
     /**
      * @brief Restituisce tutti i docenti registrati nell'elenco.
-     *
+     * @post la lista è ordinata per cognome e nome e non è modificabile.
      * @return La lista completa dei docenti ordinati in ordine alfabetico per cognome e nome.
      */
     public List<Docente> getTuttiIDocenti() {

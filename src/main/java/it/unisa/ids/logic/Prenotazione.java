@@ -10,6 +10,8 @@ import java.util.UUID;
 
 /**
  * @brief Rappresenta una prenotazione di un'aula per una specifica attività didattica o evento.
+ * 
+ * @invariant inizio è temporalmente prima di fine 
  *
  * La classe gestisce i metadati della prenotazione (responsabile, nome, tipo, fascia oraria,
  * aula assegnata ed eventuale appartenenza a una serie ricorrente) ed è serializzabile per
@@ -53,6 +55,9 @@ public class Prenotazione implements Serializable {
      * @param fine La data e ora di fine della prenotazione.
      * @param aula L'aula assegnata alla prenotazione.
      * @param serieId L'identificativo della serie ricorrente (null se singola).
+     * 
+     * @pre responsabile, aula, inizio, fine != null; fine è dopo inizio (RF11.5).
+     * @post getCodice() è univoco; gli attributi non cambiano più(immutabile).
      */
     public Prenotazione(Docente responsabile, String nome, String tipo, LocalDateTime inizio, LocalDateTime fine, Aula aula, String serieId) {
         this.responsabile = responsabile;
@@ -157,6 +162,10 @@ public class Prenotazione implements Serializable {
      *
      * @param p La prenotazione con cui verificare la sovrapposizione.
      * @return true se le due prenotazioni sono in conflitto, false altrimenti.
+     * 
+     * @pre p != null
+     * @post restituisce true se e solo se le fasce si sovrappongono (ciascuna inizia prima che l'altra finisca) 
+     * @post e hanno la stessa aula o responsabile.
      */
     public boolean siSovrappone(Prenotazione p) {
         boolean sovrappostoOrario = p.getInizio() == this.inizio || p.getFine() == this.fine; // Controllo fascia oraria

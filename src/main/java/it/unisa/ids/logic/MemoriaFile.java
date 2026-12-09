@@ -34,6 +34,10 @@ public class MemoriaFile implements Memoria {
      * Tutti i dati, se già presenti, vengono sovrascritti.
      *
      * @param archivio L'archivio da salvare.
+     * 
+     * @pre archivio != null
+     * @post lanciando @ref carica() successivamente ci viene restituito un archivio con i dati precedentemente salvati.
+     * 
      * @throws IOException Se si verifica un errore durante la scrittura sul file.
      */
     @Override
@@ -48,6 +52,8 @@ public class MemoriaFile implements Memoria {
      *
      * L'archivio gestito dal sistema è unico.
      * Se il file non esiste restituisce un archivio vuoto (primo avvio, RF15.3).
+     * 
+     * @post se il file non esiste restituisce un archivio vuoto(RF15.3).
      *
      * @return L'oggetto Archivio caricato dal file.
      * @throws IOException Se si verifica un errore durante la lettura del file

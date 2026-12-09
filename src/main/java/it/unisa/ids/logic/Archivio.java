@@ -33,6 +33,8 @@ public class Archivio implements Serializable {
 
     /**
      * @brief Costruisce un archivio vuoto.
+     * 
+     * @post i tre elenchi esistono e sono vuoti.
      */
     public Archivio() {
     }
@@ -69,6 +71,11 @@ public class Archivio implements Serializable {
      * ElencoDocenti.eliminaDocente(), così non restano prenotazioni senza docente.
      *
      * @param email L'email del docente da rimuovere.
+     * 
+     * @pre email (codice) != null.
+     * @post se restituisce true né il docente né le sue prenotazioni sono più presenti.
+     * @post se restituisce false l'archivio è invariato.
+     * 
      * @return @c true se il docente esisteva ed è stato rimosso, @c false se non esiste.
      */
     public boolean rimuoviDocente(String email) {
@@ -83,6 +90,11 @@ public class Archivio implements Serializable {
      * ElencoAule.eliminaAula(), così non restano prenotazioni senza aula.
      *
      * @param codice Il codice dell'aula da rimuovere.
+     * 
+     * @pre email (codice) != null.
+     * @post se restituisce true né l'aula né le sue prenotazioni sono più presenti.
+     * @post se restituisce false l'archivio è invariato.
+     * 
      * @return @c true se l'aula esisteva ed è stata rimossa, @c false se non esiste.
      */
     public boolean rimuoviAula(String codice) {
@@ -98,6 +110,11 @@ public class Archivio implements Serializable {
      * @param inizio         Data e ora di inizio della fascia oraria.
      * @param fine           Data e ora di fine della fascia oraria.
      * @param capienzaMinima Capienza minima richiesta.
+     * 
+     * @pre inizio è prima di fine; capienzaMinima >= 0
+     * @post contiene tutte e sole le aule senza prenotazioni sovrapposte alla fascia temporale inserita
+     * @post e con capienza >= capienzaMinima (capienza minima necessaria)(RF13).
+     *
      * @return Le aule con capienza almeno @p capienzaMinima e senza prenotazioni
      *         sovrapposte alla fascia indicata, eventualmente nessuna.
      */
@@ -106,9 +123,15 @@ public class Archivio implements Serializable {
     }
 
     /**
-     * @brief Suggerisce aule alternative per una prenotazione in conflitto (RF16).
+     * @brief Suggerisce una lista di aule alternative per la prenotazione che stiamo cercando
+     * @brief d'inserire. Si attiva nel caso in cui l'aula richiesta è occupata.(RF16).
      *
      * @param p La prenotazione che non si è potuta inserire.
+     * 
+     * @pre p != null
+     * @post aule diverse da p.getAula(), libere nella fascia temporale di p,
+     * @post con capienza >= quella di p.getAula() (RF16).
+     * 
      * @return Le aule libere nella stessa fascia oraria di @p p, con capienza
      *         almeno uguale a quella dell'aula scelta, eventualmente nessuna.
      */
