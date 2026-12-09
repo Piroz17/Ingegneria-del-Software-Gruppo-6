@@ -113,6 +113,8 @@ public class Prenotazione implements Serializable {
     /**
      * @brief Restituisce l'aula assegnata alla prenotazione.
      * @return L'oggetto Aula associato.
+     * 
+     * @post Dopo il set il get ritornerà il nuovo valore.
      */
     public Aula getAula() {
         return this.aula;
@@ -121,6 +123,8 @@ public class Prenotazione implements Serializable {
     /**
      * @brief Restituisce l'identificativo della serie ricorrente.
      * @return La stringa serieId, oppure null se la prenotazione non è ricorrente.
+     * 
+     * @post Dopo il set il get ritornerà il nuovo valore.
      */
     public String getSerieId() {
         return this.serieId;
@@ -129,20 +133,61 @@ public class Prenotazione implements Serializable {
     /**
      * @brief Restituisce il codice univoco della prenotazione.
      * @return Il codice identificativo univoco.
+     * 
+     * @post Dopo il set il get ritornerà il nuovo valore.
      */
     public String getCodice() {
         return this.codice;
     }
     
+    /**
+     * @brief Imposta l'aula della prenotazione locale.
+     * @param aula La nuova aula da impostare.
+     * 
+     * @post Dopo il set il get ritornerà il nuovo valore.
+     */
+    public void setAula(Aula aula) {
+        this.aula = aula;
+    }
     
+    /**
+     * @brief Imposta l'inizio della prenotazione locale.
+     * @param inizio L'inizio nuovo da impostare.
+     * 
+     * @post Dopo il set il get ritornerà il nuovo valore.
+     */
     public void setInizio(LocalDateTime inizio) {
         this.inizio = inizio;
     }
+    
+    /**
+     * @brief Imposta la fine della prenotazione locale.
+     * @param inizio La fine nuova da impostare.
+     * 
+     * @post Dopo il set il get ritornerà il nuovo valore.
+     */
     public void setFine(LocalDateTime fine) {
         this.fine = fine;
     }
+    
+    /**
+     * @brief Imposta la serieId della prenotazione locale.
+     * @param serieId La serieId nuovo da impostare.
+     * 
+     * @post Dopo il set il get ritornerà il nuovo valore.
+     */
     public void setSerieId(String serieId) {
         this.serieId = serieId;
+    }
+    
+    /**
+     * @brief Imposta un codice nuovo nella prenotazione locale.
+     * @param codice Il codice nuovo da impostare.
+     * 
+     * @post Dopo il set il get ritornerà il nuovo valore.
+     */
+    public void setCodice(String codice) {
+        this.codice = codice;
     }
 
     /**
@@ -168,11 +213,11 @@ public class Prenotazione implements Serializable {
      * @post e hanno la stessa aula o responsabile.
      */
     public boolean siSovrappone(Prenotazione p) {
-        boolean sovrappostoOrario = p.getInizio() == this.inizio || p.getFine() == this.fine; // Controllo fascia oraria
-        boolean sovrappostoDocente = p.getDocente() == this.docente; // Controllo docente
-        boolean sovrappostoAula = p.getAula() = this.aula; // Controllo aula
+        boolean sovrappostoOrario = this.inizio.isBefore(p.getFine()) || this.fine.isAfter(p.getInizio()); // Controllo fascia oraria
+        boolean sovrappostoDocente = p.getDocente().equals(this.docente); // Controllo docente
+        boolean sovrappostoAula = p.getAula().equals(this.aula); // Controllo aula
         
-        return sovrappostoOrario || sovrappostoDocente || sovrappostoAula;
+        return sovrappostoOrario && (sovrappostoDocente || sovrappostoAula);
     }
 
     /**
@@ -192,7 +237,15 @@ public class Prenotazione implements Serializable {
      */
     @Override
     public boolean equals(Object o) {
-        return (Prenotazione) o.getCodice() == this.codice;
+        if (other == this) {
+            return true;
+        }
+        
+        if (other instanceof Prenotazione) {
+            Prenotazione p = (Prenotazione) o;
+            return this.codice == p.getCodice();
+        }
+        return false;
     }
 
     /**
