@@ -16,7 +16,7 @@ import java.util.List;
  * le rimozioni a cascata (un docente o un'aula vengono rimossi insieme a tutte
  * le loro prenotazioni) e la ricerca delle aule disponibili.
  *
- * Archivio non dipende da Memoria e non salva da solo: il salvataggio lo fa il controller,
+ * Archivio non dipende da @ref Memoria e non salva da solo: il salvataggio lo fa il controller,
  * che dopo ogni inserimento, modifica o rimozione confermata chiama
  * Memoria.salva() (RF15.1) e all'avvio chiama Memoria.carica() (RF15.2, RF15.3).
  */

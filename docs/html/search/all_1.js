@@ -6,7 +6,7 @@ var searchData=
   ['cercaaulelibere_3',['cercaAuleLibere',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_aule.html#aae8714ebfd94493bcf61166db685f173',1,'it::unisa::ids::controller::ControllerAule']]],
   ['cercadocente_4',['cercaDocente',['../classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_docenti.html#a4e9399e6e26f97720e561d902db5f1b8',1,'it::unisa::ids::logic::ElencoDocenti']]],
   ['cercadocenti_5',['cercaDocenti',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#a8bd286feebd31e9b33fd2bcf1ad15d4c',1,'it::unisa::ids::controller::ControllerDocenti']]],
-  ['codice_6',['codice',['../classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a1e0bea752e3834087704ebb360019993',1,'it::unisa::ids::logic::Prenotazione']]],
+  ['codice_6',['codice',['../classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html#aed25a4d48ca1672884c322403ad3292c',1,'it.unisa.ids.logic.Aula.codice'],['../classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a1e0bea752e3834087704ebb360019993',1,'it.unisa.ids.logic.Prenotazione.codice']]],
   ['cognome_7',['cognome',['../classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html#adc766273f4fddaaa82f90f6942bd3b1d',1,'it::unisa::ids::logic::Docente']]],
   ['compareto_8',['compareTo',['../classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html#a7fd69d718d1fdd3c78fa1929150fac14',1,'it.unisa.ids.logic.Aula.compareTo()'],['../classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html#a4eb67a12a2a798756bf060a3ae2af319',1,'it.unisa.ids.logic.Docente.compareTo()']]],
   ['confermaprenotazione_9',['confermaPrenotazione',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_prenotazioni.html#a14ea962c67bec199ee08c294f5d6cb66',1,'it::unisa::ids::controller::ControllerPrenotazioni']]],

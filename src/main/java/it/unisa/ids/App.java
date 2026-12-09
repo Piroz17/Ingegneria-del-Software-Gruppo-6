@@ -23,7 +23,7 @@ public class App extends Application {
     /**
      * @brief Avvia l'interfaccia grafica.
      *
-     * All'avvio: crea una MemoriaFile su @c PERCORSO_ARCHIVIO, 
+     * All'avvio: crea una MemoriaFile su @ref PERCORSO_ARCHIVIO, 
      * carica la schermata principale, chiama
      * ControllerPrincipale.inizializza() e mostra la finestra.
      *

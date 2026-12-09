@@ -14,13 +14,12 @@ var classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione =
     [ "isRicorrente", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a9794d3e87c27c2ca98e3e7822cae0eda", null ],
     [ "siSovrappone", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a4b60afe9ef323d7385450ccf129537a7", null ],
     [ "toString", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a8824e66fcbe33c2affcc19acac0e587f", null ],
-    [ "aula", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a3604418d2eefb4ef776ccaf700d858d0", null ],
+    [ "aula", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a55638bd2c9b5cca0f5ec91d1fe066243", null ],
     [ "codice", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a1e0bea752e3834087704ebb360019993", null ],
-    [ "fine", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#ac3e6a2eb0a2562590383f4ee2fead7a7", null ],
-    [ "inizio", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a441d01a8bc838de00960fa1684185e73", null ],
-    [ "nome", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#ae72c19bf55c4088246e96c1b3ea4573d", null ],
-    [ "responsabile", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a9111f7c71bc3a8a270ac35e04c2fb4b7", null ],
-    [ "ricorrenza", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#ad35c1d522a1d245c6936355ccc81c925", null ],
-    [ "serieId", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a2e2aaedf902494ec36af1245ecfeedff", null ],
-    [ "tipo", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a7a3138ce349f1b25b8fe410858c4d497", null ]
+    [ "fine", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a36cafa0e587c2096b037bbfcd8e76f91", null ],
+    [ "inizio", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a6f42347ae0daa9e55812c7b23c0f2393", null ],
+    [ "nome", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a909249f1ff67d7c202583ece56a7bb99", null ],
+    [ "responsabile", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a122726cdea3c1e885d1d4f1be6479682", null ],
+    [ "serieId", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a370be44911603a331557f8fbc3f808d7", null ],
+    [ "tipo", "classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#aaaea33a3c1d40b6c1067ca553793a32f", null ]
 ];

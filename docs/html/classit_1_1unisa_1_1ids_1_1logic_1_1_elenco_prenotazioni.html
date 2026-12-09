@@ -192,14 +192,18 @@ Attributi privati</h2></td></tr>
 
 <p>Elimina una prenotazione (RF12). </p>
 <p>Elimina la prenotazione individuata da <code class="param">codice</code>. Se <code class="param">eliminaSerieFutura</code> è <code>true</code> e la prenotazione fa parte di una serie, elimina anche tutte le occorrenze future della serie (RF12.2).</p>
+<dl class="section pre"><dt>Precondizione</dt><dd>codice non è nullo.</dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code>true</code>, la prenotazione (ed eventualmente le occorrenze future della serie) non è più presente nel sistema. </dd>
+<dd>
+Se il risultato è <code>false</code>, lo stato delle prenotazioni nel sistema rimane invariato.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">codice</td><td>Il codice della prenotazione da eliminare. </td></tr>
-    <tr><td class="paramname">eliminaSerieFutura</td><td><code>true</code> per eliminare anche le occorrenze future della serie. </td></tr>
+    <tr><td class="paramname">eliminaSerieFutura</td><td>Se <code>true</code> elimina anche le occorrenze future della serie. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se la prenotazione esisteva ed è stata eliminata, <code>false</code> se non esiste. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se la prenotazione è stata eliminata, <code>false</code> se non esiste. </dd></dl>
 
 </div>
 </div>
@@ -227,7 +231,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Elimina tutte le prenotazioni di un'aula (RF8.2). </p>
-<p>Metodo con visibilità di package: viene invocato esclusivamente da <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html#a9473a999fd9d2da23eefcbe64c088a34" title="Archivio.rimuoviAula">Archivio.rimuoviAula</a>, così un'aula non può essere rimossa lasciando nell'archivio le sue prenotazioni.</p>
+<p>Metodo con visibilità di package: viene invocato esclusivamente da <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html#a9473a999fd9d2da23eefcbe64c088a34" title="Archivio.rimuoviAula()">Archivio.rimuoviAula()</a>, così un'aula non può essere rimossa lasciando nell'archivio le sue prenotazioni.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">aula</td><td>L'aula di cui eliminare tutte le prenotazioni, passate e future. </td></tr>
@@ -261,7 +265,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Elimina tutte le prenotazioni di un docente (RF3.2). </p>
-<p>Metodo con visibilità di package: viene invocato esclusivamente da <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html#a09450e55e46aa888b47c4f6db9048cdb" title="Archivio.rimuoviDocente">Archivio.rimuoviDocente</a>, così un docente non può essere rimosso lasciando nell'archivio le sue prenotazioni.</p>
+<p>Metodo con visibilità di package: viene invocato esclusivamente da <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html#a09450e55e46aa888b47c4f6db9048cdb" title="Archivio.rimuoviDocente()">Archivio.rimuoviDocente()</a>, così un docente non può essere rimosso lasciando nell'archivio le sue prenotazioni.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">docente</td><td>Il docente di cui eliminare tutte le prenotazioni, passate e future. </td></tr>
@@ -324,14 +328,18 @@ Attributi privati</h2></td></tr>
 
 <p>Inserisce una prenotazione singola o una serie settimanale. </p>
 <p>Se <code class="param">dataFineRicorrenza</code> è <code>null</code> inserisce una prenotazione singola; altrimenti genera un nuovo identificativo di serie e crea una prenotazione per ogni settimana, fino a <code class="param">dataFineRicorrenza</code> inclusa. Controlla le sovrapposizioni sia dell'aula (RF11.2) sia del docente (RF11.4): se c'è anche un solo conflitto non inserisce nulla (RF11.3).</p>
+<dl class="section pre"><dt>Precondizione</dt><dd>p non è nullo e i suoi dati sono validi.</dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se la lista restituita è vuota, la prenotazione (o l'intera serie) è presente nel sistema senza conflitti di aula o docente. </dd>
+<dd>
+Se la lista non è vuota, lo stato delle prenotazioni nel sistema rimane invariato.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">p</td><td>La prenotazione da inserire (per una serie, la prima occorrenza). </td></tr>
-    <tr><td class="paramname">dataFineRicorrenza</td><td>Data dell'ultima occorrenza della serie, oppure <code>null</code> per una prenotazione singola. </td></tr>
+    <tr><td class="paramname">dataFineRicorrenza</td><td>Data della fine della ricorrenza </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>La lista delle date in conflitto: vuota se l'inserimento è riuscito. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Le date in conflitto (RF11.3); lista vuota se l'inserimento è riuscito. </dd></dl>
 
 </div>
 </div>
@@ -398,15 +406,21 @@ Attributi privati</h2></td></tr>
 
 <p>Modifica una prenotazione esistente (RF17). </p>
 <p>Sostituisce la prenotazione individuata dal <code class="param">codice</code> con la prenotazione indicata in <code class="param">aggiornata</code>. Se <code class="param">modificaSerieFutura</code> è <code>true</code> e la prenotazione fa parte di una serie, a ogni occorrenza futura della serie applica l'aula e l'orario di <code class="param">aggiornata</code>, mantenendo la data di ciascuna (RF17.4). Nel controllo delle sovrapposizioni di aula e docente ignora le prenotazioni che sta modificando.</p>
+<dl class="section pre"><dt>Precondizione</dt><dd>codice è il codice di una prenotazione esistente. </dd>
+<dd>
+aggiornata non è nulla e i suoi dati sono validi.</dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se la lista restituita è vuota, la prenotazione (ed eventualmente le occorrenze future della serie) è stata modificata. </dd>
+<dd>
+Se la lista non è vuota, lo stato delle prenotazioni nel sistema rimane invariato.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">codice</td><td>Il codice della prenotazione da modificare. </td></tr>
     <tr><td class="paramname">aggiornata</td><td>La prenotazione che dovrà sostituire quella modificata. </td></tr>
-    <tr><td class="paramname">modificaSerieFutura</td><td><code>true</code> per applicare la modifica anche alle occorrenze future della serie. </td></tr>
+    <tr><td class="paramname">modificaSerieFutura</td><td>Se modificare istanze future. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Le date in conflitto: una lista vuota significa che la modifica è salvata; se c'è anche un solo conflitto non modifica nulla (RF17.2) </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Le date in conflitto (RF17.2); lista vuota se la modifica è riuscita. </dd></dl>
 
 </div>
 </div>

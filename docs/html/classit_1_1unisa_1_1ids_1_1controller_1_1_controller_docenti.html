@@ -124,7 +124,7 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:a292852b571b5d4114cd697dceb3be779" id="r_a292852b571b5d4114cd697dceb3be779"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a292852b571b5d4114cd697dceb3be779">salvaModifiche</a> ()</td></tr>
 <tr class="memdesc:a292852b571b5d4114cd697dceb3be779"><td class="mdescLeft">&#160;</td><td class="mdescRight">Salva le modifiche a nome, cognome ed email del docente selezionato (RF2).  <br /></td></tr>
 <tr class="memitem:a550af96034e9baec76825fe07dda4df8" id="r_a550af96034e9baec76825fe07dda4df8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a550af96034e9baec76825fe07dda4df8">rimuoviDocenteSelezionato</a> ()</td></tr>
-<tr class="memdesc:a550af96034e9baec76825fe07dda4df8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove il docente selezionato e tutte le sue prenotazioni (RF3). Chiede conferma all'amministratore; se confermato chiama <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html#a09450e55e46aa888b47c4f6db9048cdb" title="Rimuove un docente e tutte le sue prenotazioni (RF3.2).">Archivio.rimuoviDocente</a> (RF3.2) e salva l'archivio.  <br /></td></tr>
+<tr class="memdesc:a550af96034e9baec76825fe07dda4df8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove il docente selezionato e tutte le sue prenotazioni (RF3). Chiede conferma all'amministratore; se confermato chiama <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html#a09450e55e46aa888b47c4f6db9048cdb" title="Rimuove un docente e tutte le sue prenotazioni (RF3.2).">Archivio.rimuoviDocente()</a> (RF3.2) e salva l'archivio.  <br /></td></tr>
 <tr class="memitem:a8bd286feebd31e9b33fd2bcf1ad15d4c" id="r_a8bd286feebd31e9b33fd2bcf1ad15d4c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8bd286feebd31e9b33fd2bcf1ad15d4c">cercaDocenti</a> ()</td></tr>
 <tr class="memdesc:a8bd286feebd31e9b33fd2bcf1ad15d4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca i docenti il cui cognome o email contiene il testo inserito (RF5).  <br /></td></tr>
 <tr class="memitem:a4e54db7436c5994c62c6a5cd1034d169" id="r_a4e54db7436c5994c62c6a5cd1034d169"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4e54db7436c5994c62c6a5cd1034d169">mostraTuttiIDocenti</a> ()</td></tr>
@@ -193,7 +193,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Cerca i docenti il cui cognome o email contiene il testo inserito (RF5). </p>
-<p>Usa ElencoDocenti::cercaDocente (RF5.1) e mostra i risultati nella tabella, ordinati per cognome e nome (RF5.2). </p>
+<p>Usa ElencoDocenti.cercaDocente() (RF5.1) e mostra i risultati nella tabella, ordinati per cognome e nome (RF5.2). </p>
 
 </div>
 </div>
@@ -213,7 +213,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Svuota il filtro di ricerca e mostra tutti i docenti registrati (RF4). </p>
-<p>Usa ElencoDocenti::getTuttiIDocenti e mostra i risultati nella tabella, ordinati per cognome e nome (RF4.1). </p>
+<p>Usa ElencoDocenti.getTuttiIDocenti() e mostra i risultati nella tabella, ordinati per cognome e nome (RF4.1). </p>
 
 </div>
 </div>
@@ -252,7 +252,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Registra un nuovo docente con i dati inseriti nei campi (RF1). </p>
-<p>Se un dato manca o l'email non termina con "@unisa.it" (RF1.2) non registra il docente e indica il dato da correggere. Se l'email è già usata mostra un messaggio di errore (RF1.3). Usa ElencoDocenti::inserisciDocente; se l'inserimento riesce salva l'archivio. </p>
+<p>Se un dato manca o l'email non termina con "@unisa.it" (RF1.2) non registra il docente e indica il dato da correggere. Se l'email è già usata mostra un messaggio di errore (RF1.3). Usa ElencoDocenti.inserisciDocente(); se l'inserimento riesce salva l'archivio. </p>
 
 </div>
 </div>
@@ -271,7 +271,7 @@ Attributi privati</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Rimuove il docente selezionato e tutte le sue prenotazioni (RF3). Chiede conferma all'amministratore; se confermato chiama <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html#a09450e55e46aa888b47c4f6db9048cdb" title="Rimuove un docente e tutte le sue prenotazioni (RF3.2).">Archivio.rimuoviDocente</a> (RF3.2) e salva l'archivio. </p>
+<p>Rimuove il docente selezionato e tutte le sue prenotazioni (RF3). Chiede conferma all'amministratore; se confermato chiama <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html#a09450e55e46aa888b47c4f6db9048cdb" title="Rimuove un docente e tutte le sue prenotazioni (RF3.2).">Archivio.rimuoviDocente()</a> (RF3.2) e salva l'archivio. </p>
 
 </div>
 </div>
@@ -291,7 +291,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Salva le modifiche a nome, cognome ed email del docente selezionato (RF2). </p>
-<p>Usa ElencoDocenti::modificaDocente; se l'email non è valida o è già usata da un altro docente mostra un messaggio di errore (RF2.3). Se la modifica riesce salva l'archivio. I campi lasciati vuoti mantengono il valore attuale del docente (RF2.4). </p>
+<p>Usa ElencoDocenti.modificaDocente(); se l'email non è valida o è già usata da un altro docente mostra un messaggio di errore (RF2.3). Se la modifica riesce salva l'archivio. I campi lasciati vuoti mantengono il valore attuale del docente (RF2.4). </p>
 
 </div>
 </div>

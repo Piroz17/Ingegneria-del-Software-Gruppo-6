@@ -195,7 +195,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Mostra le prenotazioni non decorse filtrate per aula e/o docente (RF14). </p>
-<p>Usa ElencoPrenotazioni::getPrenotazioniNonDecorse con l'aula e il docente scelti nei filtri; "Tutte le aule" e "Tutti i docenti" corrispondono a nessun filtro (RF14.3). </p>
+<p>Usa ElencoPrenotazioni.getPrenotazioniNonDecorse() con l'aula e il docente scelti nei filtri; "Tutte le aule" e "Tutti i docenti" corrispondono a nessun filtro (RF14.3). </p>
 
 </div>
 </div>
@@ -215,7 +215,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Registra una nuova prenotazione con i dati inseriti (RF11). </p>
-<p>Se un dato obbligatorio manca o non è valido non registra nulla e indica il dato da correggere. Se è selezionato "Ricorrente settimanale" crea una serie fino alla data di fine ricorrenza. Chiama ElencoPrenotazioni::inserisciPrenotazione: se ci sono conflitti mostra le date in conflitto (RF11.3) e le aule alternative suggerite da <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html#a26b847d2c2f8b2c023c2eb9e34b35ff2" title="Suggerisce aule alternative per una prenotazione in conflitto (RF16).">Archivio.suggerisciAuleAlternative</a> (RF16); altrimenti salva l'archivio. </p>
+<p>Se un dato obbligatorio manca o non è valido non registra nulla e indica il dato da correggere. Se è selezionato "Ricorrente settimanale" crea una serie fino alla data di fine ricorrenza. Chiama ElencoPrenotazioni.inserisciPrenotazione(): se ci sono conflitti mostra le date in conflitto (RF11.3) e le aule alternative suggerite da <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html#a26b847d2c2f8b2c023c2eb9e34b35ff2" title="Suggerisce aule alternative per una prenotazione in conflitto (RF16).">Archivio.suggerisciAuleAlternative()</a> (RF16); altrimenti salva l'archivio. </p>
 
 </div>
 </div>
@@ -235,7 +235,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Elimina la prenotazione selezionata (RF12). </p>
-<p>Chiede conferma all'amministratore; se la prenotazione fa parte di una serie chiede anche se eliminare tutte le occorrenze future (RF12.2). Chiama ElencoPrenotazioni::eliminaPrenotazione e salva l'archivio. </p>
+<p>Chiede conferma all'amministratore; se la prenotazione fa parte di una serie chiede anche se eliminare tutte le occorrenze future (RF12.2). Chiama ElencoPrenotazioni.eliminaPrenotazione() e salva l'archivio. </p>
 
 </div>
 </div>
@@ -293,7 +293,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Salva le modifiche alla prenotazione selezionata (RF17). </p>
-<p>I campi lasciati vuoti mantengono il valore attuale della prenotazione (RF17.1). Se è selezionato "Applica modifica a serie futura" la modifica vale per tutte le occorrenze future della serie (RF17.4). Chiama ElencoPrenotazioni::modificaPrenotazione: se ci sono conflitti mostra le date in conflitto (RF17.2); altrimenti salva l'archivio. </p>
+<p>I campi lasciati vuoti mantengono il valore attuale della prenotazione (RF17.1). Se è selezionato "Applica modifica a serie futura" la modifica vale per tutte le occorrenze future della serie (RF17.4). Chiama ElencoPrenotazioni.modificaPrenotazione(): se ci sono conflitti mostra le date in conflitto (RF17.2); altrimenti salva l'archivio. </p>
 
 </div>
 </div>

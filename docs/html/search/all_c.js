@@ -4,7 +4,7 @@ var searchData=
   ['salvamodifica_1',['salvaModifica',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_prenotazioni.html#a9bec7fb8c9686f53245d7a95a5354625',1,'it::unisa::ids::controller::ControllerPrenotazioni']]],
   ['salvamodifiche_2',['salvaModifiche',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_aule.html#a9fe3ba0c8d31b87d12bd945f2ea717fe',1,'it.unisa.ids.controller.ControllerAule.salvaModifiche()'],['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#a292852b571b5d4114cd697dceb3be779',1,'it.unisa.ids.controller.ControllerDocenti.salvaModifiche()']]],
   ['selezionaaula_3',['selezionaAula',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_prenotazioni.html#aec1f89191b08840eac517b033f89aa82',1,'it::unisa::ids::controller::ControllerPrenotazioni']]],
-  ['serieid_4',['serieId',['../classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a2e2aaedf902494ec36af1245ecfeedff',1,'it::unisa::ids::logic::Prenotazione']]],
+  ['serieid_4',['serieId',['../classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a370be44911603a331557f8fbc3f808d7',1,'it::unisa::ids::logic::Prenotazione']]],
   ['setcapienza_5',['setCapienza',['../classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html#a322e4b920a819cb0036fc415ed01db29',1,'it::unisa::ids::logic::Aula']]],
   ['setcognome_6',['setCognome',['../classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html#add4bf5e1131af0b3f92fa30fa365831a',1,'it::unisa::ids::logic::Docente']]],
   ['setemail_7',['setEmail',['../classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html#acfc7ca786f7890af0eeb3df3a5cce604',1,'it::unisa::ids::logic::Docente']]],

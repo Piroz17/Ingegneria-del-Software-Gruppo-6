@@ -149,7 +149,7 @@ Attributi privati</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Punto di accesso unico ai dati del sistema: docenti, aule e prenotazioni. </p>
 <p>Coordina i tre elenchi e gestisce le operazioni che ne coinvolgono più di uno: le rimozioni a cascata (un docente o un'aula vengono rimossi insieme a tutte le loro prenotazioni) e la ricerca delle aule disponibili.</p>
-<p><a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html" title="Punto di accesso unico ai dati del sistema: docenti, aule e prenotazioni.">Archivio</a> non conosce Memoria: il salvataggio lo fa il controller, che dopo ogni inserimento, modifica o rimozione confermata chiama <a class="el" href="interfaceit_1_1unisa_1_1ids_1_1logic_1_1_memoria.html#a9afa89dd7a328b0fb357be4edcd2b206" title="Salva l&#39;archivio nel supporto di memorizzazione configurato.">Memoria.salva</a> (RF15.1) e all'avvio chiama <a class="el" href="interfaceit_1_1unisa_1_1ids_1_1logic_1_1_memoria.html#a7309eb3a30e5a157f7d30f1f20f84f01" title="Carica l&#39;archivio salvato.">Memoria.carica</a> (RF15.2, RF15.3). </p>
+<p><a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html" title="Punto di accesso unico ai dati del sistema: docenti, aule e prenotazioni.">Archivio</a> non dipende da <a class="el" href="interfaceit_1_1unisa_1_1ids_1_1logic_1_1_memoria.html" title="Memoria">Memoria</a> e non salva da solo: il salvataggio lo fa il controller, che dopo ogni inserimento, modifica o rimozione confermata chiama <a class="el" href="interfaceit_1_1unisa_1_1ids_1_1logic_1_1_memoria.html#a9afa89dd7a328b0fb357be4edcd2b206" title="Salva l&#39;archivio nel supporto di memorizzazione configurato.">Memoria.salva()</a> (RF15.1) e all'avvio chiama <a class="el" href="interfaceit_1_1unisa_1_1ids_1_1logic_1_1_memoria.html#a7309eb3a30e5a157f7d30f1f20f84f01" title="Carica l&#39;archivio salvato.">Memoria.carica()</a> (RF15.2, RF15.3). </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
 <a id="a3ad230b9b64cf1ddf8825eb60d37e0b1" name="a3ad230b9b64cf1ddf8825eb60d37e0b1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3ad230b9b64cf1ddf8825eb60d37e0b1">&#9670;&#160;</a></span>Archivio()</h2>
@@ -285,7 +285,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Rimuove un'aula e tutte le sue prenotazioni (RF8.2). </p>
-<p>Elimina prima le prenotazioni dell'aula con <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_prenotazioni.html#a52c0f990930c9d36d9716c4800ec8113" title="Elimina tutte le prenotazioni di un&#39;aula (RF8.2).">ElencoPrenotazioni.eliminaPrenotazioniAula</a> e poi l'aula con <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_aule.html#ab33fc913c39df4d19a2aec372f4326c7" title="Elimina l&#39;aula associata al codice identificativo specificato.">ElencoAule.eliminaAula</a>, così non restano prenotazioni senza aula.</p>
+<p>Elimina prima le prenotazioni dell'aula con <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_prenotazioni.html#a52c0f990930c9d36d9716c4800ec8113" title="Elimina tutte le prenotazioni di un&#39;aula (RF8.2).">ElencoPrenotazioni.eliminaPrenotazioniAula()</a> e poi l'aula con <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_aule.html#ab33fc913c39df4d19a2aec372f4326c7" title="Elimina l&#39;aula associata al codice identificativo specificato.">ElencoAule.eliminaAula()</a>, così non restano prenotazioni senza aula.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">codice</td><td>Il codice dell'aula da rimuovere. </td></tr>
@@ -312,7 +312,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Rimuove un docente e tutte le sue prenotazioni (RF3.2). </p>
-<p>Elimina prima le prenotazioni del docente con <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_prenotazioni.html#a4546cf91e20be79ebe06f984a16de5d7" title="Elimina tutte le prenotazioni di un docente (RF3.2).">ElencoPrenotazioni.eliminaPrenotazioniDocente</a> e poi il docente con <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_docenti.html#af7ce68d675cf32fe86bc8c1b4466d260" title="Elimina il docente associato all&#39;email specificata.">ElencoDocenti.eliminaDocente</a>, così non restano prenotazioni senza docente.</p>
+<p>Elimina prima le prenotazioni del docente con <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_prenotazioni.html#a4546cf91e20be79ebe06f984a16de5d7" title="Elimina tutte le prenotazioni di un docente (RF3.2).">ElencoPrenotazioni.eliminaPrenotazioniDocente()</a> e poi il docente con <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_docenti.html#af7ce68d675cf32fe86bc8c1b4466d260" title="Elimina il docente associato all&#39;email specificata.">ElencoDocenti.eliminaDocente()</a>, così non restano prenotazioni senza docente.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">email</td><td>L'email del docente da rimuovere. </td></tr>

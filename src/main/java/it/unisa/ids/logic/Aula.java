@@ -10,7 +10,7 @@ import java.io.Serializable;
  * @class Aula
  * @brief Entità che modella un'aula del dipartimento.
  *
- * Ogni aula è identificata univocamente dal proprio codice (@ref codice) e può essere
+ * Ogni aula è identificata univocamente dal proprio @ref codice e può essere
  * confrontata con altre aule per edificio (ordine alfabetico) e capienza crescente.
  * Implementa @c Serializable per consentire la persistenza su file dell'archivio.
  */
