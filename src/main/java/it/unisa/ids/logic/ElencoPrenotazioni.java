@@ -8,6 +8,7 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.ArrayList;
 
 /**
  * @class ElencoPrenotazioni
@@ -25,7 +26,7 @@ public class ElencoPrenotazioni implements Serializable {
      * @brief Costruisce un nuovo elenco prenotazioni vuoto.
      */
     public ElencoPrenotazioni() {
-        throw new UnsupportedOperationException("Da implementare");
+        this.prenotazioni = new ArrayList<>();
     }
 
     /**
@@ -47,7 +48,41 @@ public class ElencoPrenotazioni implements Serializable {
      * @return Le date in conflitto (RF11.3); lista vuota se l'inserimento è riuscito.
      */
     public List<LocalDate> inserisciPrenotazione(Prenotazione p, LocalDate dataFineRicorrenza) {
-        throw new UnsupportedOperationException("Da implementare");
+        List<Prenotazioni> aggiunte = new ArrayList<>;
+        List<LocalDate> conflitti = new ArrayList<>;
+        
+        if (dataFineRicorrenza == null) {
+            aggiunte.add(p);
+        } else {
+            String serieId = UUID.randomUUID().toString();
+            LocalDateTime datainizio = p.getInizio();
+            LocalDateTime datafine = p.getFine()
+                    
+            while (!dataricorrenza.isAfter(dataFineRicorrenza)) {
+                Prenotazione a = new Prenotazione(p);
+                a.setInizio(datainizio);
+                a.setFine(datafine);
+                
+                aggiunte.add(a);
+                
+                datainizio = datainizio.plusWeeks(1);
+                datafine = datafine.plusWeeks(1);
+            }     
+        }
+        
+        for (Prenotazione p : prenotazioni) {
+            for (Prenotazione a : aggiunte) {
+                if (a.siSovrappone(p)) {
+                    conflitti.add(a.getInizio.toLocalDate());
+                }
+            }
+        }
+        
+        if (conflitti.isEmpty()) {
+            this.prenotazioni.addAll(aggiunte);
+        }
+        
+        return conflitti;
     }
     
     /**

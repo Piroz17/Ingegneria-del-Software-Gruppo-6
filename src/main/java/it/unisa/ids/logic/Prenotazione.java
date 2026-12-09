@@ -128,6 +128,17 @@ public class Prenotazione implements Serializable {
     public String getCodice() {
         return this.codice;
     }
+    
+    
+    public void setInizio(LocalDateTime inizio) {
+        this.inizio = inizio;
+    }
+    public void setFine(LocalDateTime fine) {
+        this.fine = fine;
+    }
+    public void setSerieId(String serieId) {
+        this.serieId = serieId;
+    }
 
     /**
      * @brief Verifica se la prenotazione fa parte di una serie ricorrente.
@@ -148,7 +159,11 @@ public class Prenotazione implements Serializable {
      * @return true se le due prenotazioni sono in conflitto, false altrimenti.
      */
     public boolean siSovrappone(Prenotazione p) {
-        return p.getFine() == this.getFine();
+        boolean sovrappostoOrario = p.getInizio() == this.inizio || p.getFine() == this.fine; // Controllo fascia oraria
+        boolean sovrappostoDocente = p.getDocente() == this.docente; // Controllo docente
+        boolean sovrappostoAula = p.getAula() = this.aula; // Controllo aula
+        
+        return sovrappostoOrario || sovrappostoDocente || sovrappostoAula;
     }
 
     /**
