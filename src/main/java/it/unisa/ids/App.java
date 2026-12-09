@@ -4,7 +4,13 @@
  */
 package it.unisa.ids;
 
+import it.unisa.ids.controller.ControllerPrincipale;
+import it.unisa.ids.logic.Memoria;
+import it.unisa.ids.logic.MemoriaFile;
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 /**
@@ -32,7 +38,18 @@ public class App extends Application {
      */
     @Override
     public void start(Stage stage) throws Exception {
-        throw new UnsupportedOperationException("Da implementare");
+        Memoria memoria = new MemoriaFile(PERCORSO_ARCHIVIO);
+        ControllerPrincipale controller = new ControllerPrincipale(memoria);
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("SchermataPrincipale.fxml"));
+        loader.setController(controller);
+        Parent root = loader.load();
+
+        controller.inizializza();
+
+        stage.setTitle("Prenotazione Aule");
+        stage.setScene(new Scene(root));
+        stage.show();
     }
 
     /**
