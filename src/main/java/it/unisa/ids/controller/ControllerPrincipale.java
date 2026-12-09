@@ -6,6 +6,10 @@ package it.unisa.ids.controller;
 
 import it.unisa.ids.logic.Archivio;
 import it.unisa.ids.logic.Memoria;
+import java.io.IOException;
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
 
 /**
  * @brief Controller della schermata principale dell'applicazione (MVC)
@@ -20,6 +24,10 @@ public class ControllerPrincipale {
     
     /**@brief Gestore della persistenza per il salvataggio e il caricamento dell'archivio. */
     private Memoria memoria;
+    
+    /** @brief Etichetta in basso che mostra lo stato del caricamento dell'archivio */
+    @FXML
+    private Label lblStato;
     
     /**
      * @brief Costruisce il controller principale con il gestore di memoria specificato.
@@ -37,7 +45,18 @@ public class ControllerPrincipale {
      * Se memoria.carica() lancia IOException mostra un errore con un Alert e parte con un archivio vuoto (NF3).
      */
     public void inizializza() {
-        throw new UnsupportedOperationException("Da implementare");
+        try {
+            archivio = memoria.carica();
+            lblStato.setText("Stato: archivio caricato con successo.");
+        } catch(IOException e) {
+            archivio = new Archivio();
+            lblStato.setText("Stato: archivio vuoto (file non leggibile). ");
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Errore di caricamento");
+            alert.setHeaderText("Impossibile caricare l'archivio");
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
+        }
     }
     
     /**
