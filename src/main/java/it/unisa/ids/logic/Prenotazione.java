@@ -140,56 +140,6 @@ public class Prenotazione implements Serializable {
     public String getCodice() {
         return this.codice;
     }
-    
-    /**
-     * @brief Imposta l'aula della prenotazione locale.
-     * @param aula La nuova aula da impostare.
-     * 
-     * @post Dopo il set il get ritornerà il nuovo valore.
-     */
-    public void setAula(Aula aula) {
-        this.aula = aula;
-    }
-    
-    /**
-     * @brief Imposta l'inizio della prenotazione locale.
-     * @param inizio L'inizio nuovo da impostare.
-     * 
-     * @post Dopo il set il get ritornerà il nuovo valore.
-     */
-    public void setInizio(LocalDateTime inizio) {
-        this.inizio = inizio;
-    }
-    
-    /**
-     * @brief Imposta la fine della prenotazione locale.
-     * @param inizio La fine nuova da impostare.
-     * 
-     * @post Dopo il set il get ritornerà il nuovo valore.
-     */
-    public void setFine(LocalDateTime fine) {
-        this.fine = fine;
-    }
-    
-    /**
-     * @brief Imposta la serieId della prenotazione locale.
-     * @param serieId La serieId nuovo da impostare.
-     * 
-     * @post Dopo il set il get ritornerà il nuovo valore.
-     */
-    public void setSerieId(String serieId) {
-        this.serieId = serieId;
-    }
-    
-    /**
-     * @brief Imposta un codice nuovo nella prenotazione locale.
-     * @param codice Il codice nuovo da impostare.
-     * 
-     * @post Dopo il set il get ritornerà il nuovo valore.
-     */
-    public void setCodice(String codice) {
-        this.codice = codice;
-    }
 
     /**
      * @brief Verifica se la prenotazione fa parte di una serie ricorrente.
