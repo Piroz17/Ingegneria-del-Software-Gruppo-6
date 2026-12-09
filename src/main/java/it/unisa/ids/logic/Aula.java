@@ -92,6 +92,8 @@ public class Aula implements Comparable<Aula>, Serializable {
     /**
      * @brief Modifica il nome dell'aula.
      * @param nome Il nuovo nome dell'aula (non nullo).
+     * @pre il valore non è vuoto.
+     * @post getNome() == nome.
      */
     public void setNome(String nome) {
         throw new UnsupportedOperationException("Da implementare");

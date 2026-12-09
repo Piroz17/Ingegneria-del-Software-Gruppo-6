@@ -25,6 +25,8 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
 
     /**
      * @brief Costruisce un nuovo elenco aule vuoto.
+     * 
+     * @post l'elenco è vuoto.
      */
     public ElencoAule() {
         throw new UnsupportedOperationException("Da implementare");

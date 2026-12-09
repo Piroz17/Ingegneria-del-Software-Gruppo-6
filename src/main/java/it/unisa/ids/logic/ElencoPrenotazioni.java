@@ -23,6 +23,8 @@ public class ElencoPrenotazioni implements Serializable {
 
     /**
      * @brief Costruisce un nuovo elenco prenotazioni vuoto.
+     * 
+     * @post l'elenco è vuoto.
      */
     public ElencoPrenotazioni() {
         throw new UnsupportedOperationException("Da implementare");

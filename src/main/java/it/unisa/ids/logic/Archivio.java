@@ -33,6 +33,8 @@ public class Archivio implements Serializable {
 
     /**
      * @brief Costruisce un archivio vuoto.
+     * 
+     * @post i tre elenchi esistono e sono vuoti.
      */
     public Archivio() {
     }

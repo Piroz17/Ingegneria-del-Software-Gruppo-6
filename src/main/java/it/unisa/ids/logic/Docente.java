@@ -68,6 +68,9 @@ public class Docente implements Comparable<Docente>, Serializable {
     /**
      * @brief Modifica il nome del docente.
      * @param nome Il nuovo nome del docente (non nullo).
+     * 
+     * @pre il valore non è vuoto
+     * @post getNome() == nome.
      */
     public void setNome(String nome) {
     }
@@ -75,6 +78,9 @@ public class Docente implements Comparable<Docente>, Serializable {
     /**
      * @brief Modifica il cognome del docente.
      * @param cognome Il nuovo cognome del docente (non nullo).
+     * 
+     * @pre il valore non è vuoto
+     * @post getCognome() == Cognome.
      */
     public void setCognome(String cognome) {
     }
