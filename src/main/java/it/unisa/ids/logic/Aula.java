@@ -150,7 +150,7 @@ public class Aula implements Comparable<Aula>, Serializable {
             return false;
             }
         Aula app = (Aula)o;
-        return this.codice.equalsIgnoreCase(app.codice);
+        return this.codice.equals(app.codice);
     }
 
     /**
