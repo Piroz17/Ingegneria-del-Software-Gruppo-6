@@ -65,7 +65,7 @@ public class ElencoPrenotazioni implements Serializable {
             LocalDateTime datainizio = p.getInizio();
             LocalDateTime datafine = p.getFine();
                     
-            while (!inizioCorrente.toLocalDate().isAfter(dataFineRicorrenza)) {
+            while (!datainizio.toLocalDate().isAfter(dataFineRicorrenza)) {
                 
                 Prenotazione occorrenza = new Prenotazione(p.getResponsabile(), p.getNome(), p.getTipo(), datainizio, datafine, p.getAula(), serieId);
 
