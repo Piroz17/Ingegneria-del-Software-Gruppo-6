@@ -7,6 +7,9 @@ package it.unisa.ids.controller;
 import it.unisa.ids.logic.Archivio;
 import it.unisa.ids.logic.Aula;
 import it.unisa.ids.logic.Memoria;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.stage.Stage;
 
 /**
  * @brief Controller della schermata di gestione delle prenotazioni.
@@ -25,6 +28,10 @@ public class ControllerPrenotazioni {
     /**@brief Gestore della persistenza per il salvataggio dell'archivio. */
     private Memoria memoria;
 
+    /** @brief Bottone per tornare alla schermata principale */
+    @FXML
+    private Button btnHome;
+    
     /**
      * @brief Costruisce il controller delle prenotazioni.
      *
@@ -118,6 +125,7 @@ public class ControllerPrenotazioni {
      * @brief Chiude la schermata delle prenotazioni e torna alla schermata principale.
      */
     public void tornaAllaHome() {
-        throw new UnsupportedOperationException("Da implementare");
+        Stage stage = (Stage) btnHome.getScene().getWindow();
+        stage.close();
     }
 }
