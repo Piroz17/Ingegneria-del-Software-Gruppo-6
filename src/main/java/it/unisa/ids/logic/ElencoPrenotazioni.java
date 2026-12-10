@@ -132,8 +132,6 @@ public class ElencoPrenotazioni implements Serializable {
         nuovo.add(principale);
         
         if (modificaSerieFutura && target.getSerieId() != null) {
-            LocalDate ninizio = aggiornata.getInizio().toLocalDate();
-            LocalDate nfine = aggiornata.getFine().toLocalDate();
             
             for (Prenotazione p : this.prenotazioni) {
                 if (target.getSerieId().equals(p.getSerieId()) && p.getInizio().isAfter(target.getInizio())) {
@@ -141,7 +139,7 @@ public class ElencoPrenotazioni implements Serializable {
 
                     LocalDate dataOccorrenza = p.getInizio().toLocalDate();
                     LocalDateTime nuovoInizio = dataOccorrenza.atTime(aggiornata.getInizio().toLocalTime());
-                    LocalDateTime nuovaFine = dataOccorrenza.atTime(aggiornata.getFine().toLocalTime();
+                    LocalDateTime nuovaFine = dataOccorrenza.atTime(aggiornata.getFine().toLocalTime());
                 
                     Prenotazione futuraAggiornata = new Prenotazione(p.getResponsabile(), p.getNome(), p.getTipo(), nuovoInizio, nuovaFine, aggiornata.getAula(), p.getSerieId());
 
