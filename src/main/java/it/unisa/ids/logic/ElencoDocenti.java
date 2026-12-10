@@ -5,6 +5,7 @@
 package it.unisa.ids.logic;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -27,7 +28,7 @@ public class ElencoDocenti implements Serializable {
      * @post l'elenco è vuoto.
      */
     public ElencoDocenti() {
-        throw new UnsupportedOperationException("Da implementare");
+        docenti = new ArrayList<>();
     }
 
     /**
@@ -107,5 +108,22 @@ public class ElencoDocenti implements Serializable {
      */
     public List<Docente> getTuttiIDocenti() {
         return docenti;
+    }
+
+    /**
+     * @brief Cerca il docente con l'email indicata.
+     *
+     * Confronta le email con getEmail(), senza usare Docente.equals().
+     *
+     * @param email L'email del docente da cercare.
+     * @return Il docente con quell'email, oppure @c null se non è nell'elenco.
+     */
+    private Docente trovaPerEmail(String email) {
+        for (Docente d : docenti) {
+            if (d.getEmail().equalsIgnoreCase(email)) {
+                return d;
+            }
+        }
+        return null;
     }
 }
