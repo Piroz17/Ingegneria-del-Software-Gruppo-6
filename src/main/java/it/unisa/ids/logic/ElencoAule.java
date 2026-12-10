@@ -151,11 +151,13 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
 
     /**
      * @brief Cerca l'aula con il codice indicato.
+     * 
+     * Visibilità di package: la usa anche Archivio (rimuoviAula)
      *
      * @param codice Il codice identificativo dell'aula da cercare.
      * @return L'aula con quel codice, oppure @c null se non è nell'elenco.
      */
-    private Aula trovaPerCodice(String codice) {
+    Aula trovaPerCodice(String codice) {
         for (Aula a : aule) {
             if (a.getCodice().equals(codice)) {
                 return a;

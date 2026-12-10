@@ -75,14 +75,19 @@ public class Archivio implements Serializable {
      *
      * @param email L'email del docente da rimuovere.
      * 
-     * @pre email (codice) != null.
+     * @pre email != null.
      * @post se restituisce true né il docente né le sue prenotazioni sono più presenti.
      * @post se restituisce false l'archivio è invariato.
      * 
      * @return @c true se il docente esisteva ed è stato rimosso, @c false se non esiste.
      */
     public boolean rimuoviDocente(String email) {
-        throw new UnsupportedOperationException("Da implementare");
+        Docente d = elencoDocenti.trovaPerEmail(email);
+        if (d == null) {
+            return false;
+        }
+        elencoPrenotazioni.eliminaPrenotazioniDocente(d);
+        return elencoDocenti.eliminaDocente(email);
     }
 
     /**
@@ -94,14 +99,19 @@ public class Archivio implements Serializable {
      *
      * @param codice Il codice dell'aula da rimuovere.
      * 
-     * @pre email (codice) != null.
+     * @pre codice != null.
      * @post se restituisce true né l'aula né le sue prenotazioni sono più presenti.
      * @post se restituisce false l'archivio è invariato.
      * 
      * @return @c true se l'aula esisteva ed è stata rimossa, @c false se non esiste.
      */
     public boolean rimuoviAula(String codice) {
-        throw new UnsupportedOperationException("Da implementare");
+        Aula a = elencoAule.trovaPerCodice(codice);
+        if (a == null) {
+            return false;
+        }
+        elencoPrenotazioni.eliminaPrenotazioniAula(a);
+        return elencoAule.eliminaAula(codice);
     }
 
     /**
