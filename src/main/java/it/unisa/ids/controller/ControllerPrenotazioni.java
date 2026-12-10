@@ -6,9 +6,14 @@ package it.unisa.ids.controller;
 
 import it.unisa.ids.logic.Archivio;
 import it.unisa.ids.logic.Aula;
+import it.unisa.ids.logic.Docente;
 import it.unisa.ids.logic.Memoria;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.TextField;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.CheckBox;
 import javafx.stage.Stage;
 
 /**
@@ -32,6 +37,50 @@ public class ControllerPrenotazioni {
     @FXML
     private Button btnHome;
     
+    /** @brief Menu a tendina per scegliere l'aula da prenotare (obbligatoria, RF11.1). */
+    @FXML
+    private ComboBox<Aula> cmbAula;
+    
+    /** @brief Menu a tendina per scegliere il docente responsabile (obbligatorio, RF11.1). */
+    @FXML
+    private ComboBox<Docente> cmbDocente;
+    
+    /** @brief Tipo attività es. Lezione, Esame, Seminario (obbligatorio). */
+    @FXML
+    private TextField txtTipo;
+    
+    /** @brief Denominazione attività, es. Ingegneria del Software (obbligatorio). */
+    @FXML
+    private TextField txtDenominazione;
+    
+    /** @brief Campo per l'ora di inizio della prenotazione, nel formato HH:mm (obbligatorio). */
+    @FXML
+    private TextField txtOraInizio;
+    
+    /** @brief Campo per l'ora di fine della prenotazione, nel formato HH:mm (obbligatorio). */
+    @FXML
+    private TextField txtOraFine;
+    
+    /** @brief Campo per la selezione della data di prenotazione (obbligatorio). */
+    @FXML
+    private DatePicker dpData;
+    
+    /** @brief Campo per la data di fine ricorrenza (RF11.5: non può precedere la data della prima prenotazione)
+     * 
+     * Questo campo conta solo se è spuntata chkRicorrente; per 
+     * una prenotazione singola viene ignorato
+     */
+    @FXML
+    private DatePicker dpFineRicorrenza;
+    
+    /** @brief Campo per indicare se è una ricorrenza settimanale */
+    @FXML
+    private CheckBox chkRicorrente;
+    
+    /** @brief Quando viene spuntata applica modifica a serie futura altrimenti la modifica vale solo per l'occorrenza selezionata (RF17.4). */
+    @FXML
+    private CheckBox chkModificaSerie;
+  
     /**
      * @brief Costruisce il controller delle prenotazioni.
      *
@@ -118,7 +167,16 @@ public class ControllerPrenotazioni {
      * @brief Svuota i campi del riquadro "Nuova / Modifica Prenotazione".
      */
     public void pulisciCampi() {
-        throw new UnsupportedOperationException("Da implementare");
+        cmbAula.setValue(null);
+        cmbDocente.setValue(null);
+        txtTipo.setText("");
+        txtDenominazione.setText("");
+        txtOraInizio.setText("");
+        txtOraFine.setText("");
+        dpData.setValue(null);
+        dpFineRicorrenza.setValue(null);
+        chkModificaSerie.setSelected(false);
+        chkRicorrente.setSelected(false);
     }
 
     /**
