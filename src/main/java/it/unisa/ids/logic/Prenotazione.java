@@ -7,7 +7,6 @@ package it.unisa.ids.logic;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.UUID;
-import java.util.Objects;
 
 /**
  * @brief Rappresenta una prenotazione di un'aula per una specifica attività didattica o evento.
@@ -114,8 +113,6 @@ public class Prenotazione implements Serializable {
     /**
      * @brief Restituisce l'aula assegnata alla prenotazione.
      * @return L'oggetto Aula associato.
-     * 
-     * @post Dopo il set il get ritornerà il nuovo valore.
      */
     public Aula getAula() {
         return this.aula;
@@ -124,8 +121,6 @@ public class Prenotazione implements Serializable {
     /**
      * @brief Restituisce l'identificativo della serie ricorrente.
      * @return La stringa serieId, oppure null se la prenotazione non è ricorrente.
-     * 
-     * @post Dopo il set il get ritornerà il nuovo valore.
      */
     public String getSerieId() {
         return this.serieId;
@@ -134,8 +129,6 @@ public class Prenotazione implements Serializable {
     /**
      * @brief Restituisce il codice univoco della prenotazione.
      * @return Il codice identificativo univoco.
-     * 
-     * @post Dopo il set il get ritornerà il nuovo valore.
      */
     public String getCodice() {
         return this.codice;
@@ -205,7 +198,6 @@ public class Prenotazione implements Serializable {
      */
     @Override
     public String toString() {
-        return "Responabile: "+getResponsabile()+", Aula: "+getAula()+
-               "Data Inizio e Fine: "+getInizio()+", "+getFine();
+        throw new UnsupportedOperationException("Da implementare");
     }
 }

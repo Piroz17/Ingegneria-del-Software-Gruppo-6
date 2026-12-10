@@ -8,8 +8,11 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+<<<<<<< HEAD
 import java.util.ArrayList;
 import java.util.UUID;
+=======
+>>>>>>> 97fb3da6a1e5a80dd4f0fc6a03bfc566634eba5b
 
 /**
  * @class ElencoPrenotazioni
@@ -29,7 +32,7 @@ public class ElencoPrenotazioni implements Serializable {
      * @post l'elenco è vuoto.
      */
     public ElencoPrenotazioni() {
-        this.prenotazioni = new ArrayList<>();
+        throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
