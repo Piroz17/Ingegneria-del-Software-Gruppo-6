@@ -8,6 +8,9 @@ import it.unisa.ids.logic.Archivio;
 import it.unisa.ids.logic.Aula;
 import it.unisa.ids.logic.Docente;
 import it.unisa.ids.logic.Memoria;
+import java.util.List;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -94,6 +97,20 @@ public class ControllerPrenotazioni {
         this.memoria = memoria;
     }
 
+    /**
+     * @brief Riempie le tendine di aule e docenti con i dati dell'archivio
+     * (va chiamato dopo il load() per evitare NullPointerException).
+     */
+    public void inizializza() {
+        List<Aula> aule = archivio.getElencoAule().getTutteLeAule();
+        ObservableList<Aula> auleOsservabili = FXCollections.observableArrayList(aule);
+        cmbAula.setItems(auleOsservabili);
+        
+        List<Docente> docenti = archivio.getElencoDocenti().getTuttiIDocenti();
+        ObservableList<Docente> docentiOsservabili = FXCollections.observableArrayList(docenti);
+        cmbDocente.setItems(docentiOsservabili);
+    }
+    
     /**
      * @brief Preseleziona un'aula nel modulo della nuova prenotazione.
      *
