@@ -10,6 +10,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.UUID;
+import java.util.Iterator;
 
 /**
  * @class ElencoPrenotazioni
@@ -188,7 +189,30 @@ public class ElencoPrenotazioni implements Serializable {
      * @return @c true se la prenotazione è stata eliminata, @c false se non esiste.
      */
     public boolean eliminaPrenotazione(String codice, boolean eliminaSerieFutura) {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        Prenotazione target = null;
+        for (Prenotazione p : this.prenotazioni) {
+            if (p.getCodice().equals(codice)) {
+                target = p;
+                break;
+            }
+        }
+        
+        if (target == null) {
+            return false; //* Se non trova l'elemento, usciamo prima di compiere ulteriori azioni. */
+        }
+        
+        this.prenotazioni.remove(target);
+        
+        if (eliminaSerieFutura && target.getSerieId() != null ) {
+            for (Prenotazione p : this.prenotazioni) {
+                if (p.getSerieId().equals(target.GetSerieId()) && p.getInizio().isAfter(target.getInizio())) {
+                    this.prenotazioni.remove(p);
+                }
+            }
+        }
+        
+        return true;
     }  
 
     /**
@@ -223,7 +247,14 @@ public class ElencoPrenotazioni implements Serializable {
      *         @c false se è libera.
      */
     public boolean isAulaOccupata(Aula aula, LocalDateTime inizio, LocalDateTime fine) {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        for (Prenotazione p : this.prenotazioni) {
+            if (p.getAula().equals(aula)) {
+                return (p.getInizio().isBefore(fine) || p.getFine().isAfter(inizio));
+            }
+        }
+        return false;
+        
     }
 
     /**
@@ -239,7 +270,15 @@ public class ElencoPrenotazioni implements Serializable {
      * @post nell'elenco non esistono più prenotazioni riferite a docente.
      */
     void eliminaPrenotazioniDocente(Docente docente) {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        Iterator<Prenotazione> i = this.prenotazioni.iterator();
+        
+        while (i.hasNext()) {
+            if (i.next.getResponsabile().equals(docente)) {
+                i.remove;
+            }
+        }
+        
     }
 
     /**
@@ -255,6 +294,14 @@ public class ElencoPrenotazioni implements Serializable {
      * @post nell'elenco non esistono più prenotazioni nell'aula indicata.
      */
     void eliminaPrenotazioniAula(Aula aula) {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        Iterator<Prenotazione> i = this.prenotazioni.iterator();
+        
+        while (i.hasNext()) {
+            if (i.next.getAula().equals(aula)) {
+                i.remove;
+            }
+        }
+        
     }
 }
