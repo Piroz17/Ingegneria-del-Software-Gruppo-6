@@ -8,11 +8,8 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
-<<<<<<< HEAD
 import java.util.ArrayList;
 import java.util.UUID;
-=======
->>>>>>> 97fb3da6a1e5a80dd4f0fc6a03bfc566634eba5b
 
 /**
  * @class ElencoPrenotazioni
@@ -32,7 +29,7 @@ public class ElencoPrenotazioni implements Serializable {
      * @post l'elenco è vuoto.
      */
     public ElencoPrenotazioni() {
-        throw new UnsupportedOperationException("Da implementare");
+        this.prenotazioni = new ArrayList<>();
     }
 
     /**
@@ -131,26 +128,26 @@ public class ElencoPrenotazioni implements Serializable {
         
         sostituisci.add(target);
         
-        Prenotazione principale = new Prenotazione(aggiornata.getResponsabile(), aggiornata.getNome(), aggiornata.getTipo(), aggiornata.getInizio(), aggiornata.getFine(), aggiornata.getAula(), target.getSerieId());;
+        Prenotazione principale = new Prenotazione(aggiornata.getResponsabile(), aggiornata.getNome(), aggiornata.getTipo(), aggiornata.getInizio(), aggiornata.getFine(), aggiornata.getAula(), target.getSerieId());
         nuovo.add(principale);
         
-        if (modificaSerieFutura && target.getSerieId() == null) {
+        if (modificaSerieFutura && target.getSerieId() != null) {
             LocalDate ninizio = aggiornata.getInizio().toLocalDate();
             LocalDate nfine = aggiornata.getFine().toLocalDate();
             
             for (Prenotazione p : this.prenotazioni) {
-            if (target.getSerieId().equals(p.getSerieId()) && p.getInizio().isAfter(target.getInizio())) {
-                sostituisci.add(p);
+                if (target.getSerieId().equals(p.getSerieId()) && p.getInizio().isAfter(target.getInizio())) {
+                    sostituisci.add(p);
 
-                LocalDate dataOccorrenza = p.getInizio().toLocalDate();
-                LocalDateTime nuovoInizio = aggiornata.getInizio().toLocalTime();
-                LocalDateTime nuovaFine = aggiornata.getFine().toLocalTime();
+                    LocalDate dataOccorrenza = p.getInizio().toLocalDate();
+                    LocalDateTime nuovoInizio = dataOccorrenza.atTime(aggiornata.getInizio().toLocalTime());
+                    LocalDateTime nuovaFine = dataOccorrenza.atTime(aggiornata.getFine().toLocalTime();
                 
-                Prenotazione futuraAggiornata = new Prenotazione(p.getResponsabile(), p.getNome(), p.getTipo(), nuovoInizio, nuovaFine, aggiornata.getAula(), p.getSerieId());
+                    Prenotazione futuraAggiornata = new Prenotazione(p.getResponsabile(), p.getNome(), p.getTipo(), nuovoInizio, nuovaFine, aggiornata.getAula(), p.getSerieId());
 
-                nuovo.add(futuraAggiornata);
+                    nuovo.add(futuraAggiornata);
+                }
             }
-        }
         }
         
         List<LocalDate> conflitti = new ArrayList<>();
