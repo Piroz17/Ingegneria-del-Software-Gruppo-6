@@ -95,7 +95,7 @@ public class ElencoPrenotazioni implements Serializable {
             }
         }
         
-        // Se conflitti è vuota, bene! Possiamo registrare tutte le nuove aggiunte. Altrimenti, ahia.
+        // Se conflitti registra tutte le nuove aggiunte.
         if (conflitti.isEmpty()) {
             this.prenotazioni.addAll(aggiunte);
         }
@@ -173,7 +173,7 @@ public class ElencoPrenotazioni implements Serializable {
         for (Prenotazione c : nuovo) {
             boolean conflitto = false;
             for (Prenotazione d : this.prenotazioni) {
-                if (!sostituisci.contains(d) && esistente.siSovrappone(c)) {
+                if (!sostituisci.contains(d) && d.siSovrappone(c)) {
                     conflitto = true;
                     break;
                 }
@@ -233,13 +233,13 @@ public class ElencoPrenotazioni implements Serializable {
         
         if (eliminaSerieFutura && target.getSerieId() != null ) {
             for (Prenotazione p : this.prenotazioni) {
-                if (p.getSerieId().equals(target.getSerieId()) && p.getInizio().isAfter(target.getInizio())) {
+                if (target.getSerieId().equals(p.getSerieId()) && p.getInizio().isAfter(target.getInizio())) {
                     rimuovi.add(p);
                 }
             }
         }
         
-        // removeAll() è utile perché permette la rimozione di una lista di elementi. Benone!
+        // removeAll() è utililizzato perché permette la rimozione di una lista di elementi
         this.prenotazioni.removeAll(rimuovi);
         return true;
     }  
@@ -259,7 +259,23 @@ public class ElencoPrenotazioni implements Serializable {
      * @return La lista delle prenotazioni non decorse che rispettano i filtri, eventualmente vuota.
      */
     public List<Prenotazione> getPrenotazioniNonDecorse(Aula aula, Docente docente) {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        List<Prenotazione> risultato = new ArrayList<>();
+        LocalDateTime ora = LocalDateTime.now(); // Ritorna che ora e' adesso.
+
+        for (Prenotazione p : this.prenotazioni) {
+            if ( (p.getInizio().isAfter(ora)) && (aula == null || p.getAula().equals(aula)) && (docente == null || p.getResponsabile().equals(docente)) ) {
+                int pos = 0;
+                
+                // Ordinamento manuale svolto con un while
+                while (pos < risultato.size() && !risultato.get(pos).getInizio().isAfter(p.getInizio())) {
+                    pos++;
+                }
+
+                risultato.add(pos, p);
+            }
+        }
+        return risultato;
     }
     
     /**
@@ -277,10 +293,10 @@ public class ElencoPrenotazioni implements Serializable {
      */
     public boolean isAulaOccupata(Aula aula, LocalDateTime inizio, LocalDateTime fine) {
         
-        // Semplice ciclo for per la ricerca di conflitti. Credo la logica sia abbastanza esplicativa.
+        // Semplice ciclo for per la ricerca di conflitti elemento per elemento.
         for (Prenotazione p : this.prenotazioni) {
-            if (p.getAula().equals(aula)) {
-                return (p.getInizio().isBefore(fine) && p.getFine().isAfter(inizio));
+            if (p.getAula().equals(aula) && p.getInizio().isBefore(fine) && p.getFine().isAfter(inizio)) {
+                return true;
             }
         }
         return false;
@@ -301,10 +317,9 @@ public class ElencoPrenotazioni implements Serializable {
      */
     void eliminaPrenotazioniDocente(Docente docente) {
         
-        // Belli gli iteratori
         Iterator<Prenotazione> i = this.prenotazioni.iterator();
         
-        // Per ogni iterazione, eseguo un controllo semplice e rimuovo qualsiasi elemento idoneo. NON DOVREBBE CAUSARE ERRORI.
+        // Per ogni iterazione, eseguo un controllo semplice e rimuovo qualsiasi elemento idoneo. 
         while (i.hasNext()) {
             if (i.next().getResponsabile().equals(docente)) {
                 i.remove();

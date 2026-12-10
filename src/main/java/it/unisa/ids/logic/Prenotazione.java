@@ -198,6 +198,6 @@ public class Prenotazione implements Serializable {
      */
     @Override
     public String toString() {
-        throw new UnsupportedOperationException("Da implementare");
+        return "Docente Responsabile: "+getResponsabile()+", Aula impegnata: "+getAula()+"\nDalle "+getInizio()+" alle "+getFine();
     }
 }
