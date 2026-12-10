@@ -5,6 +5,7 @@
 package it.unisa.ids.logic;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 /**
  * @class Aula
@@ -46,7 +47,11 @@ public class Aula implements Comparable<Aula>, Serializable {
      * 
      */
     public Aula(String codice, String nome, String edificio, int piano, int capienza) {
-        throw new UnsupportedOperationException("Da implementare");
+        this.codice = codice;
+        this.nome = nome;
+        this.edificio = edificio;
+        this.piano = piano;
+        this.capienza = capienza;
     }
 
     /**
@@ -54,7 +59,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @return Il nome dell'aula.
      */
     public String getNome() {
-      throw new UnsupportedOperationException("Da implementare");
+        return this.nome;
     }
 
     /**
@@ -62,7 +67,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @return Il nome o codice dell'edificio.
      */
     public String getEdificio() {
-       throw new UnsupportedOperationException("Da implementare");
+       return this.edificio;
     }
 
     /**
@@ -70,7 +75,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @return Il numero del piano.
      */
     public int getPiano() {
-       throw new UnsupportedOperationException("Da implementare");
+       return this.piano;
     }
 
     /**
@@ -78,7 +83,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @return Il numero massimo di posti disponibili.
      */
     public int getCapienza() {
-        throw new UnsupportedOperationException("Da implementare");
+        return this.capienza;
     }
 
     /**
@@ -86,7 +91,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @return Il codice identificativo dell'aula.
      */
     public String getCodice() {
-        throw new UnsupportedOperationException("Da implementare");
+        return this.codice;
     }
 
     /**
@@ -96,7 +101,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @post getNome() == nome.
      */
     public void setNome(String nome) {
-        throw new UnsupportedOperationException("Da implementare");
+        this.nome = nome;
     }
 
     /**
@@ -106,7 +111,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @post getCapienza() == capienza
      */
     public void setCapienza(int capienza) {
-        throw new UnsupportedOperationException("Da implementare");
+        this.capienza = capienza;
     }
 
     /**
@@ -121,7 +126,11 @@ public class Aula implements Comparable<Aula>, Serializable {
      */
     @Override
     public int compareTo(Aula altra) {
-       throw new UnsupportedOperationException("Da implementare");
+        int app = this.edificio.compareTo(altra.edificio);
+        if (app == 0) {
+            return Integer.compare(this.capienza,altra.capienza);
+        }
+        return app;
     }
 
     /**
@@ -134,7 +143,14 @@ public class Aula implements Comparable<Aula>, Serializable {
      */
     @Override
     public boolean equals(Object o) {
-        throw new UnsupportedOperationException("Da implementare");
+        if(this == o){
+            return true;
+            }
+        if(!(o instanceof Aula)){
+            return false;
+            }
+        Aula app = (Aula)o;
+        return this.codice.equals(app.codice);
     }
 
     /**
@@ -143,7 +159,7 @@ public class Aula implements Comparable<Aula>, Serializable {
      */
     @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("Da implementare");
+        return this.codice.hashCode();
     }
 
     /**
@@ -152,6 +168,6 @@ public class Aula implements Comparable<Aula>, Serializable {
      */
     @Override
     public String toString() {
-        throw new UnsupportedOperationException("Da implementare");
+        return "Aula: " + this.nome + this.edificio + this.piano + this.capienza + this.codice;
     }
 }
