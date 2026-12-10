@@ -39,6 +39,12 @@ public class Docente implements Comparable<Docente>, Serializable {
      * @post i get restituiscono i valori passati al costruttore
      */
     public Docente(String email, String nome, String cognome) throws EmailNonValidaException {
+        this.nome = nome;
+        this.cognome = cognome;
+        if(isMailUnisa(email)){
+             this.email = email;
+            }
+        else throw new EmailNonValidaException("Insetimento non andato a buon fine, la mail non termina con @unisa.it");
     }
 
     /**
@@ -73,6 +79,7 @@ public class Docente implements Comparable<Docente>, Serializable {
      * @post getNome() == nome.
      */
     public void setNome(String nome) {
+        this.nome = nome;
     }
 
     /**
@@ -83,6 +90,7 @@ public class Docente implements Comparable<Docente>, Serializable {
      * @post getCognome() == Cognome.
      */
     public void setCognome(String cognome) {
+        this.cognome = cognome;
     }
 
     /**
@@ -94,6 +102,8 @@ public class Docente implements Comparable<Docente>, Serializable {
      * @post se non lancia eccezioni getEmail() == email; altrimenti l'email resta la precedente.
      */
     public void setEmail(String email) throws EmailNonValidaException {
+        if(isMailUnisa(email))this.email = email;
+        else throw new EmailNonValidaException ("Cambio non andato a buon fine, la mail non termina con @unisa.it");
     }
 
     /**
@@ -103,7 +113,7 @@ public class Docente implements Comparable<Docente>, Serializable {
      * @return @c true se l'email termina con "@unisa.it", @c false altrimenti.
      */
     private boolean isMailUnisa(String email) {
-        return false;
+        return email.endsWith("@unisa.com");
     }
 
     /**
@@ -118,7 +128,11 @@ public class Docente implements Comparable<Docente>, Serializable {
      */
     @Override
     public int compareTo(Docente altro) {
-        return 0;
+        int app = this.cognome.compareTo(altro.cognome);
+        if(app == 0){
+            app = this.nome.compareTo(altro.nome);
+        }
+        return app;
     }
 
     /**
@@ -131,7 +145,14 @@ public class Docente implements Comparable<Docente>, Serializable {
      */
     @Override
     public boolean equals(Object o) {
-        return false;
+        if(this == o){
+            return true;
+        }
+        if(!(o instanceof Docente)){
+            return false;
+        }
+        Docente app = (Docente)o;
+        return this.email.equals(app.email);
     }
 
     /**
@@ -140,7 +161,7 @@ public class Docente implements Comparable<Docente>, Serializable {
      */
     @Override
     public int hashCode() {
-        return 0;
+        return this.email.hashCode();
     }
 
     /**
@@ -149,6 +170,6 @@ public class Docente implements Comparable<Docente>, Serializable {
      */
     @Override
     public String toString() {
-        return "";
+        return "Docente: " + this.cognome + " " + this.nome + " " + this.email;
     }
 }
