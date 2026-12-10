@@ -5,6 +5,7 @@
 package it.unisa.ids.logic;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -27,7 +28,7 @@ public class ElencoDocenti implements Serializable {
      * @post l'elenco è vuoto.
      */
     public ElencoDocenti() {
-        throw new UnsupportedOperationException("Da implementare");
+        docenti = new ArrayList<>();
     }
 
     /**
@@ -36,15 +37,20 @@ public class ElencoDocenti implements Serializable {
      * Metodo con visibilità di package: viene invocato esclusivamente da
      * @ref Archivio.rimuoviDocente() per evitare di rimuovere un docente senza
      * eliminare le sue prenotazioni.
-     * 
+     *
      * @post true il docente non è più nell'elenco.
      * @post false l'elenco è invariato.
      *
-     * @param mail L'email istituzionale del docente da eliminare.
+     * @param email L'email istituzionale del docente da eliminare.
      * @return @c true se il docente è stato trovato ed eliminato, @c false altrimenti.
      */
-    boolean eliminaDocente(String mail) {
-        return false;
+    boolean eliminaDocente(String email) {
+        Docente d = trovaPerEmail(email);
+        if (d == null) {
+            return false;
+        }
+        docenti.remove(d);
+        return true;
     }
 
     /**
@@ -59,7 +65,11 @@ public class ElencoDocenti implements Serializable {
      *         con la stessa email.
      */
     public boolean inserisciDocente(Docente docente) {
-        return false;
+        if (trovaPerEmail(docente.getEmail()) != null) {
+            return false;
+        }
+        docenti.add(docente);
+        return true;
     }
 
     /**
@@ -97,7 +107,18 @@ public class ElencoDocenti implements Serializable {
      */
     public boolean modificaDocente(String email, String nuovoNome, String nuovoCognome,
                                    String nuovaEmail) throws EmailNonValidaException {
-        return false;
+        Docente d = trovaPerEmail(email);
+        if (d == null) {
+            return false;
+        }
+        Docente altro = trovaPerEmail(nuovaEmail);
+        if (altro != null && altro != d) {
+            return false;
+        }
+        d.setEmail(nuovaEmail);
+        d.setNome(nuovoNome);
+        d.setCognome(nuovoCognome);
+        return true;
     }
 
     /**
@@ -107,5 +128,22 @@ public class ElencoDocenti implements Serializable {
      */
     public List<Docente> getTuttiIDocenti() {
         return docenti;
+    }
+
+    /**
+     * @brief Cerca il docente con l'email indicata.
+     *
+     * Confronta le email con getEmail(), senza usare Docente.equals().
+     *
+     * @param email L'email del docente da cercare.
+     * @return Il docente con quell'email, oppure @c null se non è nell'elenco.
+     */
+    private Docente trovaPerEmail(String email) {
+        for (Docente d : docenti) {
+            if (d.getEmail().equalsIgnoreCase(email)) {
+                return d;
+            }
+        }
+        return null;
     }
 }
