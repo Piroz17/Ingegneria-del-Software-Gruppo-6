@@ -6,6 +6,7 @@ package it.unisa.ids.logic;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -127,7 +128,9 @@ public class ElencoDocenti implements Serializable {
      * @return La lista completa dei docenti ordinati in ordine alfabetico per cognome e nome.
      */
     public List<Docente> getTuttiIDocenti() {
-        return docenti;
+        List<Docente> copia = new ArrayList<>(docenti);
+        copia.sort(null);
+        return Collections.unmodifiableList(copia);
     }
 
     /**
