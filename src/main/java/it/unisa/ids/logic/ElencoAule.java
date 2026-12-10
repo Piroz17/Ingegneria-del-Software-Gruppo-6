@@ -6,6 +6,7 @@ package it.unisa.ids.logic;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
@@ -67,7 +68,13 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
      * @return @c true se la modifica riesce, @c false se l'aula non esiste.
      */
     public boolean modificaAula(String codice, String nuovoNome, int nuovaCapienza) {
-        return false;
+        Aula a = trovaPerCodice(codice);
+        if (a == null) {
+            return false;
+        }
+        a.setNome(nuovoNome);
+        a.setCapienza(nuovaCapienza);
+        return true;
     }
 
     /**
@@ -84,7 +91,12 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
      * @return @c true se l'aula è stata trovata ed eliminata, @c false altrimenti.
      */
     boolean eliminaAula(String codice) {
-        return false;
+        Aula a = trovaPerCodice(codice);
+        if (a == null) {
+            return false;
+        }
+        aule.remove(a);
+        return true;
     }
 
     /**
@@ -109,10 +121,11 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
     /**
      * @brief Restituisce tutte le aule registrate nell'elenco.
      *
+     * @post la lista non è modificabile.
      * @return La lista completa delle aule.
      */
     public List<Aula> getTutteLeAule() {
-        return aule;
+        return Collections.unmodifiableList(aule);
     }
 
     /**
