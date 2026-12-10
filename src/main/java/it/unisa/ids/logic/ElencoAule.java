@@ -5,6 +5,7 @@
 package it.unisa.ids.logic;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
@@ -25,17 +26,17 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
 
     /**
      * @brief Costruisce un nuovo elenco aule vuoto.
-     * 
+     *
      * @post l'elenco è vuoto.
      */
     public ElencoAule() {
-        throw new UnsupportedOperationException("Da implementare");
+        aule = new ArrayList<>();
     }
 
     /**
      * @brief Inserisce una nuova aula nell'elenco.
-     * 
-     * @pre a != null 
+     *
+     * @pre a != null
      * @post se ritorna false esisteva già un'aula con lo stesso codice e l'elenco è invariato (RF6.2).
      *
      * @param a L'aula da registrare.
@@ -43,7 +44,11 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
      *         un'aula con lo stesso codice identificativo.
      */
     public boolean inserisciAula(Aula a) {
-        return false;
+        if (trovaPerCodice(a.getCodice()) != null) {
+            return false;
+        }
+        aule.add(a);
+        return true;
     }
 
     /**
@@ -119,6 +124,21 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
      */
     @Override
     public Iterator<Aula> iterator() {
+        return null;
+    }
+
+    /**
+     * @brief Cerca l'aula con il codice indicato.
+     *
+     * @param codice Il codice identificativo dell'aula da cercare.
+     * @return L'aula con quel codice, oppure @c null se non è nell'elenco.
+     */
+    private Aula trovaPerCodice(String codice) {
+        for (Aula a : aule) {
+            if (a.getCodice().equals(codice)) {
+                return a;
+            }
+        }
         return null;
     }
 }
