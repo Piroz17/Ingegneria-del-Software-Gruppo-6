@@ -79,12 +79,21 @@ public class ElencoDocenti implements Serializable {
      * I risultati vengono restituiti in ordine alfabetico crescente per cognome e nome.
      *
      * @param testo La stringa di ricerca da confrontare con cognome ed email.
-     * 
+     *
+     * @pre testo != null
      * @post la lista è ordinata per cognome e nome e non è modificabile.
      * @return La lista dei docenti corrispondenti al criterio di ricerca, ordinata.
      */
     public List<Docente> cercaDocente(String testo) {
-        return docenti;
+        String t = testo.toLowerCase();
+        List<Docente> risultati = new ArrayList<>();
+        for (Docente d : docenti) {
+            if (d.getCognome().toLowerCase().contains(t) || d.getEmail().toLowerCase().contains(t)) {
+                risultati.add(d);
+            }
+        }
+        risultati.sort(null);
+        return Collections.unmodifiableList(risultati);
     }
 
     /**
