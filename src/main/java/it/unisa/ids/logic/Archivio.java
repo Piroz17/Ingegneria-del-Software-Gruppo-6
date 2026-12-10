@@ -37,6 +37,9 @@ public class Archivio implements Serializable {
      * @post i tre elenchi esistono e sono vuoti.
      */
     public Archivio() {
+        elencoDocenti = new ElencoDocenti();
+        elencoAule = new ElencoAule();
+        elencoPrenotazioni = new ElencoPrenotazioni();
     }
 
     /**
@@ -44,7 +47,7 @@ public class Archivio implements Serializable {
      * @return L'elenco dei docenti registrati.
      */
     public ElencoDocenti getElencoDocenti() {
-        throw new UnsupportedOperationException("Da implementare");
+        return elencoDocenti;
     }
 
     /**
@@ -52,7 +55,7 @@ public class Archivio implements Serializable {
      * @return L'elenco delle aule registrate.
      */
     public ElencoAule getElencoAule() {
-        throw new UnsupportedOperationException("Da implementare");
+        return elencoAule; 
     }
 
     /**
@@ -60,7 +63,7 @@ public class Archivio implements Serializable {
      * @return L'elenco delle prenotazioni registrate.
      */
     public ElencoPrenotazioni getElencoPrenotazioni() {
-        throw new UnsupportedOperationException("Da implementare");
+        return elencoPrenotazioni;
     }
 
     /**
