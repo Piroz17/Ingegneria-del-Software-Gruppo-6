@@ -199,14 +199,14 @@ public class ElencoPrenotazioni implements Serializable {
         }
         
         if (target == null) {
-            return false; //* Se non trova l'elemento, usciamo prima di compiere ulteriori azioni. */
+            return false; // Se non trova l'elemento, usciamo prima di compiere ulteriori azioni.
         }
         
         this.prenotazioni.remove(target);
         
         if (eliminaSerieFutura && target.getSerieId() != null ) {
             for (Prenotazione p : this.prenotazioni) {
-                if (p.getSerieId().equals(target.GetSerieId()) && p.getInizio().isAfter(target.getInizio())) {
+                if (p.getSerieId().equals(target.getSerieId()) && p.getInizio().isAfter(target.getInizio())) {
                     this.prenotazioni.remove(p);
                 }
             }
@@ -274,8 +274,8 @@ public class ElencoPrenotazioni implements Serializable {
         Iterator<Prenotazione> i = this.prenotazioni.iterator();
         
         while (i.hasNext()) {
-            if (i.next.getResponsabile().equals(docente)) {
-                i.remove;
+            if (i.next().getResponsabile().equals(docente)) {
+                i.remove();
             }
         }
         
@@ -298,8 +298,8 @@ public class ElencoPrenotazioni implements Serializable {
         Iterator<Prenotazione> i = this.prenotazioni.iterator();
         
         while (i.hasNext()) {
-            if (i.next.getAula().equals(aula)) {
-                i.remove;
+            if (i.next().getAula().equals(aula)) {
+                i.remove();
             }
         }
         
