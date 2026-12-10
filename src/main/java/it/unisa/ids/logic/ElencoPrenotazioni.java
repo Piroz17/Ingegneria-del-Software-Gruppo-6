@@ -67,11 +67,11 @@ public class ElencoPrenotazioni implements Serializable {
                     
             while (!inizioCorrente.toLocalDate().isAfter(dataFineRicorrenza)) {
                 
-                Prenotazione occorrenza = new Prenotazione(p.getResponsabile(), p.getNome(), p.getTipo(), dataInizio, dataFine, p.getAula(), serieId);
+                Prenotazione occorrenza = new Prenotazione(p.getResponsabile(), p.getNome(), p.getTipo(), datainizio, datafine, p.getAula(), serieId);
 
                 aggiunte.add(occorrenza);
-                datainizio = inizioCorrente.plusWeeks(1);
-                datafine = fineCorrente.plusWeeks(1);
+                datainizio = datainizio.plusWeeks(1);
+                datafine = datafine.plusWeeks(1);
             }
         }    
         
@@ -139,12 +139,12 @@ public class ElencoPrenotazioni implements Serializable {
             LocalDate nfine = aggiornata.getFine().toLocalDate();
             
             for (Prenotazione p : this.prenotazioni) {
-            if (target.getIdSerie().equals(p.getIdSerie()) && p.getInizio().isAfter(target.getInizio())) {
+            if (target.getSerieId().equals(p.getSerieId()) && p.getInizio().isAfter(target.getInizio())) {
                 sostituisci.add(p);
 
                 LocalDate dataOccorrenza = p.getInizio().toLocalDate();
-                LocalDateTime nuovoInizio = dataOccorrenza.atTime(ninizio).toLocalTime();
-                LocalDateTime nuovaFine = dataOccorrenza.atTime(nfine).toLocalTime();
+                LocalDateTime nuovoInizio = aggiornata.getInizio().toLocalTime();
+                LocalDateTime nuovaFine = aggiornata.getFine().toLocalTime();
                 
                 Prenotazione futuraAggiornata = new Prenotazione(p.getResponsabile(), p.getNome(), p.getTipo(), nuovoInizio, nuovaFine, aggiornata.getAula(), p.getSerieId());
 
