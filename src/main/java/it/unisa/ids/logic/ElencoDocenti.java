@@ -59,7 +59,8 @@ public class ElencoDocenti implements Serializable {
      * 
      * @pre docente != null
      * @post Se restituisce true il docente è stato inserito con successo.
-     * @post Se restituisce false esisteva un docente con la stessa mail e l'inserimento è fallito (RF1.3).
+     * @post Se restituisce @c false esisteva un docente con la stessa email, senza distinzione tra maiuscole e minuscole, 
+     * e l'inserimento è fallito (RF1.3).
      *
      * @param docente Il docente da registrare.
      * @return @c true se l'inserimento va a buon fine, @c false se esiste già un docente
@@ -146,6 +147,7 @@ public class ElencoDocenti implements Serializable {
      * @brief Cerca il docente con l'email indicata.
      *
      * Confronta le email con getEmail(), senza usare Docente.equals().
+     * Il confronto ignora la differenza tra maiuscole e minuscole.
      *
      * @param email L'email del docente da cercare.
      * @return Il docente con quell'email, oppure @c null se non è nell'elenco.
