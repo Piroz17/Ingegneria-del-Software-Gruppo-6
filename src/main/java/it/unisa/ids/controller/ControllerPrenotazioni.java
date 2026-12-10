@@ -8,6 +8,7 @@ import it.unisa.ids.logic.Archivio;
 import it.unisa.ids.logic.Aula;
 import it.unisa.ids.logic.Docente;
 import it.unisa.ids.logic.Memoria;
+import it.unisa.ids.logic.Prenotazione;
 import java.util.List;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -17,6 +18,9 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 
 /**
@@ -30,10 +34,10 @@ import javafx.stage.Stage;
  */
 public class ControllerPrenotazioni {
 
-    /**@brief Archivio centrale contenente docenti, aule e prenotazioni. */
+    /** @brief Archivio centrale contenente docenti, aule e prenotazioni. */
     private Archivio archivio;
 
-    /**@brief Gestore della persistenza per il salvataggio dell'archivio. */
+    /** @brief Gestore della persistenza per il salvataggio dell'archivio. */
     private Memoria memoria;
 
     /** @brief Bottone per tornare alla schermata principale */
@@ -68,6 +72,32 @@ public class ControllerPrenotazioni {
     @FXML
     private DatePicker dpData;
     
+    /** @brief Mostra le prenotazioni in tabella */
+    @FXML
+    private TableView<Prenotazione> tblPrenotazioni;
+    
+    /** @brief Aula, colonna della tabella */
+    @FXML
+    private TableColumn<Prenotazione, Aula> colAula;
+    
+    /** @brief Docente, colonna della tabella */
+    @FXML
+    private TableColumn<Prenotazione, Docente> colDocente;
+    
+    /** @brief Tipo attività, colonna della tabella */
+    @FXML
+    private TableColumn<Prenotazione, String> colTipo;
+    
+    
+    /** @brief Serie ricorrente, colonna della tabella */
+    @FXML
+    private TableColumn<Prenotazione, Boolean> colRicorrente;
+    
+    /**@brief Attività, colonna della tabella */
+    @FXML
+    private TableColumn<Prenotazione, String> colAttivita;
+    
+    
     /** @brief Campo per la data di fine ricorrenza (RF11.5: non può precedere la data della prima prenotazione)
      * 
      * Questo campo conta solo se è spuntata chkRicorrente; per 
@@ -83,7 +113,7 @@ public class ControllerPrenotazioni {
     /** @brief Quando viene spuntata applica modifica a serie futura altrimenti la modifica vale solo per l'occorrenza selezionata (RF17.4). */
     @FXML
     private CheckBox chkModificaSerie;
-  
+    
     /**
      * @brief Costruisce il controller delle prenotazioni.
      *
@@ -99,6 +129,7 @@ public class ControllerPrenotazioni {
 
     /**
      * @brief Riempie le tendine di aule e docenti con i dati dell'archivio
+     * e prepara anche le colonne e la tabella
      * (va chiamato dopo il load() per evitare NullPointerException).
      */
     public void inizializza() {
@@ -109,6 +140,14 @@ public class ControllerPrenotazioni {
         List<Docente> docenti = archivio.getElencoDocenti().getTuttiIDocenti();
         ObservableList<Docente> docentiOsservabili = FXCollections.observableArrayList(docenti);
         cmbDocente.setItems(docentiOsservabili);
+        
+        colAula.setCellValueFactory(new PropertyValueFactory<>("aula"));
+        colDocente.setCellValueFactory(new PropertyValueFactory<>("responsabile"));
+        colAttivita.setCellValueFactory(new PropertyValueFactory<>("nome"));
+        colRicorrente.setCellValueFactory(new PropertyValueFactory<>("ricorrente"));
+        colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
+        
+        aggiornaTabella();
     }
     
     /**
@@ -202,5 +241,12 @@ public class ControllerPrenotazioni {
     public void tornaAllaHome() {
         Stage stage = (Stage) btnHome.getScene().getWindow();
         stage.close();
+    }
+    
+    /** @brief Aggiorna la tabella prendendo le prenotazioni dall'archivio. */
+    private void aggiornaTabella() {
+        List<Prenotazione> prenotazioni = archivio.getElencoPrenotazioni().getPrenotazioniNonDecorse(null, null);
+        ObservableList<Prenotazione> prenotazioniOsservabili = FXCollections.observableArrayList(prenotazioni);        
+        tblPrenotazioni.setItems(prenotazioniOsservabili);
     }
 }
