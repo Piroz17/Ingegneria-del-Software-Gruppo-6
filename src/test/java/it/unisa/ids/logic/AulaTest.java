@@ -40,9 +40,9 @@ public class AulaTest {
     /**RF7.1 Si possono modificare solo nome e capienza*/
     @Test
     public void testSetter(){
-        prova.setNome("Aula A");
+        prova.setNome("Aula B");
         prova.setCapienza(50);
-        assertEquals("Aula A", prova.getNome());
+        assertEquals("Aula B", prova.getNome());
         assertEquals(50, prova.getCapienza());
     }
 
