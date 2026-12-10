@@ -133,11 +133,12 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
      *
      * @return Un @c Iterator sugli oggetti @ref Aula contenuti nella lista.
      * 
-     * @post si riescono a scorrere tutte le aule dell'elenco(facoltativo).
+     * @post si riescono a scorrere tutte le aule dell'elenco.
+     * @post l'iteratore non permette di rimuovere aule (remove() lancia UnsupportedOperationException).
      */
     @Override
     public Iterator<Aula> iterator() {
-        return null;
+        return Collections.unmodifiableList(aule).iterator();
     }
 
     /**
