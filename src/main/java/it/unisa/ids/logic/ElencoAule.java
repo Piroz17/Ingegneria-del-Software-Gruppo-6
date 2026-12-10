@@ -102,20 +102,28 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
     /**
      * @brief Cerca le aule che soddisfano i criteri di filtro specificati.
      *
-     * I risultati vengono restituiti ordinati in ordine alfabetico crescente per
-     * edificio e, a parità di edificio, per capienza crescente.
+     * I filtri si possono combinare: un'aula è restituita solo se li rispetta tutti.
+     * Codice, nome ed edificio devono coincidere esattamente con il testo indicato senza distinzione di maiuscole.
+     * Un filtro di testo @c null o vuoto e una capienza minima minore o uguale a 0 vengono ignorati.
      *
      * @param codice         Codice identificativo dell'aula da cercare.
      * @param nome           Nome dell'aula da cercare.
      * @param edificio       Edificio in cui si trova l'aula.
      * @param capienzaMinima Capienza minima richiesta per l'aula.
      * 
-     * @post contiene solo le aule che rispettano i filtri indicati, ordinate per edificio e capienza (RF9.3)
+     * @post contiene solo le aule che rispettano i filtri indicati, ordinate per edificio e capienza (RF9.3), e non è modificabile.
      * 
      * @return La lista delle aule corrispondenti ai criteri di ricerca, ordinata per edificio e capienza.
      */
     public List<Aula> cercaAule(String codice, String nome, String edificio, int capienzaMinima) {
-        return aule;
+        List<Aula> risultati = new ArrayList<>();
+        for (Aula a : aule) {
+            if (rispettaFiltro(a.getCodice(), codice) && rispettaFiltro(a.getNome(), nome) && rispettaFiltro(a.getEdificio(), edificio) && a.getCapienza() >= capienzaMinima) {
+                risultati.add(a);
+            }
+        }
+        risultati.sort(null);
+        return Collections.unmodifiableList(risultati);
     }
 
     /**
@@ -154,5 +162,20 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
             }
         }
         return null;
+    }
+
+    /**
+     * @brief Controlla se un valore dell'aula rispetta un filtro di testo.
+     *
+     * @param valore Il valore dell'aula (codice, nome o edificio).
+     * @param filtro Il testo cercato; se @c null o vuoto il filtro è ignorato.
+     * @return @c true se il filtro è vuoto o se @p valore coincide con @p filtro,
+     *         senza distinzione tra maiuscole e minuscole.
+     */
+    private boolean rispettaFiltro(String valore, String filtro) {
+        if (filtro == null || filtro.isEmpty()) {
+            return true;
+        }
+        return valore.equalsIgnoreCase(filtro);
     }
 }
