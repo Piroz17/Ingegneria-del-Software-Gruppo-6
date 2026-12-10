@@ -10,6 +10,10 @@ import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 
 /**
  * @brief Controller della schermata principale dell'applicazione (MVC)
@@ -51,11 +55,7 @@ public class ControllerPrincipale {
         } catch(IOException e) {
             archivio = new Archivio();
             lblStato.setText("Stato: archivio vuoto (file non leggibile). ");
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Errore di caricamento");
-            alert.setHeaderText("Impossibile caricare l'archivio");
-            alert.setContentText(e.getMessage());
-            alert.showAndWait();
+            mostraErrore("Errore di caricamento", "Impossibile caricare l'archivio", e.getMessage());
         }
     }
     
@@ -77,7 +77,18 @@ public class ControllerPrincipale {
      * @brief Apre la schermata di gestione delle prenotazioni (SchermataPrenotazioni)
      */
     public void apriSchermataPrenotazioni() {
-        throw new UnsupportedOperationException("Da implementare");
+        try {
+            ControllerPrenotazioni controller = new ControllerPrenotazioni(archivio, memoria);
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/ids/SchermataPrenotazioni.fxml"));
+            loader.setController(controller);
+            Parent root = loader.load();
+            Stage stage = new Stage();
+            stage.setTitle("Gestione Prenotazioni");
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch(IOException e) {
+            mostraErrore("Errore di apertura", "Impossibile aprire la schermata delle prenotazioni", e.getMessage());
+        }
     }
     
     /**
@@ -94,5 +105,20 @@ public class ControllerPrincipale {
      */
     public Memoria getMemoria() {
         return this.memoria;
+    }
+    
+    /**
+     * @brief Mostra una finestra di dialogo di errore (NF3).
+     * 
+     * @param titolo Il titolo della finestra.
+     * @param intestazione Il testo in grassetto in alto.
+     * @param messaggio Il dettaglio dell'errore.
+     */
+    private void mostraErrore(String titolo, String intestazione, String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(titolo);
+        alert.setHeaderText(intestazione);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
     }
 }
