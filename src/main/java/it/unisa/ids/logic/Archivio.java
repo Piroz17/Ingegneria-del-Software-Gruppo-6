@@ -6,6 +6,8 @@ package it.unisa.ids.logic;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -132,7 +134,13 @@ public class Archivio implements Serializable {
      *         sovrapposte alla fascia indicata, eventualmente nessuna.
      */
     public List<Aula> getAuleDisponibili(LocalDateTime inizio, LocalDateTime fine, int capienzaMinima) {
-        throw new UnsupportedOperationException("Da implementare");
+        List<Aula> disponibili = new ArrayList<>();
+        for (Aula a : elencoAule) {
+            if (a.getCapienza() >= capienzaMinima && !elencoPrenotazioni.isAulaOccupata(a, inizio, fine)) {
+                disponibili.add(a);
+            }
+        }
+        return Collections.unmodifiableList(disponibili);
     }
 
     /**
@@ -149,6 +157,12 @@ public class Archivio implements Serializable {
      *         almeno uguale a quella dell'aula scelta, eventualmente nessuna.
      */
     public List<Aula> suggerisciAuleAlternative(Prenotazione p) {
-        throw new UnsupportedOperationException("Da implementare");
+        List<Aula> alternative = new ArrayList<>();
+        for (Aula a : getAuleDisponibili(p.getInizio(), p.getFine(), p.getAula().getCapienza())) {
+            if (!a.equals(p.getAula())) {
+                alternative.add(a);
+            }
+        }
+        return Collections.unmodifiableList(alternative);
     }
 }
