@@ -148,11 +148,12 @@ public class ElencoDocenti implements Serializable {
      *
      * Confronta le email con getEmail(), senza usare Docente.equals().
      * Il confronto ignora la differenza tra maiuscole e minuscole.
+     * Visibilità di package: la usa anche Archivio (rimuoviDocente)
      *
      * @param email L'email del docente da cercare.
      * @return Il docente con quell'email, oppure @c null se non è nell'elenco.
      */
-    private Docente trovaPerEmail(String email) {
+    Docente trovaPerEmail(String email) {
         for (Docente d : docenti) {
             if (d.getEmail().equalsIgnoreCase(email)) {
                 return d;

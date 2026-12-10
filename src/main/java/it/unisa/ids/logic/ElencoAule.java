@@ -6,6 +6,7 @@ package it.unisa.ids.logic;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
@@ -101,29 +102,38 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
     /**
      * @brief Cerca le aule che soddisfano i criteri di filtro specificati.
      *
-     * I risultati vengono restituiti ordinati in ordine alfabetico crescente per
-     * edificio e, a parità di edificio, per capienza crescente.
+     * I filtri si possono combinare: un'aula è restituita solo se li rispetta tutti.
+     * Codice, nome ed edificio devono coincidere esattamente con il testo indicato senza distinzione di maiuscole.
+     * Un filtro di testo @c null o vuoto e una capienza minima minore o uguale a 0 vengono ignorati.
      *
      * @param codice         Codice identificativo dell'aula da cercare.
      * @param nome           Nome dell'aula da cercare.
      * @param edificio       Edificio in cui si trova l'aula.
      * @param capienzaMinima Capienza minima richiesta per l'aula.
      * 
-     * @post contiene solo le aule che rispettano i filtri indicati, ordinate per edificio e capienza (RF9.3)
+     * @post contiene solo le aule che rispettano i filtri indicati, ordinate per edificio e capienza (RF9.3), e non è modificabile.
      * 
      * @return La lista delle aule corrispondenti ai criteri di ricerca, ordinata per edificio e capienza.
      */
     public List<Aula> cercaAule(String codice, String nome, String edificio, int capienzaMinima) {
-        return aule;
+        List<Aula> risultati = new ArrayList<>();
+        for (Aula a : aule) {
+            if (rispettaFiltro(a.getCodice(), codice) && rispettaFiltro(a.getNome(), nome) && rispettaFiltro(a.getEdificio(), edificio) && a.getCapienza() >= capienzaMinima) {
+                risultati.add(a);
+            }
+        }
+        risultati.sort(null);
+        return Collections.unmodifiableList(risultati);
     }
 
     /**
      * @brief Restituisce tutte le aule registrate nell'elenco.
      *
+     * @post la lista non è modificabile.
      * @return La lista completa delle aule.
      */
     public List<Aula> getTutteLeAule() {
-        return aule;
+        return Collections.unmodifiableList(aule);
     }
 
     /**
@@ -131,25 +141,43 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
      *
      * @return Un @c Iterator sugli oggetti @ref Aula contenuti nella lista.
      * 
-     * @post si riescono a scorrere tutte le aule dell'elenco(facoltativo).
+     * @post si riescono a scorrere tutte le aule dell'elenco.
+     * @post l'iteratore non permette di rimuovere aule (remove() lancia UnsupportedOperationException).
      */
     @Override
     public Iterator<Aula> iterator() {
-        return null;
+        return Collections.unmodifiableList(aule).iterator();
     }
 
     /**
      * @brief Cerca l'aula con il codice indicato.
+     * 
+     * Visibilità di package: la usa anche Archivio (rimuoviAula)
      *
      * @param codice Il codice identificativo dell'aula da cercare.
      * @return L'aula con quel codice, oppure @c null se non è nell'elenco.
      */
-    private Aula trovaPerCodice(String codice) {
+    Aula trovaPerCodice(String codice) {
         for (Aula a : aule) {
             if (a.getCodice().equals(codice)) {
                 return a;
             }
         }
         return null;
+    }
+
+    /**
+     * @brief Controlla se un valore dell'aula rispetta un filtro di testo.
+     *
+     * @param valore Il valore dell'aula (codice, nome o edificio).
+     * @param filtro Il testo cercato; se @c null o vuoto il filtro è ignorato.
+     * @return @c true se il filtro è vuoto o se @p valore coincide con @p filtro,
+     *         senza distinzione tra maiuscole e minuscole.
+     */
+    private boolean rispettaFiltro(String valore, String filtro) {
+        if (filtro == null || filtro.isEmpty()) {
+            return true;
+        }
+        return valore.equalsIgnoreCase(filtro);
     }
 }
