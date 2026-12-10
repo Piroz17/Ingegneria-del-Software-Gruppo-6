@@ -10,6 +10,8 @@ import it.unisa.ids.logic.Docente;
 import it.unisa.ids.logic.Memoria;
 import it.unisa.ids.logic.Prenotazione;
 import java.util.List;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -72,31 +74,42 @@ public class ControllerPrenotazioni {
     @FXML
     private DatePicker dpData;
     
-    /** @brief Mostra le prenotazioni in tabella */
+    /** @brief Mostra le prenotazioni in tabella. */
     @FXML
     private TableView<Prenotazione> tblPrenotazioni;
     
-    /** @brief Aula, colonna della tabella */
+    /** @brief Aula, colonna della tabella. */
     @FXML
     private TableColumn<Prenotazione, Aula> colAula;
     
-    /** @brief Docente, colonna della tabella */
+    /** @brief Docente, colonna della tabella. */
     @FXML
     private TableColumn<Prenotazione, Docente> colDocente;
     
-    /** @brief Tipo attività, colonna della tabella */
+    /** @brief Tipo attività, colonna della tabella. */
     @FXML
     private TableColumn<Prenotazione, String> colTipo;
     
     
-    /** @brief Serie ricorrente, colonna della tabella */
+    /** @brief Serie ricorrente, colonna della tabella. */
     @FXML
     private TableColumn<Prenotazione, Boolean> colRicorrente;
     
-    /**@brief Attività, colonna della tabella */
+    /** @brief Attività, colonna della tabella. */
     @FXML
     private TableColumn<Prenotazione, String> colAttivita;
     
+    /** @brief Data, colonna della data delle prenotazioni. */
+    @FXML
+    private TableColumn<Prenotazione, LocalDate> colData;
+    
+    /** @brief Inizio prenotazione, dice a che ora inizia una prenotazione. */
+    @FXML
+    private TableColumn<Prenotazione, LocalTime> colInizio;
+    
+    /** @brief Fine prenotazione, dice a che ora finisce una prenotazione. */
+    @FXML
+    private TableColumn<Prenotazione, LocalTime> colFine;
     
     /** @brief Campo per la data di fine ricorrenza (RF11.5: non può precedere la data della prima prenotazione)
      * 
@@ -146,6 +159,9 @@ public class ControllerPrenotazioni {
         colAttivita.setCellValueFactory(new PropertyValueFactory<>("nome"));
         colRicorrente.setCellValueFactory(new PropertyValueFactory<>("ricorrente"));
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
+        colData.setCellValueFactory(new PropertyValueFactory<>("data"));
+        colInizio.setCellValueFactory(new PropertyValueFactory<>("oraInizio"));
+        colFine.setCellValueFactory(new PropertyValueFactory<>("oraFine"));
         
         aggiornaTabella();
     }

@@ -6,6 +6,8 @@ package it.unisa.ids.logic;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.UUID;
 
 /**
@@ -109,7 +111,31 @@ public class Prenotazione implements Serializable {
     public LocalDateTime getFine() {
         return this.fine;
     }
-
+    
+    /**
+     * @brief Restituisce solo la data della prenotazione.
+     * @return Il giorno di inizio come LocalDate.
+     */
+    public LocalDate getData() {
+        return this.inizio.toLocalDate();
+    }
+    
+    /**
+     * @brief Restituisce solo l'ora di inizio della prenotazione.
+     * @return L'ora di inizio come LocalTime.
+     */
+    public LocalTime getOraInizio() {
+        return this.inizio.toLocalTime();
+    }
+    
+    /**
+     * @brief Restituisce solo l'ora di fine della prenotazione.
+     * @return L'ora di fine come LocalTime.
+     */
+    public LocalTime getOraFine() {
+        return this.fine.toLocalTime();
+    }
+    
     /**
      * @brief Restituisce l'aula assegnata alla prenotazione.
      * @return L'oggetto Aula associato.
