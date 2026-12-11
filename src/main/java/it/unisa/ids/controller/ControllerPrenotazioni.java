@@ -19,6 +19,7 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.control.DatePicker;
@@ -317,7 +318,31 @@ public class ControllerPrenotazioni {
      * Chiama ElencoPrenotazioni.eliminaPrenotazione() e salva l'archivio.
      */
     public void eliminaPrenotazioneSelezionata() {
-        throw new UnsupportedOperationException("Da implementare");
+        Prenotazione selezionata = tblPrenotazioni.getSelectionModel().getSelectedItem();
+        
+        if(selezionata == null) {
+            mostraErrore("Selezione mancante", "Riga non selezionata", "Seleziona una prenotazione dalla tabella");
+            return;
+        }
+        
+        if(!(chiediConferma("Conferma eliminazione", "Eliminare la prenotazione selezionata?"))) {
+            return;
+        }
+        
+        boolean eliminaSerie = false;
+        
+        if(selezionata.isRicorrente()) {
+            eliminaSerie = chiediConferma("Prenotazione ricorrente", "Eliminare anche le occorrenze future della serie?\nOK = tutta la serie futura, Annulla = solo questa");
+        }
+        
+        archivio.getElencoPrenotazioni().eliminaPrenotazione(selezionata.getCodice(), eliminaSerie);
+        
+        try {
+            memoria.salva(archivio);
+        } catch(IOException e) {
+            mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
+        }
+        aggiornaTabella();
     }
 
     /**
@@ -384,6 +409,22 @@ public class ControllerPrenotazioni {
         alert.setHeaderText(intestazione);
         alert.setContentText(messaggio);
         alert.showAndWait();
+    }
+    
+    /**
+     * @brief Mostra una finestra di conferma con i pulsanti OK e Annulla.
+     * 
+     * @param titolo Il titolo della finestra di conferma.
+     * @param domanda La domanda per chiedere la conferma.
+     * 
+     * @return true se l'utente preme OK, false se l'utente preme Annulla o chiude la finestra. 
+     */
+    private boolean chiediConferma(String titolo, String domanda) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle(titolo);
+        alert.setHeaderText(domanda);
+        alert.showAndWait();
+        return alert.getResult() == ButtonType.OK;
     }
     
     /**
