@@ -41,10 +41,8 @@ public class Docente implements Comparable<Docente>, Serializable {
     public Docente(String email, String nome, String cognome) throws EmailNonValidaException {
         this.nome = nome;
         this.cognome = cognome;
-        if(isMailUnisa(email)){
-             this.email = email;
-            }
-        else throw new EmailNonValidaException("Insetimento non andato a buon fine, la mail non termina con @unisa.it");
+        if(isMailUnisa(email)) this.email = email;
+        else throw new EmailNonValidaException("Inserimento non andato a buon fine, email non nel formato @unisa.it");
     }
 
     /**
