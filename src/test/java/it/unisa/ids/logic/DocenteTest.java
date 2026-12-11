@@ -1,0 +1,114 @@
+/**
+ * @file DocenteTest.java
+ * @brief Test di unità della classe Docente.
+ */
+package it.unisa.ids.logic;
+
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * @brief Test di costruttore, setter, controllo dell'email, equals e ordinamento 
+ *          della classe docente. (Rf1, RF2, RF4.1, RF5.2)
+ * 
+ */
+
+public class DocenteTest {
+
+    private Docente prova;
+
+    @BeforeEach
+    public void setUp() throws EmailNonValidaException{
+        prova = new Docente("p.prova4@unisa.it", "Pasquale", "Prova");
+    }
+
+    /**
+     * RF1.1: Il costruttore memorizza correttamente email, nome e cognome.
+     */
+    @Test
+    public void testCostruttore(){
+        assertEquals("Pasquale", prova.getNome());
+        assertEquals("Prova", prova.getCognome());
+        assertEquals("p.prova4@unisa.it", prova.getEmail());
+    }
+
+    /**
+     * RF1.2: un'email che non termina con @unisa.it non è accettata dal costruttore.
+     */
+    @Test
+    public void testCostruttoreEmailNonValida(){
+        boolean eccezione = false;
+        try{
+            new Docente("p.prova2@studenti.unisa.it", "Paolo", "Prova");
+        }catch(EmailNonValidaException e) {
+            eccezione = true;
+        }
+        assertTrue(eccezione);
+    }
+
+    /**
+     * RF2: nome e cognome si possono modificare.
+     */
+    @Test
+    public void testSetNomeCognome(){
+        prova.setNome("Pippo");
+        prova.setCognome("Provola");
+        assertEquals("Pippo", prova.getNome());
+        assertEquals("Provola", prova.getCognome());
+    }
+
+    /**
+     * RF2.3: La mail si puo modificare solo con un'altra mail @unisa.it
+     */
+    public void testSetEmailNonValida(){
+        boolean eccezione = false;
+        try{
+            prova.setEmail("prova@gmail.com");
+            prova.setEmail("prova@unisa.com");
+        }catch(EmailNonValidaException a){
+            eccezione = true;
+        }
+        assertTrue(eccezione);
+        assertEquals("p.prova4@unisa.it", prova.getEmail());
+    }
+
+    /**
+     * RF1.3: Due docenti con la stessa mail sono lo stesso docente anche con nome diverso
+     */
+    @Test
+    public void testStessaMail() throws EmailNonValidaException {
+        Docente secondo = new Docente("p.prova4@unisa.it", "Pippo", "Provola");
+        assertEquals(prova, secondo);
+        assertEquals(prova.hashCode(), secondo.hashCode());
+    }
+
+    /**
+     * Docenti con la mial diversa sono diversi; null e altri tipi non sono uguali
+     */
+    @Test
+    public void testMailDiversa() throws EmailNonValidaException{
+        assertNotEquals(prova, new Docente("a.pr@unisa.it", "Pippo", "Provola"));
+        assertNotEquals(prova, null);
+        assertNotEquals(prova, "p.prova4@unisa.it");;
+    }
+
+    /**
+     * RF4.1, RF5.2: Ordine alfabetico per cognomi
+     */
+    @Test
+    public void testOrdineCognome() throws EmailNonValidaException{
+        Docente app = new Docente("p.rocco@unisa.it", "Antonio", "Rocco");
+        assertTrue(app.compareTo(prova) > 0);//app (cognome: rocco) viene dopo di prova (cognome: prova)
+        assertTrue(prova.compareTo(app) < 0);//prova (cognome: prova) viene prima di app (cognome: rocco)
+    }
+
+    /**
+     * RF4.1, RF5.2: Testa il secondo criterio di ordinamento, il nome
+     */
+    @Test
+    public void testOrdineNome() throws EmailNonValidaException{
+        Docente app = new Docente("p.rocco@unisa.it", "Antonio", "Apollo");
+        assertTrue(app.compareTo(prova) < 0);// app (Nome: Antonio) viene prima di prova (Nome: Pasquale)
+        assertTrue(prova.compareTo(app) > 0);// prova (Nome: Pasquale) viene dopo di app (Nome: Antonio)
+    }
+}
