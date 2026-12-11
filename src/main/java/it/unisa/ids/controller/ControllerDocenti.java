@@ -7,10 +7,15 @@ package it.unisa.ids.controller;
 import it.unisa.ids.logic.Archivio;
 import it.unisa.ids.logic.Memoria;
 import it.unisa.ids.logic.Docente;
+import it.unisa.ids.logic.EmailNonValidaException;
+import java.io.IOException;
 import java.util.List;
+import java.util.Optional;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -117,7 +122,40 @@ public class ControllerDocenti {
      * l'inserimento riesce salva l'archivio.
      */
     public void registraDocente() {
-        throw new UnsupportedOperationException("Da implementare");
+        String nome = txtNome.getText().trim();
+        String cognome = txtCognome.getText().trim();
+        String email = txtEmail.getText().trim();
+
+        if (nome.isEmpty()) {
+            mostraErrore("Dati non validi", "Nome mancante", "Inserisci il nome del docente.");
+            return;
+        }
+        if (cognome.isEmpty()) {
+            mostraErrore("Dati non validi", "Cognome mancante", "Inserisci il cognome del docente.");
+            return;
+        }
+        if (email.isEmpty()) {
+            mostraErrore("Dati non validi", "Email mancante", "Inserisci l'email istituzionale del docente.");
+            return;
+        }
+
+        Docente nuovo;
+        try {
+            nuovo = new Docente(email, nome, cognome);
+        } catch (EmailNonValidaException e) {
+            mostraErrore("Dati non validi", "Email non valida", "L'email deve terminare con @unisa.it.");
+            return;
+        }
+
+        if (!archivio.getElencoDocenti().inserisciDocente(nuovo)) {
+            mostraErrore("Registrazione non riuscita", "Email già registrata", "Esiste già un docente con l'email " + email + ".");
+            return;
+        }
+
+        salvaArchivio();
+        mostraTuttiIDocenti();
+        pulisciCampi();
+        mostraInfo("Docente registrato", cognome + " " + nome + " è stato registrato.");
     }
 
     /**
@@ -129,7 +167,43 @@ public class ControllerDocenti {
      * I campi lasciati vuoti mantengono il valore attuale del docente (RF2.4).
      */
     public void salvaModifiche() {
-        throw new UnsupportedOperationException("Da implementare");
+        Docente selezionato = tblDocenti.getSelectionModel().getSelectedItem();
+        if (selezionato == null) {
+            mostraErrore("Nessun docente selezionato", "Seleziona un docente", "Seleziona nella tabella il docente da modificare.");
+            return;
+        }
+
+        // RF2.4: i campi lasciati vuoti mantengono il valore attuale
+        String nome = txtNome.getText().trim();
+        String cognome = txtCognome.getText().trim();
+        String email = txtEmail.getText().trim();
+        if (nome.isEmpty()) {
+            nome = selezionato.getNome();
+        }
+        if (cognome.isEmpty()) {
+            cognome = selezionato.getCognome();
+        }
+        if (email.isEmpty()) {
+            email = selezionato.getEmail();
+        }
+
+        boolean modificato;
+        try {
+            modificato = archivio.getElencoDocenti().modificaDocente(selezionato.getEmail(), nome, cognome, email);
+        } catch (EmailNonValidaException e) {
+            mostraErrore("Dati non validi", "Email non valida", "L'email deve terminare con @unisa.it.");
+            return;
+        }
+
+        if (!modificato) {
+            mostraErrore("Modifica non riuscita", "Email già usata", "L'email " + email + " appartiene a un altro docente.");
+            return;
+        }
+
+        salvaArchivio();
+        mostraTuttiIDocenti();
+        pulisciCampi();
+        mostraInfo("Docente modificato", "I dati del docente sono stati aggiornati.");
     }
 
     /**
@@ -138,7 +212,27 @@ public class ControllerDocenti {
      * Archivio.rimuoviDocente() (RF3.2) e salva l'archivio.
      */
     public void rimuoviDocenteSelezionato() {
-        throw new UnsupportedOperationException("Da implementare");
+        Docente selezionato = tblDocenti.getSelectionModel().getSelectedItem();
+        if (selezionato == null) {
+            mostraErrore("Nessun docente selezionato", "Seleziona un docente", "Seleziona nella tabella il docente da rimuovere.");
+            return;
+        }
+
+        // IU3: conferma prima della rimozione, con l'avviso sulle prenotazioni
+        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
+        conferma.setTitle("Conferma rimozione");
+        conferma.setHeaderText("Rimuovere " + selezionato.getCognome() + " " + selezionato.getNome() + "?");
+        conferma.setContentText("Verranno eliminate anche tutte le prenotazioni di cui è responsabile.");
+        Optional<ButtonType> risposta = conferma.showAndWait();
+        if (!risposta.isPresent() || risposta.get() != ButtonType.OK) {
+            return;
+        }
+
+        archivio.rimuoviDocente(selezionato.getEmail());
+        salvaArchivio();
+        mostraTuttiIDocenti();
+        pulisciCampi();
+        mostraInfo("Docente rimosso", "Il docente e le sue prenotazioni sono stati eliminati.");
     }
 
     /**
@@ -168,7 +262,7 @@ public class ControllerDocenti {
     public void pulisciCampi() {
         txtNome.setText("");
         txtCognome.setText("");
-        txtEmail.setText("null");
+        txtEmail.setText("");
         tblDocenti.getSelectionModel().clearSelection();
     }
 
@@ -185,5 +279,50 @@ public class ControllerDocenti {
      */
     private void mostraInTabella(List<Docente> docenti){
         tblDocenti.setItems(FXCollections.observableArrayList(docenti));
+        // equals confronta solo l'identificativo: senza refresh la tabella non ridisegna
+        // le righe di un oggetto modificato (stesso codice/email, nome diverso)
+        tblDocenti.refresh();
+    }
+
+    /**
+     * @brief Salva l'archivio su file dopo un'operazione confermata (RF15.1).
+     *
+     * Se il salvataggio non riesce avvisa l'amministratore senza chiudere il programma (NF3).
+     */
+    private void salvaArchivio() {
+        try {
+            memoria.salva(archivio);
+        } catch (IOException e) {
+            mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
+        }
+    }
+
+    /**
+     * @brief Mostra una finestra di dialogo di errore (IU2).
+     *
+     * @param titolo Il titolo della finestra.
+     * @param intestazione Il testo in grassetto in alto.
+     * @param messaggio Il dettaglio dell'errore.
+     */
+    private void mostraErrore(String titolo, String intestazione, String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(titolo);
+        alert.setHeaderText(intestazione);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
+    }
+
+    /**
+     * @brief Mostra una finestra di dialogo con l'esito di un'operazione (IU5).
+     *
+     * @param titolo Il titolo della finestra.
+     * @param messaggio Il testo dell'esito.
+     */
+    private void mostraInfo(String titolo, String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
     }
 }
