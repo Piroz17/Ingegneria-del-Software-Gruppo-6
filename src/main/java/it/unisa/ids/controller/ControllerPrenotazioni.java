@@ -332,7 +332,7 @@ public class ControllerPrenotazioni {
         boolean eliminaSerie = false;
         
         if(selezionata.isRicorrente()) {
-            eliminaSerie = chiediConferma("Prenotazione ricorrente", "Eliminare anche le occorrenze future della serie?\nOK = tutta la serie futura, Annulla = solo questa");
+            eliminaSerie = chiediConferma("Prenotazione ricorrente", "Eliminare anche le occorrenze future della serie?\nOK = tutta la serie futura, Cancel = solo questa");
         }
         
         archivio.getElencoPrenotazioni().eliminaPrenotazione(selezionata.getCodice(), eliminaSerie);
@@ -412,12 +412,12 @@ public class ControllerPrenotazioni {
     }
     
     /**
-     * @brief Mostra una finestra di conferma con i pulsanti OK e Annulla.
+     * @brief Mostra una finestra di conferma con i pulsanti OK e Cancel.
      * 
      * @param titolo Il titolo della finestra di conferma.
      * @param domanda La domanda per chiedere la conferma.
      * 
-     * @return true se l'utente preme OK, false se l'utente preme Annulla o chiude la finestra. 
+     * @return true se l'utente preme OK, false se l'utente preme Cancel o chiude la finestra. 
      */
     private boolean chiediConferma(String titolo, String domanda) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
