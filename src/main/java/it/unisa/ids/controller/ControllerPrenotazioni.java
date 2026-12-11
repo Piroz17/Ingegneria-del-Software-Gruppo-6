@@ -191,7 +191,7 @@ public class ControllerPrenotazioni {
      * @param aula L'aula da preselezionare.
      */
     public void selezionaAula(Aula aula) {
-        throw new UnsupportedOperationException("Da implementare");
+        cmbAula.setValue(aula);
     }
 
     /**
@@ -307,7 +307,89 @@ public class ControllerPrenotazioni {
      * date in conflitto (RF17.2); altrimenti salva l'archivio.
      */
     public void salvaModifica() {
-        throw new UnsupportedOperationException("Da implementare");
+        Prenotazione selezionata = tblPrenotazioni.getSelectionModel().getSelectedItem();
+        if(selezionata == null) {
+            mostraErrore("Selezione mancante", "Riga non selezionata", "Seleziona dalla tabella una prenotazione da modificare");
+            return;
+        }
+        
+        Aula aula = cmbAula.getValue();
+        if(aula == null) {
+            aula = selezionata.getAula();
+        }
+        
+        Docente docente = cmbDocente.getValue();
+        if(docente == null) {
+            docente = selezionata.getResponsabile();
+        }
+        
+        String tipo = txtTipo.getText();
+        if(tipo.trim().isEmpty()) {
+            tipo = selezionata.getTipo();
+        }
+        
+        String nome = txtDenominazione.getText();
+        if(nome.trim().isEmpty()) {
+            nome = selezionata.getNome();
+        }
+        
+        LocalDate data = dpData.getValue();
+        if(data == null) {
+            data = selezionata.getData();
+        }
+        
+        LocalTime oraInizio;
+        if(txtOraInizio.getText().trim().isEmpty()) {
+            oraInizio = selezionata.getOraInizio();
+        } else {
+            oraInizio = leggiOra(txtOraInizio);
+            if(oraInizio == null) {
+                mostraErrore("Dati non validi", "Ora di inizio non valida", "Usa il formato HH:mm oppure lascia il campo vuoto");
+                return;
+            }
+        }
+        
+        LocalTime oraFine;
+        if(txtOraFine.getText().trim().isEmpty()) {
+            oraFine = selezionata.getOraFine();
+        } else {
+            oraFine = leggiOra(txtOraFine);
+            if(oraFine == null) {
+                mostraErrore("Dati non validi", "Ora di fine non valida", "Usa il formato HH:mm oppure lascia il campo vuoto");
+                return;
+            }
+        }
+        if(!(oraFine.isAfter(oraInizio))) {
+            mostraErrore("Dati non validi", "Orario di fine non valido", "L'ora di fine deve essere dopo quella di inizio");
+            return;
+        }
+        
+        LocalDateTime inizio = LocalDateTime.of(data, oraInizio);
+        LocalDateTime fine = LocalDateTime.of(data, oraFine);
+        
+        Prenotazione aggiornata = new Prenotazione(docente,
+        nome, tipo, inizio, fine,
+        aula, selezionata.getSerieId());
+        
+        List<LocalDate> conflitti = archivio.getElencoPrenotazioni().modificaPrenotazione(
+                selezionata.getCodice(), aggiornata, chkModificaSerie.isSelected());
+
+        if (!(conflitti.isEmpty())) {
+            String messaggio = "Date in conflitto:\n";
+            for (LocalDate d : conflitti) {
+                messaggio += d + "\n";
+            }
+            mostraErrore("Conflitto", "La modifica non è stata salvata", messaggio);
+            return;
+        }
+
+        try {
+            memoria.salva(archivio);
+        } catch (IOException e) {
+            mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
+        }
+        aggiornaTabella();
+        pulisciCampi();
     }
 
     /**
