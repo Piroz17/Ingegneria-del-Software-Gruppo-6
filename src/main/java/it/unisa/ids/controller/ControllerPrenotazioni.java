@@ -9,12 +9,15 @@ import it.unisa.ids.logic.Aula;
 import it.unisa.ids.logic.Docente;
 import it.unisa.ids.logic.Memoria;
 import it.unisa.ids.logic.Prenotazione;
+import java.io.IOException;
 import java.util.List;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
@@ -201,7 +204,95 @@ public class ControllerPrenotazioni {
      * Archivio.suggerisciAuleAlternative() (RF16); altrimenti salva l'archivio.
      */
     public void confermaPrenotazione() {
-        throw new UnsupportedOperationException("Da implementare");
+        if(cmbAula.getValue() == null) {
+            mostraErrore("Dati non validi", "Aula mancante", "Seleziona un'aula");
+            return;
+        }
+        
+        if(cmbDocente.getValue() == null) {
+            mostraErrore("Dati non validi", "Docente mancante", "Seleziona un docente");
+            return;
+        }
+        
+        if(txtTipo.getText().trim().isEmpty()) {
+            mostraErrore("Dati non validi", "Attività mancante", "Inserisci il tipo di attività");
+            return;
+        }
+        
+        if(txtDenominazione.getText().trim().isEmpty()) {
+            mostraErrore("Dati non validi", "Denominazione mancante", "Inserisci la denominazione");
+            return;
+        }
+        
+        if(dpData.getValue() == null) {
+            mostraErrore("Dati non validi", "Data mancante", "Seleziona una data");
+            return;
+        }
+        
+        LocalTime oraInizio = leggiOra(txtOraInizio);
+        LocalTime oraFine = leggiOra(txtOraFine);
+        
+        if(oraInizio == null) {
+            mostraErrore("Dati non validi", "Ora di inizio non valida", "Ora non valida, usa il formato HH:mm");
+            return;
+        }
+        
+        if(oraFine == null) {
+            mostraErrore("Dati non validi", "Ora di fine non valida", "Ora non valida, usa il formato HH:mm");
+            return;
+        }
+        
+        if(!(oraFine.isAfter(oraInizio))) {
+            mostraErrore("Dati non validi", "Orario di fine non valido", "L'ora di fine deve essere dopo quella di inizio");
+            return;
+        }
+        
+        if(chkRicorrente.isSelected()) {
+            if(dpFineRicorrenza.getValue() == null || dpFineRicorrenza.getValue().isBefore(dpData.getValue())) {
+                mostraErrore("Dati non validi", "Data di ricorrenza non valida", "Seleziona una data di ricorrenza corretta");   
+            return;
+            }
+        }
+        
+        LocalDateTime inizio = LocalDateTime.of(dpData.getValue(), oraInizio);
+        LocalDateTime fine = LocalDateTime.of(dpData.getValue(), oraFine);
+        
+        Prenotazione p = new Prenotazione(cmbDocente.getValue(),
+        txtDenominazione.getText(), txtTipo.getText(), inizio, fine,
+        cmbAula.getValue(), null);
+        
+        LocalDate fineRicorrenza = null;
+        
+        if(chkRicorrente.isSelected()) {
+            fineRicorrenza = dpFineRicorrenza.getValue();
+        }
+        
+        List<LocalDate> conflitti = archivio.getElencoPrenotazioni().inserisciPrenotazione(p, fineRicorrenza);
+        if(!(conflitti.isEmpty())) {
+            String messaggio = "Date in conflitto:\n";
+            for(LocalDate d : conflitti) {
+                messaggio += d + "\n";
+            }
+            List<Aula> alternative = archivio.suggerisciAuleAlternative(p);
+            messaggio += "\nAule alternative disponibili:\n";
+            for(Aula a : alternative) {
+                messaggio += a + "\n";
+            }
+            if(alternative.isEmpty()) {
+                messaggio += "Nessuna aula alternativa disponibile.";  
+            }
+            mostraErrore("Conflitto", "La prenotazione non è stata registrata", messaggio);
+            return;
+        }
+        
+        try {
+            memoria.salva(archivio);
+        } catch(IOException e) {
+            mostraErrore("Errore di Salvataggio", "Impossibile salvare l'archivio", e.getMessage());
+        }
+        
+        aggiornaTabella();
+        pulisciCampi();
     }
 
     /**
@@ -278,5 +369,48 @@ public class ControllerPrenotazioni {
         List<Prenotazione> prenotazioni = archivio.getElencoPrenotazioni().getPrenotazioniNonDecorse(cmbFiltroAula.getValue(), cmbFiltroDocente.getValue());
         ObservableList<Prenotazione> prenotazioniOsservabili = FXCollections.observableArrayList(prenotazioni);        
         tblPrenotazioni.setItems(prenotazioniOsservabili);
+    }
+    
+    /**
+     * @brief Mostra una finestra di dialogo di errore (NF3).
+     * 
+     * @param titolo Il titolo della finestra.
+     * @param intestazione Il testo in grassetto in alto.
+     * @param messaggio Il dettaglio dell'errore.
+     */
+    private void mostraErrore(String titolo, String intestazione, String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(titolo);
+        alert.setHeaderText(intestazione);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
+    }
+    
+    /**
+     * @brief Converte il testo scritto dall'utente, per esempio "09:30" (HH:mm),
+     * in un LocalTime. Se il testo non è valido restituisce null.
+     * 
+     * @param campo Il campo di testo che contiene l'ora nel formato HH:mm.
+     * @return Un LocalTime oppure un null se il testo non è valido.
+     */
+    private LocalTime leggiOra(TextField campo) {
+        String testo = campo.getText();
+        
+        if(testo.length() != 5) {
+            return null;
+        }
+        
+        try {
+            int ore = Integer.parseInt(testo.substring(0,2));
+            int minuti = Integer.parseInt(testo.substring(3, 5));
+
+            if(!(ore >= 0 && ore <=23) || !(minuti >= 0 && minuti <=59)) {
+                return null;
+            }
+            
+            return LocalTime.of(ore, minuti);
+        } catch(NumberFormatException e) {
+            return null;
+        }
     }
 }
