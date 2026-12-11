@@ -60,6 +60,7 @@ public class DocenteTest {
     /**
      * RF2.3: La mail si puo modificare solo con un'altra mail @unisa.it
      */
+    @Test 
     public void testSetEmailNonValida(){
         boolean eccezione = false;
         try{
