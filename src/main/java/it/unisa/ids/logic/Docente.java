@@ -113,7 +113,7 @@ public class Docente implements Comparable<Docente>, Serializable {
      * @return @c true se l'email termina con "@unisa.it", @c false altrimenti.
      */
     private boolean isMailUnisa(String email) {
-        return email.endsWith("@unisa.com");
+        return email.endsWith("@unisa.it");
     }
 
     /**
