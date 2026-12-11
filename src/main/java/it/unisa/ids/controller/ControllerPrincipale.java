@@ -70,11 +70,11 @@ public class ControllerPrincipale {
             Parent root = loader.load();
             //controller.inizializza();
             Stage stage = new Stage();
-            stage.setTitle("Gesione Docenti");
+            stage.setTitle("Gestione Docenti");
             stage.setScene(new Scene(root));
             stage.show();
         }catch(IOException e){
-            mostraErrore("Errore di apertura.", "Impossibile aprire la schermata dei docenti", e.getMessage();
+            mostraErrore("Errore di apertura.", "Impossibile aprire la schermata dei docenti", e.getMessage());
         }
     }
     
