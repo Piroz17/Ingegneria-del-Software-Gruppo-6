@@ -6,6 +6,8 @@ package it.unisa.ids.logic;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -37,6 +39,9 @@ public class Archivio implements Serializable {
      * @post i tre elenchi esistono e sono vuoti.
      */
     public Archivio() {
+        elencoDocenti = new ElencoDocenti();
+        elencoAule = new ElencoAule();
+        elencoPrenotazioni = new ElencoPrenotazioni();
     }
 
     /**
@@ -44,7 +49,7 @@ public class Archivio implements Serializable {
      * @return L'elenco dei docenti registrati.
      */
     public ElencoDocenti getElencoDocenti() {
-        throw new UnsupportedOperationException("Da implementare");
+        return elencoDocenti;
     }
 
     /**
@@ -52,7 +57,7 @@ public class Archivio implements Serializable {
      * @return L'elenco delle aule registrate.
      */
     public ElencoAule getElencoAule() {
-        throw new UnsupportedOperationException("Da implementare");
+        return elencoAule; 
     }
 
     /**
@@ -60,7 +65,7 @@ public class Archivio implements Serializable {
      * @return L'elenco delle prenotazioni registrate.
      */
     public ElencoPrenotazioni getElencoPrenotazioni() {
-        throw new UnsupportedOperationException("Da implementare");
+        return elencoPrenotazioni;
     }
 
     /**
@@ -72,14 +77,19 @@ public class Archivio implements Serializable {
      *
      * @param email L'email del docente da rimuovere.
      * 
-     * @pre email (codice) != null.
+     * @pre email != null.
      * @post se restituisce true né il docente né le sue prenotazioni sono più presenti.
      * @post se restituisce false l'archivio è invariato.
      * 
      * @return @c true se il docente esisteva ed è stato rimosso, @c false se non esiste.
      */
     public boolean rimuoviDocente(String email) {
-        throw new UnsupportedOperationException("Da implementare");
+        Docente d = elencoDocenti.trovaPerEmail(email);
+        if (d == null) {
+            return false;
+        }
+        elencoPrenotazioni.eliminaPrenotazioniDocente(d);
+        return elencoDocenti.eliminaDocente(email);
     }
 
     /**
@@ -91,14 +101,19 @@ public class Archivio implements Serializable {
      *
      * @param codice Il codice dell'aula da rimuovere.
      * 
-     * @pre email (codice) != null.
+     * @pre codice != null.
      * @post se restituisce true né l'aula né le sue prenotazioni sono più presenti.
      * @post se restituisce false l'archivio è invariato.
      * 
      * @return @c true se l'aula esisteva ed è stata rimossa, @c false se non esiste.
      */
     public boolean rimuoviAula(String codice) {
-        throw new UnsupportedOperationException("Da implementare");
+        Aula a = elencoAule.trovaPerCodice(codice);
+        if (a == null) {
+            return false;
+        }
+        elencoPrenotazioni.eliminaPrenotazioniAula(a);
+        return elencoAule.eliminaAula(codice);
     }
 
     /**
@@ -119,7 +134,13 @@ public class Archivio implements Serializable {
      *         sovrapposte alla fascia indicata, eventualmente nessuna.
      */
     public List<Aula> getAuleDisponibili(LocalDateTime inizio, LocalDateTime fine, int capienzaMinima) {
-        throw new UnsupportedOperationException("Da implementare");
+        List<Aula> disponibili = new ArrayList<>();
+        for (Aula a : elencoAule) {
+            if (a.getCapienza() >= capienzaMinima && !elencoPrenotazioni.isAulaOccupata(a, inizio, fine)) {
+                disponibili.add(a);
+            }
+        }
+        return Collections.unmodifiableList(disponibili);
     }
 
     /**
@@ -136,6 +157,12 @@ public class Archivio implements Serializable {
      *         almeno uguale a quella dell'aula scelta, eventualmente nessuna.
      */
     public List<Aula> suggerisciAuleAlternative(Prenotazione p) {
-        throw new UnsupportedOperationException("Da implementare");
+        List<Aula> alternative = new ArrayList<>();
+        for (Aula a : getAuleDisponibili(p.getInizio(), p.getFine(), p.getAula().getCapienza())) {
+            if (!a.equals(p.getAula())) {
+                alternative.add(a);
+            }
+        }
+        return Collections.unmodifiableList(alternative);
     }
 }

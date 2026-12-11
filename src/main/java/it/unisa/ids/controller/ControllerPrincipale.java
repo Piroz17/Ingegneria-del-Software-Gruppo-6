@@ -82,6 +82,7 @@ public class ControllerPrincipale {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/ids/SchermataPrenotazioni.fxml"));
             loader.setController(controller);
             Parent root = loader.load();
+            controller.inizializza();
             Stage stage = new Stage();
             stage.setTitle("Gestione Prenotazioni");
             stage.setScene(new Scene(root));

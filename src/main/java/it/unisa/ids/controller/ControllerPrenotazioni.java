@@ -6,9 +6,23 @@ package it.unisa.ids.controller;
 
 import it.unisa.ids.logic.Archivio;
 import it.unisa.ids.logic.Aula;
+import it.unisa.ids.logic.Docente;
 import it.unisa.ids.logic.Memoria;
+import it.unisa.ids.logic.Prenotazione;
+import java.util.List;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.TextField;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 
 /**
@@ -22,15 +36,96 @@ import javafx.stage.Stage;
  */
 public class ControllerPrenotazioni {
 
-    /**@brief Archivio centrale contenente docenti, aule e prenotazioni. */
+    /** @brief Archivio centrale contenente docenti, aule e prenotazioni. */
     private Archivio archivio;
 
-    /**@brief Gestore della persistenza per il salvataggio dell'archivio. */
+    /** @brief Gestore della persistenza per il salvataggio dell'archivio. */
     private Memoria memoria;
 
     /** @brief Bottone per tornare alla schermata principale */
     @FXML
     private Button btnHome;
+    
+    /** @brief Menu a tendina per scegliere l'aula da prenotare (obbligatoria, RF11.1). */
+    @FXML
+    private ComboBox<Aula> cmbAula;
+    
+    /** @brief Menu a tendina per scegliere il docente responsabile (obbligatorio, RF11.1). */
+    @FXML
+    private ComboBox<Docente> cmbDocente;
+    
+    /** @brief Tipo attività es. Lezione, Esame, Seminario (obbligatorio). */
+    @FXML
+    private TextField txtTipo;
+    
+    /** @brief Denominazione attività, es. Ingegneria del Software (obbligatorio). */
+    @FXML
+    private TextField txtDenominazione;
+    
+    /** @brief Campo per l'ora di inizio della prenotazione, nel formato HH:mm (obbligatorio). */
+    @FXML
+    private TextField txtOraInizio;
+    
+    /** @brief Campo per l'ora di fine della prenotazione, nel formato HH:mm (obbligatorio). */
+    @FXML
+    private TextField txtOraFine;
+    
+    /** @brief Campo per la selezione della data di prenotazione (obbligatorio). */
+    @FXML
+    private DatePicker dpData;
+    
+    /** @brief Mostra le prenotazioni in tabella. */
+    @FXML
+    private TableView<Prenotazione> tblPrenotazioni;
+    
+    /** @brief Aula, colonna della tabella. */
+    @FXML
+    private TableColumn<Prenotazione, Aula> colAula;
+    
+    /** @brief Docente, colonna della tabella. */
+    @FXML
+    private TableColumn<Prenotazione, Docente> colDocente;
+    
+    /** @brief Tipo attività, colonna della tabella. */
+    @FXML
+    private TableColumn<Prenotazione, String> colTipo;
+    
+    
+    /** @brief Serie ricorrente, colonna della tabella. */
+    @FXML
+    private TableColumn<Prenotazione, Boolean> colRicorrente;
+    
+    /** @brief Attività, colonna della tabella. */
+    @FXML
+    private TableColumn<Prenotazione, String> colAttivita;
+    
+    /** @brief Data, colonna della data delle prenotazioni. */
+    @FXML
+    private TableColumn<Prenotazione, LocalDate> colData;
+    
+    /** @brief Inizio prenotazione, dice a che ora inizia una prenotazione. */
+    @FXML
+    private TableColumn<Prenotazione, LocalTime> colInizio;
+    
+    /** @brief Fine prenotazione, dice a che ora finisce una prenotazione. */
+    @FXML
+    private TableColumn<Prenotazione, LocalTime> colFine;
+    
+    /** @brief Campo per la data di fine ricorrenza (RF11.5: non può precedere la data della prima prenotazione)
+     * 
+     * Questo campo conta solo se è spuntata chkRicorrente; per 
+     * una prenotazione singola viene ignorato
+     */
+    @FXML
+    private DatePicker dpFineRicorrenza;
+    
+    /** @brief Campo per indicare se è una ricorrenza settimanale */
+    @FXML
+    private CheckBox chkRicorrente;
+    
+    /** @brief Quando viene spuntata applica modifica a serie futura altrimenti la modifica vale solo per l'occorrenza selezionata (RF17.4). */
+    @FXML
+    private CheckBox chkModificaSerie;
     
     /**
      * @brief Costruisce il controller delle prenotazioni.
@@ -45,6 +140,32 @@ public class ControllerPrenotazioni {
         this.memoria = memoria;
     }
 
+    /**
+     * @brief Riempie le tendine di aule e docenti con i dati dell'archivio
+     * e prepara anche le colonne e la tabella
+     * (va chiamato dopo il load() per evitare NullPointerException).
+     */
+    public void inizializza() {
+        List<Aula> aule = archivio.getElencoAule().getTutteLeAule();
+        ObservableList<Aula> auleOsservabili = FXCollections.observableArrayList(aule);
+        cmbAula.setItems(auleOsservabili);
+        
+        List<Docente> docenti = archivio.getElencoDocenti().getTuttiIDocenti();
+        ObservableList<Docente> docentiOsservabili = FXCollections.observableArrayList(docenti);
+        cmbDocente.setItems(docentiOsservabili);
+        
+        colAula.setCellValueFactory(new PropertyValueFactory<>("aula"));
+        colDocente.setCellValueFactory(new PropertyValueFactory<>("responsabile"));
+        colAttivita.setCellValueFactory(new PropertyValueFactory<>("nome"));
+        colRicorrente.setCellValueFactory(new PropertyValueFactory<>("ricorrente"));
+        colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
+        colData.setCellValueFactory(new PropertyValueFactory<>("data"));
+        colInizio.setCellValueFactory(new PropertyValueFactory<>("oraInizio"));
+        colFine.setCellValueFactory(new PropertyValueFactory<>("oraFine"));
+        
+        aggiornaTabella();
+    }
+    
     /**
      * @brief Preseleziona un'aula nel modulo della nuova prenotazione.
      *
@@ -118,7 +239,16 @@ public class ControllerPrenotazioni {
      * @brief Svuota i campi del riquadro "Nuova / Modifica Prenotazione".
      */
     public void pulisciCampi() {
-        throw new UnsupportedOperationException("Da implementare");
+        cmbAula.setValue(null);
+        cmbDocente.setValue(null);
+        txtTipo.setText("");
+        txtDenominazione.setText("");
+        txtOraInizio.setText("");
+        txtOraFine.setText("");
+        dpData.setValue(null);
+        dpFineRicorrenza.setValue(null);
+        chkModificaSerie.setSelected(false);
+        chkRicorrente.setSelected(false);
     }
 
     /**
@@ -127,5 +257,12 @@ public class ControllerPrenotazioni {
     public void tornaAllaHome() {
         Stage stage = (Stage) btnHome.getScene().getWindow();
         stage.close();
+    }
+    
+    /** @brief Aggiorna la tabella prendendo le prenotazioni dall'archivio. */
+    private void aggiornaTabella() {
+        List<Prenotazione> prenotazioni = archivio.getElencoPrenotazioni().getPrenotazioniNonDecorse(null, null);
+        ObservableList<Prenotazione> prenotazioniOsservabili = FXCollections.observableArrayList(prenotazioni);        
+        tblPrenotazioni.setItems(prenotazioniOsservabili);
     }
 }
