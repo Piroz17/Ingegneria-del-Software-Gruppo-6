@@ -10,6 +10,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.UUID;
+import java.util.Iterator;
 
 /**
  * @class ElencoPrenotazioni
@@ -52,9 +53,14 @@ public class ElencoPrenotazioni implements Serializable {
      */
     public List<LocalDate> inserisciPrenotazione(Prenotazione p, LocalDate dataFineRicorrenza) {
         
+        // Dichiarazioni liste utili. Aggiunte è un arraylist contente tutte le prenotazioni da aggiungere,
+        // Conflitti invece conterrà tutti i LocalDate in conflitto.
         List<Prenotazione> aggiunte = new ArrayList<>();
         List<LocalDate> conflitti = new ArrayList<>();
         
+        // Se dataFineRicorrenza è null, diamo per scontato che non vogliamo aggiungere più di un elemento. Semplice.
+        // Altrimenti, generiamo un randomUUID per ogni nuova istanza di prenotazione simile a quella data come parametro,
+        // e poi inseriamo passo passo una prenotazione ogni settimana fino a quando non si raggiunge la data di fine ricorrenza.
         if (dataFineRicorrenza == null) {
             aggiunte.add(p);
         } else {
@@ -72,25 +78,29 @@ public class ElencoPrenotazioni implements Serializable {
             }
         }    
         
-        
+        // Controllo dei conflitti.
+        // Per ogni prenotazione c in aggiunte, controlliamo una prenotazione ex in this.prenotazioni in ricerca di conflitti.
+        // Nel caso venga rilevato un conflitto, la boolean conflitto viene impostata a true e il processo si interrompe.
+        // La LocalDate interessata viene aggiunta alla lista conflitti.
         for (Prenotazione c : aggiunte) {
-            boolean haConflitto = false;
-            for (Prenotazione esistente : this.prenotazioni) {
-                if (esistente.siSovrappone(c)) {
-                    haConflitto = true;
+            boolean conflitto = false;
+            for (Prenotazione ex : this.prenotazioni) {
+                if (ex.siSovrappone(c)) {
+                    conflitto = true;
                     break; 
                 }
             }
-            if (haConflitto) {
+            if (conflitto) {
                 conflitti.add(c.getInizio().toLocalDate());
             }
         }
         
-        
+        // Se conflitti registra tutte le nuove aggiunte.
         if (conflitti.isEmpty()) {
             this.prenotazioni.addAll(aggiunte);
         }
         
+        // Ritorna i conflitti.
         return conflitti;
     }
     
@@ -115,10 +125,14 @@ public class ElencoPrenotazioni implements Serializable {
      */
     public List<LocalDate> modificaPrenotazione(String codice, Prenotazione aggiornata, boolean modificaSerieFutura){
         
+        // Dichiarazioni variabili utili. La lista sostituisci serve a registrare le prenotazioni da sostituire,
+        // La lista nuovo contiene le nuove prenotazioni modificate, e target è la lista campione in caso di modificaSerieFutura,
+        // Mentre invece in caso opposto agisce da target singolare.
         List<Prenotazione> sostituisci = new ArrayList<>();
         List<Prenotazione> nuovo = new ArrayList<>();
         Prenotazione target = null;
         
+        // Ricerca prenotazione target
         for (Prenotazione p : this.prenotazioni) {
             if (p.getCodice().equals(codice)) {
                 target = p;
@@ -128,46 +142,55 @@ public class ElencoPrenotazioni implements Serializable {
         
         sostituisci.add(target);
         
+        // Inizializzazione della prenotazione "principale" ovvero campione per le prenotazioni future da aggiungere in nuovo.
         Prenotazione principale = new Prenotazione(aggiornata.getResponsabile(), aggiornata.getNome(), aggiornata.getTipo(), aggiornata.getInizio(), aggiornata.getFine(), aggiornata.getAula(), target.getSerieId());
         nuovo.add(principale);
         
+        // Se istruito a modificare la serie futura, il metodo controlla prima che ci sia un SerieId valido, e poi continua nel ciclo for.
+        // Il ciclo for è semplice e consiste nella inserzione di una nuova prenotazione appositamente nominata "prenotazioneaggiornata".
         if (modificaSerieFutura && target.getSerieId() != null) {
             
             for (Prenotazione p : this.prenotazioni) {
                 if (target.getSerieId().equals(p.getSerieId()) && p.getInizio().isAfter(target.getInizio())) {
                     sostituisci.add(p);
 
-                    LocalDate dataOccorrenza = p.getInizio().toLocalDate();
-                    LocalDateTime nuovoInizio = dataOccorrenza.atTime(aggiornata.getInizio().toLocalTime());
-                    LocalDateTime nuovaFine = dataOccorrenza.atTime(aggiornata.getFine().toLocalTime());
+                    LocalDate dataoccorrenza = p.getInizio().toLocalDate();
+                    LocalDateTime nuovoinizio = dataoccorrenza.atTime(aggiornata.getInizio().toLocalTime());
+                    LocalDateTime nuovafine = dataoccorrenza.atTime(aggiornata.getFine().toLocalTime());
                 
-                    Prenotazione futuraAggiornata = new Prenotazione(p.getResponsabile(), p.getNome(), p.getTipo(), nuovoInizio, nuovaFine, aggiornata.getAula(), p.getSerieId());
+                    Prenotazione prenotazioneaggiornata = new Prenotazione(p.getResponsabile(), p.getNome(), p.getTipo(), nuovoinizio, nuovafine, aggiornata.getAula(), p.getSerieId());
 
-                    nuovo.add(futuraAggiornata);
+                    nuovo.add(prenotazioneaggiornata);
                 }
             }
         }
         
+        // Controllo dei conflitti. Creo una lista in cui verranno inseriti I conflitti, in formato LocalDate così che il metodo la dia in return.
+        // Il ciclo for esegue un controllo per ogni prenotazione c nella lista nuovo una prenotazione d nella lista this.prenotazioni.
+        // Nel caso che viene trovato un conflitto con una prenotazione esistente, il boolean conflitto diventa true e successivamente l'elemento
+        // Viene aggiunto in conflitti.
         List<LocalDate> conflitti = new ArrayList<>();
-        for (Prenotazione cand : nuovo) {
-            boolean haConflitto = false;
-            for (Prenotazione esistente : this.prenotazioni) {
-                if (!sostituisci.contains(esistente) && esistente.siSovrappone(cand)) {
-                    haConflitto = true;
+        for (Prenotazione c : nuovo) {
+            boolean conflitto = false;
+            for (Prenotazione d : this.prenotazioni) {
+                if (!sostituisci.contains(d) && d.siSovrappone(c)) {
+                    conflitto = true;
                     break;
                 }
             }
 
-            if (haConflitto) {
-                conflitti.add(cand.getInizio().toLocalDate());
+            if (conflitto) {
+                conflitti.add(c.getInizio().toLocalDate());
             }
         }
         
+        // Se conflitti è una lista vuota, allora l'operazione può essere compiuta con successo.
         if (conflitti.isEmpty()) {
             this.prenotazioni.removeAll(sostituisci);
             this.prenotazioni.addAll(nuovo);
         }
         
+        // Riporta i conflitti. Nel caso l'if precedente sia stato eseguito, la lista in return dovrebbe essere vuota.
         return conflitti;
     }
 
@@ -188,7 +211,37 @@ public class ElencoPrenotazioni implements Serializable {
      * @return @c true se la prenotazione è stata eliminata, @c false se non esiste.
      */
     public boolean eliminaPrenotazione(String codice, boolean eliminaSerieFutura) {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        // Ricerca prenotazione target
+        Prenotazione target = null;
+        for (Prenotazione p : this.prenotazioni) { 
+            if (p.getCodice().equals(codice)) {
+                target = p;
+                break;
+            }
+        }
+        
+        // Se non trova l'elemento, usciamo prima di compiere ulteriori azioni.
+        if (target == null) {
+            return false; 
+        }
+        
+        // Creo una lista che conterrà gli elementi da rimuovere. Inizialmente avevo pensato di eliminarli nel ciclo for,
+        // Ma può portare a degli errori durante l'esecuzione. Questo metodo è più sicuro.
+        List<Prenotazione> rimuovi = new ArrayList<>();
+        rimuovi.add(target);
+        
+        if (eliminaSerieFutura && target.getSerieId() != null ) {
+            for (Prenotazione p : this.prenotazioni) {
+                if (target.getSerieId().equals(p.getSerieId()) && p.getInizio().isAfter(target.getInizio())) {
+                    rimuovi.add(p);
+                }
+            }
+        }
+        
+        // removeAll() è utililizzato perché permette la rimozione di una lista di elementi
+        this.prenotazioni.removeAll(rimuovi);
+        return true;
     }  
 
     /**
@@ -206,7 +259,23 @@ public class ElencoPrenotazioni implements Serializable {
      * @return La lista delle prenotazioni non decorse che rispettano i filtri, eventualmente vuota.
      */
     public List<Prenotazione> getPrenotazioniNonDecorse(Aula aula, Docente docente) {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        List<Prenotazione> risultato = new ArrayList<>();
+        LocalDateTime ora = LocalDateTime.now(); // Ritorna che ora e' adesso.
+
+        for (Prenotazione p : this.prenotazioni) {
+            if ( (p.getInizio().isAfter(ora)) && (aula == null || p.getAula().equals(aula)) && (docente == null || p.getResponsabile().equals(docente)) ) {
+                int pos = 0;
+                
+                // Ordinamento manuale svolto con un while
+                while (pos < risultato.size() && !risultato.get(pos).getInizio().isAfter(p.getInizio())) {
+                    pos++;
+                }
+
+                risultato.add(pos, p);
+            }
+        }
+        return risultato;
     }
     
     /**
@@ -223,7 +292,15 @@ public class ElencoPrenotazioni implements Serializable {
      *         @c false se è libera.
      */
     public boolean isAulaOccupata(Aula aula, LocalDateTime inizio, LocalDateTime fine) {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        // Semplice ciclo for per la ricerca di conflitti elemento per elemento.
+        for (Prenotazione p : this.prenotazioni) {
+            if (p.getAula().equals(aula) && p.getInizio().isBefore(fine) && p.getFine().isAfter(inizio)) {
+                return true;
+            }
+        }
+        return false;
+        
     }
 
     /**
@@ -239,7 +316,16 @@ public class ElencoPrenotazioni implements Serializable {
      * @post nell'elenco non esistono più prenotazioni riferite a docente.
      */
     void eliminaPrenotazioniDocente(Docente docente) {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        Iterator<Prenotazione> i = this.prenotazioni.iterator();
+        
+        // Per ogni iterazione, eseguo un controllo semplice e rimuovo qualsiasi elemento idoneo. 
+        while (i.hasNext()) {
+            if (i.next().getResponsabile().equals(docente)) {
+                i.remove();
+            }
+        }
+        
     }
 
     /**
@@ -255,6 +341,15 @@ public class ElencoPrenotazioni implements Serializable {
      * @post nell'elenco non esistono più prenotazioni nell'aula indicata.
      */
     void eliminaPrenotazioniAula(Aula aula) {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        // Questa funzione è molto simile a quella precedente. Cambia solamente il filtro.
+        Iterator<Prenotazione> i = this.prenotazioni.iterator();
+        
+        while (i.hasNext()) {
+            if (i.next().getAula().equals(aula)) {
+                i.remove();
+            }
+        }
+        
     }
 }
