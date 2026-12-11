@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<!-- Schermata di gestione delle aule (mock-up design/Mock-up/SchermataAule.png).
+     Il controller (ControllerAule) viene impostato da ControllerPrincipale con loader.setController(). -->
+<BorderPane prefHeight="700.0" prefWidth="1050.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <VBox BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #2c3e50;">
+               <padding>
+                  <Insets bottom="12.0" left="15.0" right="15.0" top="12.0" />
+               </padding>
+               <children>
+                  <Button fx:id="btnHome" mnemonicParsing="false" onAction="#tornaAllaHome" text="← Home" />
+                  <Label text="Gestione Aule" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="20.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: #ecf0f1;">
+               <padding>
+                  <Insets bottom="10.0" left="15.0" right="15.0" top="10.0" />
+               </padding>
+               <children>
+                  <Label text="Filtra Aule:" />
+                  <TextField fx:id="txtFiltroCodice" prefWidth="90.0" promptText="Codice" />
+                  <TextField fx:id="txtFiltroNome" prefWidth="130.0" promptText="Nome" />
+                  <TextField fx:id="txtFiltroEdificio" prefWidth="110.0" promptText="Edificio" />
+                  <TextField fx:id="txtFiltroCapienza" prefWidth="100.0" promptText="Capienza" />
+                  <Button fx:id="btnCerca" mnemonicParsing="false" onAction="#cercaAule" text="Cerca" />
+                  <Button fx:id="btnReset" mnemonicParsing="false" onAction="#mostraTutteLeAule" text="Reset" />
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: #dfe6e9;">
+               <padding>
+                  <Insets bottom="10.0" left="15.0" right="15.0" top="10.0" />
+               </padding>
+               <children>
+                  <Label text="Aule Disponibili:" />
+                  <DatePicker fx:id="dpData" prefWidth="130.0" promptText="Data" />
+                  <TextField fx:id="txtOraInizio" prefWidth="75.0" promptText="09:00" />
+                  <TextField fx:id="txtOraFine" prefWidth="75.0" promptText="11:00" />
+                  <TextField fx:id="txtCapienzaMinima" prefWidth="100.0" promptText="Capienza" />
+                  <Button fx:id="btnCercaLibere" mnemonicParsing="false" onAction="#cercaAuleLibere" style="-fx-background-color: #16a085; -fx-text-fill: white;" text="Cerca Aule Libere" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <VBox spacing="10.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </padding>
+         <children>
+            <Label text="Elenco Aule">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <TableView fx:id="tblAule" VBox.vgrow="ALWAYS">
+               <placeholder>
+                  <Label text="Nessuna aula da mostrare" />
+               </placeholder>
+               <columns>
+                  <TableColumn fx:id="colCodice" prefWidth="90.0" text="Codice" />
+                  <TableColumn fx:id="colNome" prefWidth="180.0" text="Nome" />
+                  <TableColumn fx:id="colEdificio" prefWidth="140.0" text="Edificio" />
+                  <TableColumn fx:id="colPiano" prefWidth="80.0" text="Piano" />
+                  <TableColumn fx:id="colCapienza" prefWidth="100.0" text="Capienza" />
+               </columns>
+            </TableView>
+            <HBox spacing="10.0">
+               <children>
+                  <Button fx:id="btnPrenota" mnemonicParsing="false" onAction="#prenotaAulaSelezionata" style="-fx-background-color: #e67e22; -fx-text-fill: white;" text="Prenota Aula Selezionata" />
+                  <Button fx:id="btnRimuovi" mnemonicParsing="false" onAction="#rimuoviAulaSelezionata" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" text="Rimuovi Selezionata" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </center>
+   <right>
+      <VBox prefWidth="320.0" spacing="8.0" style="-fx-background-color: #f8f9fa; -fx-border-color: #dcdde1; -fx-border-width: 0 0 0 1;" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="15.0" left="18.0" right="18.0" top="15.0" />
+         </padding>
+         <children>
+            <Label text="Dettagli Aula">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font>
+            </Label>
+            <Separator />
+            <Label text="Codice Identificativo *" />
+            <TextField fx:id="txtCodice" promptText="es. F2" />
+            <Label text="Nome *" />
+            <TextField fx:id="txtNome" promptText="es. Aula F2" />
+            <Label text="Edificio *" />
+            <TextField fx:id="txtEdificio" promptText="es. Edificio F" />
+            <Label text="Piano *" />
+            <TextField fx:id="txtPiano" promptText="es. 1" />
+            <Label text="Capienza *" />
+            <TextField fx:id="txtCapienza" promptText="es. 120" />
+            <Separator />
+            <Button fx:id="btnRegistra" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#registraAula" style="-fx-background-color: #2ecc71; -fx-text-fill: white;" text="Registra Nuova Aula" />
+            <Button fx:id="btnSalvaModifiche" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#salvaModifiche" style="-fx-background-color: #3498db; -fx-text-fill: white;" text="Salva Modifiche (Nome/Capienza)" />
+            <Button fx:id="btnPulisci" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#pulisciCampi" text="Pulisci Campi" />
+         </children>
+      </VBox>
+   </right>
+</BorderPane>
