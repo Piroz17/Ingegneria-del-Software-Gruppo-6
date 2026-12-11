@@ -127,6 +127,14 @@ public class ControllerPrenotazioni {
     @FXML
     private CheckBox chkModificaSerie;
     
+    /** @brief Tendina per filtrare le prenotazioni per aula (RF14). */
+    @FXML
+    private ComboBox<Aula> cmbFiltroAula;
+    
+    /** @brief Tendina per filtrare le prenotazioni per docente (RF14). */
+    @FXML
+    private ComboBox<Docente> cmbFiltroDocente;
+    
     /**
      * @brief Costruisce il controller delle prenotazioni.
      *
@@ -153,6 +161,10 @@ public class ControllerPrenotazioni {
         List<Docente> docenti = archivio.getElencoDocenti().getTuttiIDocenti();
         ObservableList<Docente> docentiOsservabili = FXCollections.observableArrayList(docenti);
         cmbDocente.setItems(docentiOsservabili);
+        
+        cmbFiltroAula.setItems(auleOsservabili);
+        
+        cmbFiltroDocente.setItems(docentiOsservabili);
         
         colAula.setCellValueFactory(new PropertyValueFactory<>("aula"));
         colDocente.setCellValueFactory(new PropertyValueFactory<>("responsabile"));
@@ -225,14 +237,16 @@ public class ControllerPrenotazioni {
      * nessun filtro (RF14.3).
      */
     public void applicaFiltri() {
-        throw new UnsupportedOperationException("Da implementare");
+        aggiornaTabella();
     }
 
     /**
      * @brief Azzera i filtri e mostra tutte le prenotazioni non decorse.
      */
     public void mostraTutteLePrenotazioni() {
-        throw new UnsupportedOperationException("Da implementare");
+        cmbFiltroAula.setValue(null);
+        cmbFiltroDocente.setValue(null);
+        aggiornaTabella();
     }
 
     /**
@@ -261,7 +275,7 @@ public class ControllerPrenotazioni {
     
     /** @brief Aggiorna la tabella prendendo le prenotazioni dall'archivio. */
     private void aggiornaTabella() {
-        List<Prenotazione> prenotazioni = archivio.getElencoPrenotazioni().getPrenotazioniNonDecorse(null, null);
+        List<Prenotazione> prenotazioni = archivio.getElencoPrenotazioni().getPrenotazioniNonDecorse(cmbFiltroAula.getValue(), cmbFiltroDocente.getValue());
         ObservableList<Prenotazione> prenotazioniOsservabili = FXCollections.observableArrayList(prenotazioni);        
         tblPrenotazioni.setItems(prenotazioniOsservabili);
     }
