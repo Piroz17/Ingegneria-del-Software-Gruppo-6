@@ -68,7 +68,7 @@ public class ControllerPrincipale {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/ids/SchermataDocenti.fxml"));
             loader.setController(controller);
             Parent root = loader.load();
-            //controller.inizializza();
+            controller.inizializza();
             Stage stage = new Stage();
             stage.setTitle("Gestione Docenti");
             stage.setScene(new Scene(root));

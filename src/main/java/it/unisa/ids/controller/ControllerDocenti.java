@@ -6,6 +6,16 @@ package it.unisa.ids.controller;
 
 import it.unisa.ids.logic.Archivio;
 import it.unisa.ids.logic.Memoria;
+import it.unisa.ids.logic.Docente;
+import java.util.List;
+import javafx.collections.FXCollections;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
 
 /**
  * @brief Controller della schermata di gestione dei docenti.
@@ -24,6 +34,42 @@ public class ControllerDocenti {
     /**@brief Gestore della persistenza per il salvataggio dell'archivio. */
     private Memoria memoria;
 
+    /** @brief Pulsante per tornare alla schermata principale. */
+    @FXML
+    private Button btnHome;
+
+    /** @brief Campo di testo per la ricerca per cognome o email (RF5). */
+    @FXML
+    private TextField txtRicerca;
+
+    /** @brief Tabella dei docenti, ordinati per cognome e nome (RF4.1). */
+    @FXML
+    private TableView<Docente> tblDocenti;
+   
+    /** @brief Colonna del cognome. */
+    @FXML
+    private TableColumn<Docente, String> colCognome;
+
+    /** @brief Colonna del nome. */
+    @FXML
+    private TableColumn<Docente, String> colNome;
+
+    /** @brief Colonna dell'email istituzionale. */
+    @FXML
+    private TableColumn<Docente, String> colEmail;
+
+    /** @brief Campo del nome nel riquadro "Dettagli Docente". */
+    @FXML
+    private TextField txtNome;
+
+    /** @brief Campo del cognome nel riquadro "Dettagli Docente". */
+    @FXML
+    private TextField txtCognome;
+
+    /** @brief Campo dell'email nel riquadro "Dettagli Docente". */
+    @FXML
+    private TextField txtEmail;
+
     /**
      * @brief Costruisce il controller dei docenti.
      *
@@ -36,6 +82,31 @@ public class ControllerDocenti {
         this.archivio = archivio;
         this.memoria = memoria;
     }
+
+    /**
+     * @brief Prepara la schermata dopo il caricamento del file FXML.
+     *
+     * Collega le colonne della tabella ai dati del docente, mostra tutti i docenti
+     * e, quando l'amministratore seleziona una riga, ne copia i dati nei campi.
+     *
+     * @pre il file FXML è stato caricato (i campi @FXML non sono null)
+     */
+    public void inizializza() {
+        colCognome.setCellValueFactory(new PropertyValueFactory<>("cognome"));   // usa getCognome()
+        colNome.setCellValueFactory(new PropertyValueFactory<>("nome"));         // usa getNome()
+        colEmail.setCellValueFactory(new PropertyValueFactory<>("email"));       // usa getEmail()
+
+        // Quando cambia la riga selezionata, copia i dati del docente nei campi
+        tblDocenti.getSelectionModel().selectedItemProperty().addListener((obs, vecchio, nuovo) -> {
+            if (nuovo != null) {
+                txtNome.setText(nuovo.getNome());
+                txtCognome.setText(nuovo.getCognome());
+                txtEmail.setText(nuovo.getEmail());
+            }
+        });
+        mostraTuttiIDocenti();
+    }
+
 
     /**
      * @brief Registra un nuovo docente con i dati inseriti nei campi (RF1).
@@ -77,7 +148,7 @@ public class ControllerDocenti {
      * tabella, ordinati per cognome e nome (RF5.2).
      */
     public void cercaDocenti() {
-        throw new UnsupportedOperationException("Da implementare");
+        mostraInTabella(archivio.getElencoDocenti().cercaDocente(txtRicerca.getText()));
     }
 
     /**
@@ -87,20 +158,32 @@ public class ControllerDocenti {
      * ordinati per cognome e nome (RF4.1).
      */
     public void mostraTuttiIDocenti() {
-        throw new UnsupportedOperationException("Da implementare");
+        txtRicerca.setText("");
+        mostraInTabella(archivio.getElencoDocenti().getTuttiIDocenti());
     }
 
     /**
      * @brief Svuota i campi del riquadro "Dettagli Docente".
      */
     public void pulisciCampi() {
-        throw new UnsupportedOperationException("Da implementare");
+        txtNome.setText("");
+        txtCognome.setText("");
+        txtEmail.setText("null");
+        tblDocenti.getSelectionModel().clearSelection();
     }
 
     /**
      * @brief Chiude la schermata dei docenti e torna alla schermata principale.
      */
     public void tornaAllaHome() {
-        throw new UnsupportedOperationException("Da implementare");
+        Stage stage = (Stage) btnHome.getScene().getWindow();
+        stage.close();
+    }
+
+    /**
+     * @brief Mostra una tabella con la lista indicata dei docenti.
+     */
+    private void mostraInTabella(List<Docente> docenti){
+        tblDocenti.setItems(FXCollections.observableArrayList(docenti));
     }
 }
