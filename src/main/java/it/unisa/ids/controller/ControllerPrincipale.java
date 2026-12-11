@@ -63,7 +63,19 @@ public class ControllerPrincipale {
      * @brief Apre la schermata di gestione dei docenti (SchermataDocenti).
      */
     public void apriSchermataDocenti() {
-        throw new UnsupportedOperationException("Da implementare");
+        try{
+            ControllerDocenti controller = new ControllerDocenti(archivio, memoria);
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/ids/SchermataDocenti.fxml"));
+            loader.setController(controller);
+            Parent root = loader.load();
+            //controller.inizializza();
+            Stage stage = new Stage();
+            stage.setTitle("Gesione Docenti");
+            stage.setScene(new Scene(root));
+            stage.show();
+        }catch(IOException e){
+            mostraErrore("Errore di apertura.", "Impossibile aprire la schermata dei docenti", e.getMessage();
+        }
     }
     
     /**
