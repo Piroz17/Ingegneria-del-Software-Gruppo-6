@@ -37,7 +37,7 @@ public class MemoriaFileTest {
     public void testCaricaSenzaFile() throws IOException {
         MemoriaFile primoAvvio = new MemoriaFile(FILE_INESISTENTE);
         Archivio archivio = primoAvvio.carica();
-        assertNotNull(primoAvvio);
+        assertNotNull(archivio);
         assertTrue(archivio.getElencoAule().getTutteLeAule().isEmpty());
         assertTrue(archivio.getElencoDocenti().getTuttiIDocenti().isEmpty());
     }
