@@ -431,8 +431,8 @@ public class ControllerPrenotazioni {
      * @brief Mostra le prenotazioni non decorse filtrate per aula e/o docente (RF14).
      *
      * Usa ElencoPrenotazioni.getPrenotazioniNonDecorse() con l'aula e il docente
-     * scelti nei filtri; "Tutte le aule" e "Tutti i docenti" corrispondono a
-     * nessun filtro (RF14.3).
+     * scelti nei filtri; nessuna scelta nella tendina (null) corrisponde 
+     * a nessun filtro (RF14.3).
      */
     public void applicaFiltri() {
         aggiornaTabella();
