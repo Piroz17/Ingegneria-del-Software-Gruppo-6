@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.io.ObjectOutputStream;
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
+import java.time.LocalDateTime;
 
 /**
  * @brief Verifica il salvataggio e il caricamento dell'archivio su file (RF15, NF3)
@@ -83,4 +84,24 @@ public class MemoriaFileTest {
         assertTrue(eccezioneLanciata);
     }
     
+    /** RF15.1, RF15.2: aule, docenti e prenotazioni si ritrovano dopo il caricamento. */
+    @Test
+    public void testSalvaECaricaConDati() throws IOException, EmailNonValidaException {
+        Archivio archivio = new Archivio();
+        Aula aula = new Aula("A1", "Aula 1", "F3", 1, 100);
+        Docente docente = new Docente("m.rossi@unisa.it", "Mario", "Rossi");
+        Prenotazione p = new Prenotazione(docente, "Lezione IDS", "Lezione",
+            LocalDateTime.of(2027, 3, 1, 9, 0), LocalDateTime.of(2027, 3, 1, 11, 0), aula, null);
+
+        archivio.getElencoAule().inserisciAula(aula);
+        archivio.getElencoDocenti().inserisciDocente(docente);
+        archivio.getElencoPrenotazioni().inserisciPrenotazione(p, null);
+
+        memoria.salva(archivio);
+        Archivio caricato = memoria.carica();
+
+        assertEquals("Aula 1", caricato.getElencoAule().trovaPerCodice("A1").getNome());
+        assertEquals("Rossi", caricato.getElencoDocenti().trovaPerEmail("m.rossi@unisa.it").getCognome());
+        assertFalse(caricato.getElencoPrenotazioni().inserisciPrenotazione(p, null).isEmpty());
+    }
 }
