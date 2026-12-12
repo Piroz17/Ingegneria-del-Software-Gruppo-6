@@ -91,7 +91,7 @@ public class MemoriaFileTest {
         Aula aula = new Aula("A1", "Aula 1", "F3", 1, 100);
         Docente docente = new Docente("m.rossi@unisa.it", "Mario", "Rossi");
         Prenotazione p = new Prenotazione(docente, "Lezione IDS", "Lezione",
-            LocalDateTime.of(2027, 3, 1, 9, 0), LocalDateTime.of(2027, 3, 1, 11, 0), aula, null);
+            LocalDateTime.of(2099, 3, 1, 9, 0), LocalDateTime.of(2099, 3, 1, 11, 0), aula, null);
 
         archivio.getElencoAule().inserisciAula(aula);
         archivio.getElencoDocenti().inserisciDocente(docente);
@@ -102,6 +102,8 @@ public class MemoriaFileTest {
 
         assertEquals("Aula 1", caricato.getElencoAule().trovaPerCodice("A1").getNome());
         assertEquals("Rossi", caricato.getElencoDocenti().trovaPerEmail("m.rossi@unisa.it").getCognome());
+        Prenotazione ricaricata = caricato.getElencoPrenotazioni().getPrenotazioniNonDecorse(null, null).get(0);
+        assertTrue(ricaricata.getAula() == caricato.getElencoAule().trovaPerCodice("A1"));
         assertFalse(caricato.getElencoPrenotazioni().inserisciPrenotazione(p, null).isEmpty());
     }
 }
