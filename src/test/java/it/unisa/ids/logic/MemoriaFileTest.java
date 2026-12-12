@@ -35,8 +35,11 @@ public class MemoriaFileTest {
     /** RF15.3: al primo avvio il file non esiste e si parte con un archivio vuoto. */
     @Test
     public void testCaricaSenzaFile() throws IOException {
-        memoria.salva(new Archivio());
-        assertNotNull(memoria.carica());
+        MemoriaFile primoAvvio = new MemoriaFile(FILE_INESISTENTE);
+        Archivio archivio = primoAvvio.carica();
+        assertNotNull(primoAvvio);
+        assertTrue(archivio.getElencoAule().getTutteLeAule().isEmpty());
+        assertTrue(archivio.getElencoDocenti().getTuttiIDocenti().isEmpty());
     }
     
      /** RF15.1, RF15.2: un archivio salvato si può ricaricare. */
