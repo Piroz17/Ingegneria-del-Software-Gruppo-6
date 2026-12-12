@@ -264,6 +264,11 @@ public class ControllerPrenotazioni {
         LocalDateTime inizio = LocalDateTime.of(dpData.getValue(), oraInizio);
         LocalDateTime fine = LocalDateTime.of(dpData.getValue(), oraFine);
         
+        if(inizio.isBefore(LocalDateTime.now())) {
+            mostraErrore("Dati non validi", "Inizio nel passato", "La data e l'ora di inizio non possono essere già passate");
+            return;
+        }
+        
         Prenotazione p = new Prenotazione(cmbDocente.getValue(),
         txtDenominazione.getText(), txtTipo.getText(), inizio, fine,
         cmbAula.getValue(), null);
@@ -294,6 +299,7 @@ public class ControllerPrenotazioni {
         
         try {
             memoria.salva(archivio);
+            mostraInfo("Prenotazione registrata", "La prenotazione è stata registrata.");
         } catch(IOException e) {
             mostraErrore("Errore di Salvataggio", "Impossibile salvare l'archivio", e.getMessage());
         }
@@ -373,6 +379,14 @@ public class ControllerPrenotazioni {
         LocalDateTime inizio = LocalDateTime.of(data, oraInizio);
         LocalDateTime fine = LocalDateTime.of(data, oraFine);
         
+        boolean inizioCambiato = !inizio.equals(selezionata.getInizio());
+        boolean inizioPassato = inizio.isBefore(LocalDateTime.now());
+        
+        if(inizioCambiato && inizioPassato) {
+            mostraErrore("Dati non validi", "Inizio nel passato", "La data e l'ora di inizio non possono essere già passate");
+            return;
+        }
+        
         Prenotazione aggiornata = new Prenotazione(docente,
         nome, tipo, inizio, fine,
         aula, selezionata.getSerieId());
@@ -391,6 +405,7 @@ public class ControllerPrenotazioni {
 
         try {
             memoria.salva(archivio);
+            mostraInfo("Modifica Salvata", "La modifica è stata salvata");
         } catch (IOException e) {
             mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
         }
@@ -427,6 +442,11 @@ public class ControllerPrenotazioni {
         
         try {
             memoria.salva(archivio);
+            if(eliminaSerie) { 
+                mostraInfo("Serie eliminata", "La prenotazione e le occorrenze future della serie sono state eliminate");
+            } else {
+                mostraInfo("Prenotazione eliminata", "La prenotazione è stata eliminata");
+            }
         } catch(IOException e) {
             mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
         }
@@ -514,6 +534,20 @@ public class ControllerPrenotazioni {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle(titolo);
         alert.setHeaderText(intestazione);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
+    }
+    
+    /**
+     * @brief Mostra una finestra di dialogo informativa, ad esempio con l'esito di un'operazione (IU4, IU5). 
+     * 
+     * @param titolo Il titolo della finestra.
+     * @param messaggio Il dettaglio dell'info.
+     */
+    private void mostraInfo(String titolo, String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
         alert.setContentText(messaggio);
         alert.showAndWait();
     }

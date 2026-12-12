@@ -65,6 +65,9 @@
                </font>
             </Label>
             <TableView fx:id="tblPrenotazioni" VBox.vgrow="ALWAYS">
+               <placeholder>
+                  <Label text="Nessuna prenotazione da mostrare" />
+               </placeholder>
                <columns>
                   <TableColumn fx:id="colData" prefWidth="85.0" text="Data" />
                   <TableColumn fx:id="colInizio" prefWidth="60.0" text="Inizio" />
