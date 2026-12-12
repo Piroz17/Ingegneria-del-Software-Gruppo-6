@@ -179,8 +179,14 @@ public class ControllerPrenotazioni {
         colInizio.setCellValueFactory(new PropertyValueFactory<>("oraInizio"));
         colFine.setCellValueFactory(new PropertyValueFactory<>("oraFine"));
         
-        aggiornaTabella();
-    }
+        tblPrenotazioni.getSelectionModel().selectedItemProperty().addListener((obs, vecchia, nuova) -> {
+            if (nuova != null) {
+                mostraNeiCampi(nuova);
+            }       
+        });
+        
+         aggiornaTabella();
+    }   
     
     /**
      * @brief Preseleziona un'aula nel modulo della nuova prenotazione.
@@ -425,6 +431,7 @@ public class ControllerPrenotazioni {
             mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
         }
         aggiornaTabella();
+        pulisciCampi();
     }
 
     /**
@@ -448,7 +455,7 @@ public class ControllerPrenotazioni {
     }
 
     /**
-     * @brief Svuota i campi del riquadro "Nuova / Modifica Prenotazione".
+     * @brief Svuota i campi del riquadro "Nuova / Modifica Prenotazione" e toglie la selezione dalla tabella.
      */
     public void pulisciCampi() {
         cmbAula.setValue(null);
@@ -461,6 +468,24 @@ public class ControllerPrenotazioni {
         dpFineRicorrenza.setValue(null);
         chkModificaSerie.setSelected(false);
         chkRicorrente.setSelected(false);
+        tblPrenotazioni.getSelectionModel().clearSelection();
+    }
+    
+    /**
+     * @brief Copia i dati di una prenotazione nei campi del riquadro a destra.
+     * 
+     * @param p La prenotazione selezionata nella tabella.
+     * @pre p != null
+     */
+    private void mostraNeiCampi(Prenotazione p) {
+        cmbAula.setValue(p.getAula());
+        cmbDocente.setValue(p.getResponsabile());
+        txtTipo.setText(p.getTipo());
+        txtDenominazione.setText(p.getNome());
+        dpData.setValue(p.getData());
+        txtOraInizio.setText(p.getOraInizio().toString());
+        txtOraFine.setText(p.getOraFine().toString());
+        chkModificaSerie.setSelected(false);
     }
 
     /**
