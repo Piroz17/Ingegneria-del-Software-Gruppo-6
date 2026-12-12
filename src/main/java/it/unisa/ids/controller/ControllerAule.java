@@ -17,7 +17,6 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
@@ -44,6 +43,9 @@ public class ControllerAule {
 
     /**@brief Gestore della persistenza per il salvataggio dell'archivio. */
     private Memoria memoria;
+    
+    /** @brief Radice della schermata principale, da rimettere nella finestra quando si preme Home. */
+    private Parent rootHome;
 
     /** @brief Pulsante per tornare alla schermata principale. */
     @FXML
@@ -132,10 +134,12 @@ public class ControllerAule {
      *
      * @param archivio L'archivio condiviso da tutte le schermate.
      * @param memoria  L'istanza di Memoria da usare per salvare l'archivio.
+     * @param rootHome Radice della schermata principale.
      */
-    public ControllerAule(Archivio archivio, Memoria memoria) {
+    public ControllerAule(Archivio archivio, Memoria memoria, Parent rootHome) {
         this.archivio = archivio;
         this.memoria = memoria;
+        this.rootHome = rootHome;
     }
 
     /**
@@ -366,16 +370,15 @@ public class ControllerAule {
             return;
         }
         try {
-            ControllerPrenotazioni controller = new ControllerPrenotazioni(archivio, memoria);
+            ControllerPrenotazioni controller = new ControllerPrenotazioni(archivio, memoria, rootHome);
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/ids/SchermataPrenotazioni.fxml"));
             loader.setController(controller);
             Parent root = loader.load();
             controller.inizializza();
             controller.selezionaAula(selezionata);
-            Stage stage = new Stage();
+            Stage stage = (Stage) btnHome.getScene().getWindow();
             stage.setTitle("Gestione Prenotazioni");
-            stage.setScene(new Scene(root));
-            stage.show();
+            stage.getScene().setRoot(root);
         } catch (IOException e) {
             mostraErrore("Errore di apertura", "Impossibile aprire la schermata delle prenotazioni", e.getMessage());
         }
@@ -394,12 +397,13 @@ public class ControllerAule {
     }
 
     /**
-     * @brief Chiude la schermata delle aule e torna alla schermata principale.
+     * @brief Torna alla schermata principale.
      */
     public void tornaAllaHome() {
         Stage stage = (Stage) btnHome.getScene().getWindow();
-        stage.close();
-    }
+        stage.getScene().setRoot(rootHome);
+        stage.setTitle("Prenotazione Aule");
+    }   
 
     /**
      * @brief Mostra nella tabella la lista di aule indicata.

@@ -12,7 +12,6 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 /**
@@ -64,15 +63,15 @@ public class ControllerPrincipale {
      */
     public void apriSchermataDocenti() {
         try{
-            ControllerDocenti controller = new ControllerDocenti(archivio, memoria);
+            Parent rootHome = lblStato.getScene().getRoot();
+            Stage stage = (Stage) lblStato.getScene().getWindow();
+            ControllerDocenti controller = new ControllerDocenti(archivio, memoria, rootHome);
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/ids/SchermataDocenti.fxml"));
             loader.setController(controller);
             Parent root = loader.load();
             controller.inizializza();
-            Stage stage = new Stage();
             stage.setTitle("Gestione Docenti");
-            stage.setScene(new Scene(root));
-            stage.show();
+            stage.getScene().setRoot(root);
         }catch(IOException e){
             mostraErrore("Errore di apertura.", "Impossibile aprire la schermata dei docenti", e.getMessage());
         }
@@ -83,15 +82,15 @@ public class ControllerPrincipale {
      */
     public void apriSchermataAule() {
         try {
-            ControllerAule controller = new ControllerAule(archivio, memoria);
+            Parent rootHome = lblStato.getScene().getRoot();
+            Stage stage = (Stage) lblStato.getScene().getWindow();
+            ControllerAule controller = new ControllerAule(archivio, memoria, rootHome);
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/ids/SchermataAule.fxml"));
             loader.setController(controller);
             Parent root = loader.load();
             controller.inizializza();
-            Stage stage = new Stage();
             stage.setTitle("Gestione Aule");
-            stage.setScene(new Scene(root));
-            stage.show();
+            stage.getScene().setRoot(root);
         } catch (IOException e) {
             mostraErrore("Errore di apertura", "Impossibile aprire la schermata delle aule", e.getMessage());
         }
@@ -102,15 +101,15 @@ public class ControllerPrincipale {
      */
     public void apriSchermataPrenotazioni() {
         try {
-            ControllerPrenotazioni controller = new ControllerPrenotazioni(archivio, memoria);
+            Parent rootHome = lblStato.getScene().getRoot();
+            Stage stage = (Stage) lblStato.getScene().getWindow();
+            ControllerPrenotazioni controller = new ControllerPrenotazioni(archivio, memoria, rootHome);
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/ids/SchermataPrenotazioni.fxml"));
             loader.setController(controller);
             Parent root = loader.load();
-            controller.inizializza();
-            Stage stage = new Stage();
+            controller.inizializza(); 
             stage.setTitle("Gestione Prenotazioni");
-            stage.setScene(new Scene(root));
-            stage.show();
+            stage.getScene().setRoot(root);
         } catch(IOException e) {
             mostraErrore("Errore di apertura", "Impossibile aprire la schermata delle prenotazioni", e.getMessage());
         }

@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Optional;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
@@ -38,6 +39,9 @@ public class ControllerDocenti {
 
     /**@brief Gestore della persistenza per il salvataggio dell'archivio. */
     private Memoria memoria;
+    
+    /** @brief Radice della schermata principale, da rimettere nella finestra quando si preme Home. */
+    private Parent rootHome;
 
     /** @brief Pulsante per tornare alla schermata principale. */
     @FXML
@@ -82,10 +86,12 @@ public class ControllerDocenti {
      *
      * @param archivio L'archivio condiviso da tutte le schermate.
      * @param memoria  L'istanza di Memoria da usare per salvare l'archivio.
+     * @param rootHome Radice della schermata principale.
      */
-    public ControllerDocenti(Archivio archivio, Memoria memoria) {
+    public ControllerDocenti(Archivio archivio, Memoria memoria, Parent rootHome) {
         this.archivio = archivio;
         this.memoria = memoria;
+        this.rootHome = rootHome;
     }
 
     /**
@@ -267,11 +273,12 @@ public class ControllerDocenti {
     }
 
     /**
-     * @brief Chiude la schermata dei docenti e torna alla schermata principale.
+     * @brief Torna alla schermata principale.
      */
     public void tornaAllaHome() {
         Stage stage = (Stage) btnHome.getScene().getWindow();
-        stage.close();
+        stage.getScene().setRoot(rootHome);
+        stage.setTitle("Prenotazione Aule");
     }
 
     /**

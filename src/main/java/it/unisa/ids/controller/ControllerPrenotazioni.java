@@ -28,6 +28,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
+import javafx.scene.Parent;
 
 /**
  * @brief Controller della schermata di gestione delle prenotazioni.
@@ -45,6 +46,10 @@ public class ControllerPrenotazioni {
 
     /** @brief Gestore della persistenza per il salvataggio dell'archivio. */
     private Memoria memoria;
+    
+    /** @brief Radice della schermata principale, da rimettere nella finestra quando si preme Home. */
+    private Parent rootHome;
+    
 
     /** @brief Bottone per tornare alla schermata principale */
     @FXML
@@ -146,10 +151,12 @@ public class ControllerPrenotazioni {
      *
      * @param archivio L'archivio condiviso da tutte le schermate.
      * @param memoria  L'istanza di Memoria da usare per salvare l'archivio.
+     * @param rootHome Radice della schermata principale.
      */
-    public ControllerPrenotazioni(Archivio archivio, Memoria memoria) {
+    public ControllerPrenotazioni(Archivio archivio, Memoria memoria, Parent rootHome) {
         this.archivio = archivio;
         this.memoria = memoria;
+        this.rootHome = rootHome;
     }
 
     /**
@@ -509,11 +516,12 @@ public class ControllerPrenotazioni {
     }
 
     /**
-     * @brief Chiude la schermata delle prenotazioni e torna alla schermata principale.
+     * @brief Torna alla schermata principale.
      */
     public void tornaAllaHome() {
         Stage stage = (Stage) btnHome.getScene().getWindow();
-        stage.close();
+        stage.getScene().setRoot(rootHome);
+        stage.setTitle("Prenotazione Aule");
     }
     
     /** @brief Aggiorna la tabella prendendo le prenotazioni dall'archivio. */

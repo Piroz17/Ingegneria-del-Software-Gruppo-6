@@ -25,7 +25,7 @@ public class App extends Application {
 
     /** Percorso del file in cui viene salvato l'archivio (RF15). */
     private static final String PERCORSO_ARCHIVIO = "archivio.dat";
-
+    
     /**
      * @brief Avvia l'interfaccia grafica.
      *
@@ -48,7 +48,7 @@ public class App extends Application {
         controller.inizializza();
 
         stage.setTitle("Prenotazione Aule");
-        stage.setScene(new Scene(root));
+        stage.setScene(new Scene(root, 1250, 700));
         stage.show();
     }
 
