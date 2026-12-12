@@ -94,7 +94,7 @@ public class ControllerDocenti {
      * Collega le colonne della tabella ai dati del docente, mostra tutti i docenti
      * e, quando l'amministratore seleziona una riga, ne copia i dati nei campi.
      *
-     * @pre il file FXML è stato caricato (i campi @FXML non sono null)
+     * @pre il file FXML è stato caricato (i campi FXML non sono null)
      */
     public void inizializza() {
         colCognome.setCellValueFactory(new PropertyValueFactory<>("cognome"));   // usa getCognome()

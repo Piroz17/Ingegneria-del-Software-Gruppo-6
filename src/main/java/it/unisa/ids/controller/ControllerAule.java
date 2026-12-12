@@ -144,7 +144,7 @@ public class ControllerAule {
      * Collega le colonne della tabella ai dati dell'aula, mostra tutte le aule
      * e, quando l'amministratore seleziona una riga, ne copia i dati nei campi.
      *
-     * @pre il file FXML è stato caricato (i campi @FXML non sono null)
+     * @pre il file FXML è stato caricato (i campi FXML non sono null)
      */
     public void inizializza() {
         colCodice.setCellValueFactory(new PropertyValueFactory<>("codice"));       // usa getCodice()
