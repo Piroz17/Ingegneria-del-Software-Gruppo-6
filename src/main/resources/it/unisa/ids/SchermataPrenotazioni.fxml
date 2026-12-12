@@ -20,7 +20,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="650.0" prefWidth="1050.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="650.0" prefWidth="1250.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
    <top>
       <VBox BorderPane.alignment="CENTER">
          <children>
@@ -43,9 +43,9 @@
                </padding>
                <children>
                   <Label text="Filtra per Aula:" />
-                  <ComboBox fx:id="cmbFiltroAula" prefWidth="180.0" promptText="Tutte le aule" />
+                  <ComboBox fx:id="cmbFiltroAula" prefWidth="220.0" promptText="Tutte le aule" />
                   <Label text="Filtra per Docente:" />
-                  <ComboBox fx:id="cmbFiltroDocente" prefWidth="200.0" promptText="Tutti i docenti" />
+                  <ComboBox fx:id="cmbFiltroDocente" prefWidth="250.0" promptText="Tutti i docenti" />
                   <Button fx:id="btnApplicaFiltri" mnemonicParsing="false" onAction="#applicaFiltri" text="Applica Filtri" />
                   <Button fx:id="btnResetFiltri" mnemonicParsing="false" onAction="#mostraTutteLePrenotazioni" text="Reset" />
                </children>
@@ -69,8 +69,8 @@
                   <TableColumn fx:id="colData" prefWidth="85.0" text="Data" />
                   <TableColumn fx:id="colInizio" prefWidth="60.0" text="Inizio" />
                   <TableColumn fx:id="colFine" prefWidth="60.0" text="Fine" />
-                  <TableColumn fx:id="colAula" prefWidth="90.0" text="Aula" />
-                  <TableColumn fx:id="colDocente" prefWidth="130.0" text="Docente" />
+                  <TableColumn fx:id="colAula" prefWidth="190.0" text="Aula" />
+                  <TableColumn fx:id="colDocente" prefWidth="230.0" text="Docente" />
                   <TableColumn fx:id="colTipo" prefWidth="85.0" text="Tipo" />
                   <TableColumn fx:id="colAttivita" prefWidth="120.0" text="Attività" />
                   <TableColumn fx:id="colRicorrente" prefWidth="65.0" text="Serie" />

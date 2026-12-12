@@ -168,6 +168,6 @@ public class Aula implements Comparable<Aula>, Serializable {
      */
     @Override
     public String toString() {
-        return "Aula: " + this.nome +" edificio "+ this.edificio + " piano " + this.piano + " capienza " + this.capienza +" codice "+ this.codice;
+        return this.codice + " - " + this.nome + " (" + this.edificio + ")";
     }
 }

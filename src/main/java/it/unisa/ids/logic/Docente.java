@@ -168,6 +168,6 @@ public class Docente implements Comparable<Docente>, Serializable {
      */
     @Override
     public String toString() {
-        return "Docente: " + this.cognome + " " + this.nome + " " + this.email;
+        return this.cognome + " " + this.nome + " (" + this.email + ")";
     }
 }
