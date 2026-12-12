@@ -9,13 +9,17 @@ import it.unisa.ids.logic.Aula;
 import it.unisa.ids.logic.Docente;
 import it.unisa.ids.logic.Memoria;
 import it.unisa.ids.logic.Prenotazione;
+import java.io.IOException;
 import java.util.List;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.control.DatePicker;
@@ -127,6 +131,14 @@ public class ControllerPrenotazioni {
     @FXML
     private CheckBox chkModificaSerie;
     
+    /** @brief Tendina per filtrare le prenotazioni per aula (RF14). */
+    @FXML
+    private ComboBox<Aula> cmbFiltroAula;
+    
+    /** @brief Tendina per filtrare le prenotazioni per docente (RF14). */
+    @FXML
+    private ComboBox<Docente> cmbFiltroDocente;
+    
     /**
      * @brief Costruisce il controller delle prenotazioni.
      *
@@ -154,6 +166,10 @@ public class ControllerPrenotazioni {
         ObservableList<Docente> docentiOsservabili = FXCollections.observableArrayList(docenti);
         cmbDocente.setItems(docentiOsservabili);
         
+        cmbFiltroAula.setItems(auleOsservabili);
+        
+        cmbFiltroDocente.setItems(docentiOsservabili);
+        
         colAula.setCellValueFactory(new PropertyValueFactory<>("aula"));
         colDocente.setCellValueFactory(new PropertyValueFactory<>("responsabile"));
         colAttivita.setCellValueFactory(new PropertyValueFactory<>("nome"));
@@ -175,7 +191,7 @@ public class ControllerPrenotazioni {
      * @param aula L'aula da preselezionare.
      */
     public void selezionaAula(Aula aula) {
-        throw new UnsupportedOperationException("Da implementare");
+        cmbAula.setValue(aula);
     }
 
     /**
@@ -189,7 +205,95 @@ public class ControllerPrenotazioni {
      * Archivio.suggerisciAuleAlternative() (RF16); altrimenti salva l'archivio.
      */
     public void confermaPrenotazione() {
-        throw new UnsupportedOperationException("Da implementare");
+        if(cmbAula.getValue() == null) {
+            mostraErrore("Dati non validi", "Aula mancante", "Seleziona un'aula");
+            return;
+        }
+        
+        if(cmbDocente.getValue() == null) {
+            mostraErrore("Dati non validi", "Docente mancante", "Seleziona un docente");
+            return;
+        }
+        
+        if(txtTipo.getText().trim().isEmpty()) {
+            mostraErrore("Dati non validi", "Attività mancante", "Inserisci il tipo di attività");
+            return;
+        }
+        
+        if(txtDenominazione.getText().trim().isEmpty()) {
+            mostraErrore("Dati non validi", "Denominazione mancante", "Inserisci la denominazione");
+            return;
+        }
+        
+        if(dpData.getValue() == null) {
+            mostraErrore("Dati non validi", "Data mancante", "Seleziona una data");
+            return;
+        }
+        
+        LocalTime oraInizio = leggiOra(txtOraInizio);
+        LocalTime oraFine = leggiOra(txtOraFine);
+        
+        if(oraInizio == null) {
+            mostraErrore("Dati non validi", "Ora di inizio non valida", "Ora non valida, usa il formato HH:mm");
+            return;
+        }
+        
+        if(oraFine == null) {
+            mostraErrore("Dati non validi", "Ora di fine non valida", "Ora non valida, usa il formato HH:mm");
+            return;
+        }
+        
+        if(!(oraFine.isAfter(oraInizio))) {
+            mostraErrore("Dati non validi", "Orario di fine non valido", "L'ora di fine deve essere dopo quella di inizio");
+            return;
+        }
+        
+        if(chkRicorrente.isSelected()) {
+            if(dpFineRicorrenza.getValue() == null || dpFineRicorrenza.getValue().isBefore(dpData.getValue())) {
+                mostraErrore("Dati non validi", "Data di ricorrenza non valida", "Seleziona una data di ricorrenza corretta");   
+            return;
+            }
+        }
+        
+        LocalDateTime inizio = LocalDateTime.of(dpData.getValue(), oraInizio);
+        LocalDateTime fine = LocalDateTime.of(dpData.getValue(), oraFine);
+        
+        Prenotazione p = new Prenotazione(cmbDocente.getValue(),
+        txtDenominazione.getText(), txtTipo.getText(), inizio, fine,
+        cmbAula.getValue(), null);
+        
+        LocalDate fineRicorrenza = null;
+        
+        if(chkRicorrente.isSelected()) {
+            fineRicorrenza = dpFineRicorrenza.getValue();
+        }
+        
+        List<LocalDate> conflitti = archivio.getElencoPrenotazioni().inserisciPrenotazione(p, fineRicorrenza);
+        if(!(conflitti.isEmpty())) {
+            String messaggio = "Date in conflitto:\n";
+            for(LocalDate d : conflitti) {
+                messaggio += d + "\n";
+            }
+            List<Aula> alternative = archivio.suggerisciAuleAlternative(p);
+            messaggio += "\nAule alternative disponibili:\n";
+            for(Aula a : alternative) {
+                messaggio += a + "\n";
+            }
+            if(alternative.isEmpty()) {
+                messaggio += "Nessuna aula alternativa disponibile.";  
+            }
+            mostraErrore("Conflitto", "La prenotazione non è stata registrata", messaggio);
+            return;
+        }
+        
+        try {
+            memoria.salva(archivio);
+        } catch(IOException e) {
+            mostraErrore("Errore di Salvataggio", "Impossibile salvare l'archivio", e.getMessage());
+        }
+        
+        aggiornaTabella();
+        pulisciCampi();
     }
 
     /**
@@ -203,7 +307,89 @@ public class ControllerPrenotazioni {
      * date in conflitto (RF17.2); altrimenti salva l'archivio.
      */
     public void salvaModifica() {
-        throw new UnsupportedOperationException("Da implementare");
+        Prenotazione selezionata = tblPrenotazioni.getSelectionModel().getSelectedItem();
+        if(selezionata == null) {
+            mostraErrore("Selezione mancante", "Riga non selezionata", "Seleziona dalla tabella una prenotazione da modificare");
+            return;
+        }
+        
+        Aula aula = cmbAula.getValue();
+        if(aula == null) {
+            aula = selezionata.getAula();
+        }
+        
+        Docente docente = cmbDocente.getValue();
+        if(docente == null) {
+            docente = selezionata.getResponsabile();
+        }
+        
+        String tipo = txtTipo.getText();
+        if(tipo.trim().isEmpty()) {
+            tipo = selezionata.getTipo();
+        }
+        
+        String nome = txtDenominazione.getText();
+        if(nome.trim().isEmpty()) {
+            nome = selezionata.getNome();
+        }
+        
+        LocalDate data = dpData.getValue();
+        if(data == null) {
+            data = selezionata.getData();
+        }
+        
+        LocalTime oraInizio;
+        if(txtOraInizio.getText().trim().isEmpty()) {
+            oraInizio = selezionata.getOraInizio();
+        } else {
+            oraInizio = leggiOra(txtOraInizio);
+            if(oraInizio == null) {
+                mostraErrore("Dati non validi", "Ora di inizio non valida", "Usa il formato HH:mm oppure lascia il campo vuoto");
+                return;
+            }
+        }
+        
+        LocalTime oraFine;
+        if(txtOraFine.getText().trim().isEmpty()) {
+            oraFine = selezionata.getOraFine();
+        } else {
+            oraFine = leggiOra(txtOraFine);
+            if(oraFine == null) {
+                mostraErrore("Dati non validi", "Ora di fine non valida", "Usa il formato HH:mm oppure lascia il campo vuoto");
+                return;
+            }
+        }
+        if(!(oraFine.isAfter(oraInizio))) {
+            mostraErrore("Dati non validi", "Orario di fine non valido", "L'ora di fine deve essere dopo quella di inizio");
+            return;
+        }
+        
+        LocalDateTime inizio = LocalDateTime.of(data, oraInizio);
+        LocalDateTime fine = LocalDateTime.of(data, oraFine);
+        
+        Prenotazione aggiornata = new Prenotazione(docente,
+        nome, tipo, inizio, fine,
+        aula, selezionata.getSerieId());
+        
+        List<LocalDate> conflitti = archivio.getElencoPrenotazioni().modificaPrenotazione(
+                selezionata.getCodice(), aggiornata, chkModificaSerie.isSelected());
+
+        if (!(conflitti.isEmpty())) {
+            String messaggio = "Date in conflitto:\n";
+            for (LocalDate d : conflitti) {
+                messaggio += d + "\n";
+            }
+            mostraErrore("Conflitto", "La modifica non è stata salvata", messaggio);
+            return;
+        }
+
+        try {
+            memoria.salva(archivio);
+        } catch (IOException e) {
+            mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
+        }
+        aggiornaTabella();
+        pulisciCampi();
     }
 
     /**
@@ -214,25 +400,51 @@ public class ControllerPrenotazioni {
      * Chiama ElencoPrenotazioni.eliminaPrenotazione() e salva l'archivio.
      */
     public void eliminaPrenotazioneSelezionata() {
-        throw new UnsupportedOperationException("Da implementare");
+        Prenotazione selezionata = tblPrenotazioni.getSelectionModel().getSelectedItem();
+        
+        if(selezionata == null) {
+            mostraErrore("Selezione mancante", "Riga non selezionata", "Seleziona una prenotazione dalla tabella");
+            return;
+        }
+        
+        if(!(chiediConferma("Conferma eliminazione", "Eliminare la prenotazione selezionata?"))) {
+            return;
+        }
+        
+        boolean eliminaSerie = false;
+        
+        if(selezionata.isRicorrente()) {
+            eliminaSerie = chiediConferma("Prenotazione ricorrente", "Eliminare anche le occorrenze future della serie?\nOK = tutta la serie futura, Cancel = solo questa");
+        }
+        
+        archivio.getElencoPrenotazioni().eliminaPrenotazione(selezionata.getCodice(), eliminaSerie);
+        
+        try {
+            memoria.salva(archivio);
+        } catch(IOException e) {
+            mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
+        }
+        aggiornaTabella();
     }
 
     /**
      * @brief Mostra le prenotazioni non decorse filtrate per aula e/o docente (RF14).
      *
      * Usa ElencoPrenotazioni.getPrenotazioniNonDecorse() con l'aula e il docente
-     * scelti nei filtri; "Tutte le aule" e "Tutti i docenti" corrispondono a
-     * nessun filtro (RF14.3).
+     * scelti nei filtri; nessuna scelta nella tendina (null) corrisponde 
+     * a nessun filtro (RF14.3).
      */
     public void applicaFiltri() {
-        throw new UnsupportedOperationException("Da implementare");
+        aggiornaTabella();
     }
 
     /**
      * @brief Azzera i filtri e mostra tutte le prenotazioni non decorse.
      */
     public void mostraTutteLePrenotazioni() {
-        throw new UnsupportedOperationException("Da implementare");
+        cmbFiltroAula.setValue(null);
+        cmbFiltroDocente.setValue(null);
+        aggiornaTabella();
     }
 
     /**
@@ -261,8 +473,67 @@ public class ControllerPrenotazioni {
     
     /** @brief Aggiorna la tabella prendendo le prenotazioni dall'archivio. */
     private void aggiornaTabella() {
-        List<Prenotazione> prenotazioni = archivio.getElencoPrenotazioni().getPrenotazioniNonDecorse(null, null);
+        List<Prenotazione> prenotazioni = archivio.getElencoPrenotazioni().getPrenotazioniNonDecorse(cmbFiltroAula.getValue(), cmbFiltroDocente.getValue());
         ObservableList<Prenotazione> prenotazioniOsservabili = FXCollections.observableArrayList(prenotazioni);        
         tblPrenotazioni.setItems(prenotazioniOsservabili);
+    }
+    
+    /**
+     * @brief Mostra una finestra di dialogo di errore (NF3).
+     * 
+     * @param titolo Il titolo della finestra.
+     * @param intestazione Il testo in grassetto in alto.
+     * @param messaggio Il dettaglio dell'errore.
+     */
+    private void mostraErrore(String titolo, String intestazione, String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(titolo);
+        alert.setHeaderText(intestazione);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
+    }
+    
+    /**
+     * @brief Mostra una finestra di conferma con i pulsanti OK e Cancel.
+     * 
+     * @param titolo Il titolo della finestra di conferma.
+     * @param domanda La domanda per chiedere la conferma.
+     * 
+     * @return true se l'utente preme OK, false se l'utente preme Cancel o chiude la finestra. 
+     */
+    private boolean chiediConferma(String titolo, String domanda) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle(titolo);
+        alert.setHeaderText(domanda);
+        alert.showAndWait();
+        return alert.getResult() == ButtonType.OK;
+    }
+    
+    /**
+     * @brief Converte il testo scritto dall'utente, per esempio "09:30" (HH:mm),
+     * in un LocalTime. Se il testo non è valido restituisce null.
+     * 
+     * @param campo Il campo di testo che contiene l'ora nel formato HH:mm.
+     * @return Un LocalTime oppure un null se il testo non è valido.
+     */
+    private LocalTime leggiOra(TextField campo) {
+        String testo = campo.getText();
+        
+        if(testo.length() != 5) {
+            return null;
+        }
+        
+        try {
+            int ore = Integer.parseInt(testo.substring(0,2));
+            int minuti = Integer.parseInt(testo.substring(3, 5));
+
+            if(!(ore >= 0 && ore <=23) || !(minuti >= 0 && minuti <=59)) {
+                return null;
+            }
+            
+            return LocalTime.of(ore, minuti);
+        } catch(NumberFormatException e) {
+            return null;
+        }
     }
 }

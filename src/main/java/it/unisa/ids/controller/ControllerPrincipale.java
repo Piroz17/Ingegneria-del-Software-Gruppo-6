@@ -63,14 +63,38 @@ public class ControllerPrincipale {
      * @brief Apre la schermata di gestione dei docenti (SchermataDocenti).
      */
     public void apriSchermataDocenti() {
-        throw new UnsupportedOperationException("Da implementare");
+        try{
+            ControllerDocenti controller = new ControllerDocenti(archivio, memoria);
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/ids/SchermataDocenti.fxml"));
+            loader.setController(controller);
+            Parent root = loader.load();
+            controller.inizializza();
+            Stage stage = new Stage();
+            stage.setTitle("Gestione Docenti");
+            stage.setScene(new Scene(root));
+            stage.show();
+        }catch(IOException e){
+            mostraErrore("Errore di apertura.", "Impossibile aprire la schermata dei docenti", e.getMessage());
+        }
     }
     
     /**
      * @brief Apre la schermata di gestione delle aule (SchermataAule).
      */
     public void apriSchermataAule() {
-        throw new UnsupportedOperationException("Da implementare");
+        try {
+            ControllerAule controller = new ControllerAule(archivio, memoria);
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/ids/SchermataAule.fxml"));
+            loader.setController(controller);
+            Parent root = loader.load();
+            controller.inizializza();
+            Stage stage = new Stage();
+            stage.setTitle("Gestione Aule");
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            mostraErrore("Errore di apertura", "Impossibile aprire la schermata delle aule", e.getMessage());
+        }
     }
     
     /**
