@@ -29,7 +29,8 @@ public class Docente implements Comparable<Docente>, Serializable {
     /**
      * @brief Costruisce una nuova istanza di Docente.
      *
-     * @param email   Email istituzionale del docente (deve terminare con "@unisa.it").
+     * @param email   Email istituzionale del docente (deve terminare con "@unisa.it";
+     *                maiuscole e minuscole indifferenti, viene salvata in minuscolo).
      * @param nome    Nome del docente (non nullo).
      * @param cognome Cognome del docente (non nullo).
      * 
@@ -41,7 +42,8 @@ public class Docente implements Comparable<Docente>, Serializable {
     public Docente(String email, String nome, String cognome) throws EmailNonValidaException {
         this.nome = nome;
         this.cognome = cognome;
-        if(isMailUnisa(email)) this.email = email;
+        String e = email.trim().toLowerCase(); // l'email si salva sempre in minuscolo
+        if(isMailUnisa(e)) this.email = e;
         else throw new EmailNonValidaException("Inserimento non andato a buon fine, email non nel formato @unisa.it");
     }
 
@@ -94,13 +96,15 @@ public class Docente implements Comparable<Docente>, Serializable {
     /**
      * @brief Modifica l'email istituzionale del docente.
      *
-     * @param email La nuova email del docente (deve terminare con "@unisa.it").
+     * @param email La nuova email del docente (deve terminare con "@unisa.it";
+     *              maiuscole e minuscole indifferenti, viene salvata in minuscolo).
      * @throws EmailNonValidaException Se la nuova email non termina con "@unisa.it".
      * 
-     * @post se non lancia eccezioni getEmail() == email; altrimenti l'email resta la precedente.
+     * @post se non lancia eccezioni getEmail() restituisce email in minuscolo; altrimenti l'email resta la precedente.
      */
     public void setEmail(String email) throws EmailNonValidaException {
-        if(isMailUnisa(email))this.email = email;
+        String e = email.trim().toLowerCase(); // l'email si salva sempre in minuscolo
+        if(isMailUnisa(e)) this.email = e;
         else throw new EmailNonValidaException ("Cambio non andato a buon fine, la mail non termina con @unisa.it");
     }
 

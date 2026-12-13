@@ -112,4 +112,16 @@ public class DocenteTest {
         assertTrue(app.compareTo(prova) < 0);// app (Nome: Antonio) viene prima di prova (Nome: Pasquale)
         assertTrue(prova.compareTo(app) > 0);// prova (Nome: Pasquale) viene dopo di app (Nome: Antonio)
     }
+
+    /**
+     * RF1.2: l'email in maiuscolo è accettata e salvata in minuscolo,
+     * sia nel costruttore sia in setEmail.
+     */
+    @Test
+    public void testEmailMaiuscola() throws EmailNonValidaException {
+        Docente app = new Docente("M.Bianchi@UNISA.IT", "Mario", "Bianchi");
+        assertEquals("m.bianchi@unisa.it", app.getEmail());
+        app.setEmail("  Mario.Bianchi@Unisa.It ");
+        assertEquals("mario.bianchi@unisa.it", app.getEmail());
+    }
 }
