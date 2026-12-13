@@ -1,4 +1,4 @@
-﻿# Sistema di Prenotazione Aule - Gruppo 06
+# Sistema di Prenotazione Aule - Gruppo 06
 
 Applicazione desktop JavaFX per gestire docenti, aule e prenotazioni
 di un dipartimento universitario (Ingegneria del Software, 2026/27).
@@ -16,6 +16,7 @@ di un dipartimento universitario (Ingegneria del Software, 2026/27).
 
 ## Comandi
 Dalla cartella principale del repository:
+
 | Comando | Cosa fa |
 |---|---|
 | `mvn compile` | Compila il progetto |
@@ -24,6 +25,25 @@ Dalla cartella principale del repository:
 | `doxygen Doxyfile` | Rigenera la documentazione in `docs/html` |
 
 L'archivio viene salvato nel file `archivio.dat`, nella cartella da cui si avvia l'app.
+
+## Dati di esempio
+Per provare l'interfaccia con docenti, aule e prenotazioni già inseriti
+(le date partono dal giorno successivo, quindi le prenotazioni sono sempre future):
+
+```bash
+mvn test-compile
+java -cp target/classes:target/test-classes it.unisa.ids.PopolaArchivio
+mvn javafx:run
+```
+
+Su Windows il separatore del classpath è `;`:
+
+```bash
+java -cp "target/classes;target/test-classes" it.unisa.ids.PopolaArchivio
+```
+
+Il programma sovrascrive `archivio.dat` e alla fine indica due prenotazioni
+da provare per vedere un conflitto di aula (con aule alternative) e un conflitto di docente.
 
 ## Struttura del repository
 - `Requisiti/` – documento di specifica dei requisiti e diagramma dei casi d'uso
