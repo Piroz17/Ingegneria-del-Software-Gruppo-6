@@ -48,7 +48,7 @@ var NAVTREEINDEX =
 [
 "_app_8java.html",
 "classit_1_1unisa_1_1ids_1_1controller_1_1_finestre.html#aed68c0e5780dac0d3395daf650d8d092",
-"functions_func.html"
+"functions_e.html"
 ];
 
 const SYNCONMSG = 'cliccare per disabilitare la sincronizzazione del pannello';

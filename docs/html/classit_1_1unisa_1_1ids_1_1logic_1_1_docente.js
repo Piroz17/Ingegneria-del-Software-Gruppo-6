@@ -7,6 +7,7 @@ var classit_1_1unisa_1_1ids_1_1logic_1_1_docente =
     [ "getEmail", "classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html#a168fcc1ed754f10bc6418e63c330eb1d", null ],
     [ "getNome", "classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html#a52f6da0e8e93a2b987daf651acca91ec", null ],
     [ "hashCode", "classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html#aeae6efd811de0f93ed871f4a5c136a8a", null ],
+    [ "inizialeMaiuscola", "classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html#a6331cd89f5a42b8e7fe9caa92113637a", null ],
     [ "isMailUnisa", "classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html#a55f0b830ce0fe90d1fceb913fcedebdb", null ],
     [ "setCognome", "classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html#add4bf5e1131af0b3f92fa30fa365831a", null ],
     [ "setEmail", "classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html#acfc7ca786f7890af0eeb3df3a5cce604", null ],

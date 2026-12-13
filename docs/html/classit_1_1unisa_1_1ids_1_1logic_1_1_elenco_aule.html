@@ -132,7 +132,7 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:a9b2bc82da9f68890aecf3cdd2ae541b7" id="r_a9b2bc82da9f68890aecf3cdd2ae541b7"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9b2bc82da9f68890aecf3cdd2ae541b7">cercaAule</a> (String codice, String nome, String edificio, int capienzaMinima)</td></tr>
 <tr class="memdesc:a9b2bc82da9f68890aecf3cdd2ae541b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca le aule che soddisfano i criteri di filtro specificati.  <br /></td></tr>
 <tr class="memitem:a4bda12ca52276a23815593e71e29be17" id="r_a4bda12ca52276a23815593e71e29be17"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4bda12ca52276a23815593e71e29be17">getTutteLeAule</a> ()</td></tr>
-<tr class="memdesc:a4bda12ca52276a23815593e71e29be17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce tutte le aule registrate nell'elenco.  <br /></td></tr>
+<tr class="memdesc:a4bda12ca52276a23815593e71e29be17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce tutte le aule registrate nell'elenco (RF10).  <br /></td></tr>
 <tr class="memitem:a8bade8d9bc2049ace7d3ffb603338fb2" id="r_a8bade8d9bc2049ace7d3ffb603338fb2"><td class="memItemLeft">Iterator&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8bade8d9bc2049ace7d3ffb603338fb2">iterator</a> ()</td></tr>
 <tr class="memdesc:a8bade8d9bc2049ace7d3ffb603338fb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce un iteratore per scorrere le aule presenti nell'elenco.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -207,7 +207,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Cerca le aule che soddisfano i criteri di filtro specificati. </p>
-<p>I filtri si possono combinare: un'aula è restituita solo se li rispetta tutti. Codice, nome ed edificio devono coincidere esattamente con il testo indicato senza distinzione di maiuscole. Un filtro di testo <code>null</code> o vuoto e una capienza minima minore o uguale a 0 vengono ignorati.</p>
+<p>I filtri si possono combinare: un'aula è restituita solo se li rispetta tutti. Codice, nome ed edificio si possono indicare anche solo in parte, senza distinzione tra maiuscole e minuscole (RF9.1). Un filtro di testo <code>null</code> o vuoto e una capienza minima minore o uguale a 0 vengono ignorati.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">codice</td><td>Codice identificativo dell'aula da cercare. </td></tr>
@@ -275,9 +275,10 @@ se restituisce false l'elenco è invariato.</dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce tutte le aule registrate nell'elenco. </p>
-<dl class="section post"><dt>Postcondizione</dt><dd>la lista non è modificabile. </dd></dl>
-<dl class="section return"><dt>Restituisce</dt><dd>La lista completa delle aule. </dd></dl>
+<p>Restituisce tutte le aule registrate nell'elenco (RF10). </p>
+<p>Le aule sono ordinate con lo stesso criterio della ricerca: per edificio, poi per capienza e infine per codice (RF9.3, <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html#a7fd69d718d1fdd3c78fa1929150fac14" title="Confronta questa aula con un&#39;altra.">Aula.compareTo()</a>).</p>
+<dl class="section post"><dt>Postcondizione</dt><dd>la lista è una copia ordinata e non è modificabile; l'elenco interno non cambia. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>La lista completa delle aule, ordinata. </dd></dl>
 
 </div>
 </div>
@@ -407,7 +408,7 @@ l'iteratore non permette di rimuovere aule (remove() lancia UnsupportedOperation
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se il filtro è vuoto o se <code class="param">valore</code> coincide con <code class="param">filtro</code>, senza distinzione tra maiuscole e minuscole. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se il filtro è vuoto o se <code class="param">valore</code> contiene <code class="param">filtro</code> (anche solo una parte), senza distinzione tra maiuscole e minuscole. </dd></dl>
 
 </div>
 </div>

@@ -228,14 +228,14 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Confronta questa aula con un'altra. </p>
-<p>L'ordinamento avviene prima per edificio in ordine alfabetico crescente, poi per capienza in ordine crescente.</p>
+<p>L'ordinamento avviene prima per edificio in ordine alfabetico crescente, poi per capienza in ordine crescente (RF9.3); a parità di entrambi decide il codice, così due aule diverse non risultano mai "uguali" nell'ordinamento (compareTo coerente con equals).</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">altra</td><td>L'aula con cui effettuare il confronto. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Un valore negativo, zero o positivo se questa aula precede, è equivalente o segue <code class="param">altra</code>. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Un valore negativo, zero o positivo se questa aula precede, è uguale (stesso codice) o segue <code class="param">altra</code>. </dd></dl>
 
 </div>
 </div>
