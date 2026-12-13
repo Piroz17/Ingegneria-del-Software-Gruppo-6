@@ -122,6 +122,7 @@ public class ElencoPrenotazioni implements Serializable {
      * @param aggiornata            La prenotazione che dovrà sostituire quella modificata.
      * @param modificaSerieFutura   Se modificare istanze future.
      * @return Le date in conflitto (RF17.2); lista vuota se la modifica è riuscita.
+     *  @throws IllegalArgumentException Se non esiste una prenotazione con quel codice.
      */
     public List<LocalDate> modificaPrenotazione(String codice, Prenotazione aggiornata, boolean modificaSerieFutura){
         
@@ -140,6 +141,9 @@ public class ElencoPrenotazioni implements Serializable {
             }
         }
         
+        if (target == null) {
+            throw new IllegalArgumentException("Nessuna prenotazione con codice " + codice);
+        }
 
         sostituisci.add(target);
         

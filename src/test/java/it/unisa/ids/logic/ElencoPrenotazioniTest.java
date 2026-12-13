@@ -520,4 +520,22 @@ public class ElencoPrenotazioniTest {
         assertTrue(caricato.isAulaOccupata(aula1, baseFuturaInizio, baseFuturaFine));
         assertTrue(caricato.isAulaOccupata(aula1, baseFuturaInizio.plusWeeks(1), baseFuturaFine.plusWeeks(1)));
     }
+     /**
+     * @brief Verifica RF17: modificare una prenotazione inesistente lancia
+     *        IllegalArgumentException e lascia l'elenco invariato.
+     */
+    @Test
+    void testModificaPrenotazioneInesistenteRF17() {
+        Prenotazione aggiornata = new Prenotazione(docente1, "IDS", "Lezione", baseFuturaInizio, baseFuturaFine, aula1, null);
+        boolean lanciata = false;
+
+        try {
+            elenco.modificaPrenotazione("codice-inesistente", aggiornata, false);
+        } catch (IllegalArgumentException e) {
+            lanciata = true;
+        }
+
+        assertTrue(lanciata);
+        assertTrue(elenco.getPrenotazioniNonDecorse(null, null).isEmpty());
+    }
 }
