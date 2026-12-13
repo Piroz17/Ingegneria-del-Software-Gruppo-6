@@ -293,6 +293,42 @@ public class ElencoPrenotazioniTest {
     }
 
     /**
+     * @brief Verifica RF17.2 e RF17.4: rifiuto della modifica su serie futura quando lo spostamento
+     *        della prima occorrenza su una nuova data la porta a sovrapporsi con un'occorrenza
+     *        successiva della stessa serie (conflitto interno tra le occorrenze modificate).
+     */
+    @Test
+    void testModificaSerieFuturaConSovrapposizioneInternaRF17_2_RF17_4() {
+        Prenotazione pSerie = new Prenotazione(docente1, "IDS", "Lezione", baseFuturaInizio, baseFuturaFine, aula1, null);
+        elenco.inserisciPrenotazione(pSerie, baseFuturaInizio.toLocalDate().plusWeeks(2));
+
+        List<Prenotazione> serie = elenco.getPrenotazioniNonDecorse(aula1, docente1);
+        Prenotazione prima = serie.get(0);
+        Prenotazione seconda = serie.get(1);
+
+        Prenotazione aggiornata = new Prenotazione(
+                docente1,
+                "IDS",
+                "Lezione",
+                seconda.getInizio(),
+                seconda.getFine(),
+                aula1,
+                null
+        );
+
+        List<LocalDate> conflitti = elenco.modificaPrenotazione(prima.getCodice(), aggiornata, true);
+
+        assertEquals(1, conflitti.size());
+        assertEquals(seconda.getInizio().toLocalDate(), conflitti.get(0));
+
+        List<Prenotazione> dopoTentativo = elenco.getPrenotazioniNonDecorse(aula1, docente1);
+        assertEquals(3, dopoTentativo.size());
+        assertEquals(baseFuturaInizio, dopoTentativo.get(0).getInizio());
+        assertEquals(baseFuturaInizio.plusWeeks(1), dopoTentativo.get(1).getInizio());
+        assertEquals(baseFuturaInizio.plusWeeks(2), dopoTentativo.get(2).getInizio());
+    }
+
+    /**
      * @brief Verifica RF12: tentativo di eliminazione di una prenotazione inesistente
      *        restituisce false lasciando l'elenco invariato.
      */

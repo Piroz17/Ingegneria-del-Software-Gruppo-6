@@ -140,6 +140,10 @@ public class ElencoPrenotazioni implements Serializable {
             }
         }
         
+        if (target.equals(null)) {
+            return new ArrayList();
+        }
+
         sostituisci.add(target);
         
         // Inizializzazione della prenotazione "principale" ovvero campione per le prenotazioni future da aggiungere in nuovo.
@@ -172,10 +176,21 @@ public class ElencoPrenotazioni implements Serializable {
         List<LocalDate> conflitti = new ArrayList<>();
         for (Prenotazione c : nuovo) {
             boolean conflitto = false;
+
             for (Prenotazione d : this.prenotazioni) {
                 if (!sostituisci.contains(d) && d.siSovrappone(c)) {
                     conflitto = true;
                     break;
+                }
+            }
+            
+            // Controllo delle prenotazioni generate dalla modifica
+            if (!conflitto) {
+                for (int j = 0; j < nuovo.size(); j++) {
+                    if (i != j && nuovo.get(j).siSovrappone(c)) {
+                        conflitto = true;
+                        break;
+                    }
                 }
             }
 
