@@ -140,9 +140,6 @@ public class ElencoPrenotazioni implements Serializable {
             }
         }
         
-        if (target.equals(null)) {
-            return new ArrayList();
-        }
 
         sostituisci.add(target);
         
@@ -182,20 +179,16 @@ public class ElencoPrenotazioni implements Serializable {
                     conflitto = true;
                     break;
                 }
+            }
             
-            
-                // Controllo delle prenotazioni generate dalla modifica
-                if (!conflitto) {
-                    for (Prenotazione altro : nuovo) {
-                        if (altro != c && altro.siSovrappone(c)) {
-                            conflitto = true;
-                            break;
-                        }
-                    }
+            for (Prenotazione n : nuovo) {
+                if (!n.equals(c) && n.siSovrappone(c)) {
+                    conflitto = true;
+                    break;
                 }
             }
-
-            if (conflitto) {
+            
+            if (conflitto && !conflitti.contains(c.getInizio().toLocalDate())) {
                 conflitti.add(c.getInizio().toLocalDate());
             }
         }
