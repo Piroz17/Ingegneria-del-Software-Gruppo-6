@@ -124,4 +124,16 @@ public class DocenteTest {
         app.setEmail("  Mario.Bianchi@Unisa.It ");
         assertEquals("mario.bianchi@unisa.it", app.getEmail());
     }
+
+    /**
+     * RF4.1, RF5.2: docenti omonimi, decide l'email (coerente con equals).
+     */
+    @Test
+    public void testOrdineSpareggioEmail() throws EmailNonValidaException {
+        Docente rossi1 = new Docente("a.rossi@unisa.it", "Mario", "Rossi");
+        Docente rossi2 = new Docente("b.rossi@unisa.it", "Mario", "Rossi");
+        assertTrue(rossi1.compareTo(rossi2) < 0);
+        assertTrue(rossi2.compareTo(rossi1) > 0);
+        assertEquals(0, rossi1.compareTo(new Docente("a.rossi@unisa.it", "Mario", "Rossi")));
+    }
 }

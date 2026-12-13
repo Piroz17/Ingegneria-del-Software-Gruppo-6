@@ -118,17 +118,22 @@ public class Aula implements Comparable<Aula>, Serializable {
      * @brief Confronta questa aula con un'altra.
      *
      * L'ordinamento avviene prima per edificio in ordine alfabetico crescente,
-     * poi per capienza in ordine crescente.
+     * poi per capienza in ordine crescente (RF9.3); a parità di entrambi decide
+     * il codice, così due aule diverse non risultano mai "uguali" nell'ordinamento
+     * (compareTo coerente con equals).
      *
      * @param altra L'aula con cui effettuare il confronto.
      * @return Un valore negativo, zero o positivo se questa aula precede,
-     *         è equivalente o segue @p altra.
+     *         è uguale (stesso codice) o segue @p altra.
      */
     @Override
     public int compareTo(Aula altra) {
         int app = this.edificio.compareTo(altra.edificio);
         if (app == 0) {
-            return Integer.compare(this.capienza,altra.capienza);
+            app = Integer.compare(this.capienza, altra.capienza);
+        }
+        if (app == 0) {
+            app = this.codice.compareTo(altra.codice); // spareggio: coerente con equals
         }
         return app;
     }

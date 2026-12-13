@@ -122,17 +122,22 @@ public class Docente implements Comparable<Docente>, Serializable {
      * @brief Confronta questo docente con un altro.
      *
      * L'ordinamento avviene in ordine alfabetico crescente prima per cognome
-     * e, a parità di cognome, per nome.
+     * e, a parità di cognome, per nome (RF4.1, RF5.2); a parità di entrambi decide
+     * l'email, così due docenti omonimi non risultano mai "uguali" nell'ordinamento
+     * (compareTo coerente con equals).
      *
      * @param altro Il docente con cui effettuare il confronto.
      * @return Un valore negativo, zero o positivo se questo docente precede,
-     *         è equivalente o segue @p altro.
+     *         è uguale (stessa email) o segue @p altro.
      */
     @Override
     public int compareTo(Docente altro) {
         int app = this.cognome.compareTo(altro.cognome);
         if(app == 0){
             app = this.nome.compareTo(altro.nome);
+        }
+        if(app == 0){
+            app = this.email.compareTo(altro.email); // spareggio: coerente con equals
         }
         return app;
     }

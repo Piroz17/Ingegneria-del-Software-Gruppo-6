@@ -77,6 +77,16 @@ public class AulaTest {
         assertTrue(piccola.compareTo(prova) < 0);
     }
 
+    /** Stesso edificio e stessa capienza: decide il codice, coerente con equals. */
+    @Test
+    public void testCompareToSpareggioCodice() {
+        Aula a1 = new Aula("A1", "Aula A1", "E", 1, 100);
+        Aula a2 = new Aula("A2", "Aula A2", "E", 1, 100);
+        assertTrue(a1.compareTo(a2) < 0);
+        assertTrue(a2.compareTo(a1) > 0);
+        assertEquals(0, a1.compareTo(new Aula("A1", "Altro nome", "E", 2, 100)));
+    }
+
     /** RF9.3: ordinando una lista si ottiene edificio, poi capienza. */
     @Test
     public void testOrdinamentoLista() {
