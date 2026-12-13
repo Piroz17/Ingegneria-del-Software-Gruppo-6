@@ -10,13 +10,10 @@ import it.unisa.ids.logic.Docente;
 import it.unisa.ids.logic.EmailNonValidaException;
 import java.io.IOException;
 import java.util.List;
-import java.util.Optional;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -223,14 +220,9 @@ public class ControllerDocenti {
             Finestre.mostraErrore("Nessun docente selezionato", "Seleziona un docente", "Seleziona nella tabella il docente da rimuovere.");
             return;
         }
-
-        // IU3: conferma prima della rimozione, con l'avviso sulle prenotazioni
-        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
-        conferma.setTitle("Conferma rimozione");
-        conferma.setHeaderText("Rimuovere " + selezionato.getCognome() + " " + selezionato.getNome() + "?");
-        conferma.setContentText("Verranno eliminate anche tutte le prenotazioni di cui è responsabile.");
-        Optional<ButtonType> risposta = conferma.showAndWait();
-        if (!risposta.isPresent() || risposta.get() != ButtonType.OK) {
+        
+         // IU3: conferma prima della rimozione, con l'avviso sulle prenotazioni
+        if(!Finestre.chiediConferma("Conferma rimozione", "Rimuovere " + selezionato.getCognome() + " " + selezionato.getNome() + "?", "Verranno eliminate anche tutte le prenotazioni di cui è responsabile.")) {
             return;
         }
 

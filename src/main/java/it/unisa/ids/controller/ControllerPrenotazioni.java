@@ -17,9 +17,7 @@ import java.time.LocalTime;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.control.DatePicker;
@@ -438,10 +436,10 @@ public class ControllerPrenotazioni {
         boolean eliminaSerie = false;
         
         if(selezionata.isRicorrente()) {
-            eliminaSerie = chiediConferma("Prenotazione ricorrente", "Eliminare anche le occorrenze future della serie?\nOK = tutta la serie futura, Cancel = solo questa");
+            eliminaSerie = Finestre.chiediConferma("Prenotazione ricorrente", "Eliminare anche le occorrenze future della serie?", "OK = tutta la serie futura, Cancel = solo questa");
         }
         
-        if(!(chiediConferma("Conferma eliminazione", "Eliminare la prenotazione selezionata?"))) {
+        if(!(Finestre.chiediConferma("Conferma eliminazione", "Eliminare la prenotazione selezionata?", null))) {
             return;
         }
         
@@ -529,22 +527,6 @@ public class ControllerPrenotazioni {
         List<Prenotazione> prenotazioni = archivio.getElencoPrenotazioni().getPrenotazioniNonDecorse(cmbFiltroAula.getValue(), cmbFiltroDocente.getValue());
         ObservableList<Prenotazione> prenotazioniOsservabili = FXCollections.observableArrayList(prenotazioni);        
         tblPrenotazioni.setItems(prenotazioniOsservabili);
-    }
-    
-    /**
-     * @brief Mostra una finestra di conferma con i pulsanti OK e Cancel.
-     * 
-     * @param titolo Il titolo della finestra di conferma.
-     * @param domanda La domanda per chiedere la conferma.
-     * 
-     * @return true se l'utente preme OK, false se l'utente preme Cancel o chiude la finestra. 
-     */
-    private boolean chiediConferma(String titolo, String domanda) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle(titolo);
-        alert.setHeaderText(domanda);
-        alert.showAndWait();
-        return alert.getResult() == ButtonType.OK;
     }
     
     /**

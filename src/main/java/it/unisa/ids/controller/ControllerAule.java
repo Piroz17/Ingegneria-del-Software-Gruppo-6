@@ -12,14 +12,11 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
 import java.util.List;
-import java.util.Optional;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -268,17 +265,12 @@ public class ControllerAule {
             Finestre.mostraErrore("Nessuna aula selezionata", "Seleziona un'aula", "Seleziona nella tabella l'aula da rimuovere.");
             return;
         }
-
+        
         // IU3: conferma prima della rimozione, con l'avviso sulle prenotazioni
-        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
-        conferma.setTitle("Conferma rimozione");
-        conferma.setHeaderText("Rimuovere l'aula " + selezionata.getCodice() + "?");
-        conferma.setContentText("Verranno eliminate anche tutte le sue prenotazioni.");
-        Optional<ButtonType> risposta = conferma.showAndWait();
-        if (!risposta.isPresent() || risposta.get() != ButtonType.OK) {
+        if(!Finestre.chiediConferma("Conferma rimozione", "Rimuovere l'aula " + selezionata.getCodice() + "?", "Verranno eliminate anche tutte le sue prenotazioni.")) {
             return;
         }
-
+ 
         archivio.rimuoviAula(selezionata.getCodice());
         salvaArchivio();
         mostraTutteLeAule();
