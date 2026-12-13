@@ -31,17 +31,18 @@ public class Docente implements Comparable<Docente>, Serializable {
      *
      * @param email   Email istituzionale del docente (deve terminare con "@unisa.it";
      *                maiuscole e minuscole indifferenti, viene salvata in minuscolo).
-     * @param nome    Nome del docente (non nullo).
-     * @param cognome Cognome del docente (non nullo).
+     * @param nome    Nome del docente (non nullo); viene salvato con l'iniziale maiuscola.
+     * @param cognome Cognome del docente (non nullo); viene salvato con l'iniziale maiuscola.
      * 
      * @throws EmailNonValidaException Se l'email fornita non termina con "@unisa.it".
      * 
      * @pre nome e cognome non nulli 
-     * @post i get restituiscono i valori passati al costruttore
+     * @post i get restituiscono i valori passati al costruttore, con nome e cognome
+     *       con l'iniziale maiuscola ed email in minuscolo
      */
     public Docente(String email, String nome, String cognome) throws EmailNonValidaException {
-        this.nome = nome;
-        this.cognome = cognome;
+        this.nome = inizialeMaiuscola(nome);
+        this.cognome = inizialeMaiuscola(cognome);
         String e = email.trim().toLowerCase(); // l'email si salva sempre in minuscolo
         if(isMailUnisa(e)) this.email = e;
         else throw new EmailNonValidaException("Inserimento non andato a buon fine, email non nel formato @unisa.it");
@@ -73,24 +74,24 @@ public class Docente implements Comparable<Docente>, Serializable {
 
     /**
      * @brief Modifica il nome del docente.
-     * @param nome Il nuovo nome del docente (non nullo).
+     * @param nome Il nuovo nome del docente (non nullo); viene salvato con l'iniziale maiuscola.
      * 
      * @pre il valore non è vuoto
-     * @post getNome() == nome.
+     * @post getNome() restituisce nome con l'iniziale maiuscola.
      */
     public void setNome(String nome) {
-        this.nome = nome;
+        this.nome = inizialeMaiuscola(nome);
     }
 
     /**
      * @brief Modifica il cognome del docente.
-     * @param cognome Il nuovo cognome del docente (non nullo).
+     * @param cognome Il nuovo cognome del docente (non nullo); viene salvato con l'iniziale maiuscola.
      * 
      * @pre il valore non è vuoto
-     * @post getCognome() == Cognome.
+     * @post getCognome() restituisce cognome con l'iniziale maiuscola.
      */
     public void setCognome(String cognome) {
-        this.cognome = cognome;
+        this.cognome = inizialeMaiuscola(cognome);
     }
 
     /**
@@ -106,6 +107,23 @@ public class Docente implements Comparable<Docente>, Serializable {
         String e = email.trim().toLowerCase(); // l'email si salva sempre in minuscolo
         if(isMailUnisa(e)) this.email = e;
         else throw new EmailNonValidaException ("Cambio non andato a buon fine, la mail non termina con @unisa.it");
+    }
+
+    /**
+     * @brief Restituisce il testo senza spazi iniziali e finali e con la prima lettera maiuscola.
+     *
+     * Le altre lettere restano come sono state scritte (es. "rossi" diventa "Rossi",
+     * "de Luca" diventa "De Luca").
+     *
+     * @param testo Il nome o il cognome inserito.
+     * @return Il testo con l'iniziale maiuscola (una stringa vuota resta vuota).
+     */
+    private static String inizialeMaiuscola(String testo) {
+        String t = testo.trim();
+        if (t.isEmpty()) {
+            return t;
+        }
+        return t.substring(0, 1).toUpperCase() + t.substring(1);
     }
 
     /**

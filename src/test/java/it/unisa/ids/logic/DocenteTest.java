@@ -136,4 +136,19 @@ public class DocenteTest {
         assertTrue(rossi2.compareTo(rossi1) > 0);
         assertEquals(0, rossi1.compareTo(new Docente("a.rossi@unisa.it", "Mario", "Rossi")));
     }
+
+    /**
+     * Nome e cognome vengono salvati con l'iniziale maiuscola,
+     * sia nel costruttore sia nei setter.
+     */
+    @Test
+    public void testInizialeMaiuscola() throws EmailNonValidaException {
+        Docente app = new Docente("g.verdi@unisa.it", "giuseppe", " verdi ");
+        assertEquals("Giuseppe", app.getNome());
+        assertEquals("Verdi", app.getCognome());
+        app.setNome("anna maria");
+        app.setCognome("de luca");
+        assertEquals("Anna maria", app.getNome());
+        assertEquals("De luca", app.getCognome());
+    }
 }
