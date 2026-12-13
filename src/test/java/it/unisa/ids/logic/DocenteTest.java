@@ -151,4 +151,21 @@ public class DocenteTest {
         assertEquals("Anna maria", app.getNome());
         assertEquals("De luca", app.getCognome());
     }
+
+    /**
+     * RF1.2: email malformate vengono rifiutate anche se terminano con @unisa.it.
+     */
+    @Test
+    public void testEmailMalformata() {
+        String[] sbagliate = {"@unisa.it", "mario rossi@unisa.it", "a@b@unisa.it", "m.rossi@unisa.it.com"};
+        for (String email : sbagliate) {
+            boolean eccezioneLanciata = false;
+            try {
+                new Docente(email, "Mario", "Rossi");
+            } catch (EmailNonValidaException e) {
+                eccezioneLanciata = true;
+            }
+            assertTrue(eccezioneLanciata);
+        }
+    }
 }

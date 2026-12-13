@@ -130,10 +130,15 @@ public class Docente implements Comparable<Docente>, Serializable {
      * @brief Verifica che l'email appartenga al dominio istituzionale dell'università.
      *
      * @param email L'indirizzo email da validare.
-     * @return @c true se l'email termina con "@unisa.it", @c false altrimenti.
+     * Accetta solo indirizzi della forma nome@unisa.it, dove il nome contiene
+     * lettere minuscole, cifre, punto, trattino o underscore (l'email arriva già in minuscolo).
+     *
+     * @return @c true se l'email ha la forma indicata, @c false altrimenti
+     *         (es. "@unisa.it", "mario rossi@unisa.it", "a@b@unisa.it").
      */
     private boolean isMailUnisa(String email) {
-        return email.endsWith("@unisa.it");
+        // prima di @unisa.it almeno un carattere tra lettere minuscole, cifre, punto, trattino e underscore
+        return email.matches("[a-z0-9._-]+@unisa\\.it");
     }
 
     /**

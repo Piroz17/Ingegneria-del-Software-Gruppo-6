@@ -93,6 +93,18 @@ public class ElencoAuleTest {
         assertEquals(List.of(p1), elenco.cercaAule("", "aula p1", "e", 0));
     }
 
+    /** RF9: codice, nome ed edificio si possono cercare anche con una parte del testo. */
+    @Test
+    public void testCercaAuleParziale() {
+        Aula magna = new Aula("MAGNA", "Aula Magna", "Edificio A", 0, 400);
+        elenco.inserisciAula(p1);
+        elenco.inserisciAula(magna);
+
+        assertEquals(List.of(magna), elenco.cercaAule("", "magna", "", 0));
+        assertEquals(List.of(magna), elenco.cercaAule("mag", "", "", 0));
+        assertEquals(List.of(magna), elenco.cercaAule("", "", "edificio a", 0));
+    }
+
     /** RF9.3: i risultati sono ordinati per edificio e poi per capienza. */
     @Test
     public void testCercaAuleOrdinate() {

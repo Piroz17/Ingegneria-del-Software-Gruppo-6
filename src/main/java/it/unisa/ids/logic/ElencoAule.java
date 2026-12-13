@@ -171,13 +171,13 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
      *
      * @param valore Il valore dell'aula (codice, nome o edificio).
      * @param filtro Il testo cercato; se @c null o vuoto il filtro è ignorato.
-     * @return @c true se il filtro è vuoto o se @p valore coincide con @p filtro,
-     *         senza distinzione tra maiuscole e minuscole.
+     * @return @c true se il filtro è vuoto o se @p valore contiene @p filtro
+     *         (anche solo una parte), senza distinzione tra maiuscole e minuscole.
      */
     private boolean rispettaFiltro(String valore, String filtro) {
         if (filtro == null || filtro.isEmpty()) {
             return true;
         }
-        return valore.equalsIgnoreCase(filtro);
+        return valore.toLowerCase().contains(filtro.toLowerCase());
     }
 }
