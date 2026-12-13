@@ -128,6 +128,19 @@ public class ElencoAuleTest {
         assertEquals(1, elenco.getTutteLeAule().size());
     }
 
+    /** RF10: l'elenco completo è ordinato come la ricerca (edificio, capienza, codice). */
+    @Test
+    public void testGetTutteLeAuleOrdinate() {
+        Aula f2 = new Aula("F2", "Aula F2", "F", 0, 100);
+        Aula magna = new Aula("MAGNA", "Aula Magna", "A", 0, 400);
+        Aula f1 = new Aula("F1", "Aula F1", "F", 0, 100);
+        elenco.inserisciAula(f2);
+        elenco.inserisciAula(magna);
+        elenco.inserisciAula(f1);
+
+        assertEquals(List.of(magna, f1, f2), elenco.getTutteLeAule());
+    }
+
     /** Costruttore: un elenco nuovo è vuoto. */
     @Test
     public void testCostruttoreElencoVuoto() {

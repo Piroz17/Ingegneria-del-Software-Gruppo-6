@@ -127,13 +127,18 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
     }
 
     /**
-     * @brief Restituisce tutte le aule registrate nell'elenco.
+     * @brief Restituisce tutte le aule registrate nell'elenco (RF10).
      *
-     * @post la lista non è modificabile.
-     * @return La lista completa delle aule.
+     * Le aule sono ordinate con lo stesso criterio della ricerca: per edificio,
+     * poi per capienza e infine per codice (RF9.3, Aula.compareTo()).
+     *
+     * @post la lista è una copia ordinata e non è modificabile; l'elenco interno non cambia.
+     * @return La lista completa delle aule, ordinata.
      */
     public List<Aula> getTutteLeAule() {
-        return Collections.unmodifiableList(aule);
+        List<Aula> copia = new ArrayList<>(aule);
+        copia.sort(null);
+        return Collections.unmodifiableList(copia);
     }
 
     /**
