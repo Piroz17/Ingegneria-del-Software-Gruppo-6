@@ -293,7 +293,7 @@ public class ControllerPrenotazioni {
                 messaggio += d + "\n";
             }
             List<Aula> alternative = archivio.suggerisciAuleAlternative(p);
-            messaggio += "\nAule alternative disponibili:\n";
+            messaggio += "\nAule alternative libere il" + " " + p.getData().toString() + ":\n";
             for(Aula a : alternative) {
                 messaggio += a + "\n";
             }
