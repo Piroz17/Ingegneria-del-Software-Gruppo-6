@@ -10,7 +10,6 @@ import it.unisa.ids.logic.Memoria;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.format.DateTimeParseException;
 import java.util.List;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -323,8 +322,8 @@ public class ControllerAule {
             Finestre.mostraErrore("Dati non validi", "Data mancante", "Seleziona la data.");
             return;
         }
-        LocalTime oraInizio = leggiOra(txtOraInizio);
-        LocalTime oraFine = leggiOra(txtOraFine);
+        LocalTime oraInizio = LettoreCampi.leggiOra(txtOraInizio);
+        LocalTime oraFine = LettoreCampi.leggiOra(txtOraFine);
         if (oraInizio == null || oraFine == null) {
             Finestre.mostraErrore("Dati non validi", "Orario non valido", "Inserisci ora di inizio e di fine nel formato HH:mm.");
             return;
@@ -420,19 +419,6 @@ public class ControllerAule {
         try {
             return Integer.parseInt(campo.getText().trim());
         } catch (NumberFormatException e) {
-            return null;
-        }
-    }
-
-    /**
-     * @brief Converte il testo di un campo, per esempio "09:30", in un orario.
-     * @param campo Il campo di testo con l'ora nel formato HH:mm.
-     * @return L'orario letto, oppure null se il testo non è un orario valido.
-     */
-    private LocalTime leggiOra(TextField campo) {
-        try {
-            return LocalTime.parse(campo.getText().trim());
-        } catch (DateTimeParseException e) {
             return null;
         }
     }
