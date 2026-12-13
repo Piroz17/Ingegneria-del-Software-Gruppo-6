@@ -590,6 +590,10 @@ public class ControllerPrenotazioni {
             return null;
         }
         
+        if(testo.charAt(2) != ':') {
+            return null;
+        }
+        
         try {
             int ore = Integer.parseInt(testo.substring(0,2));
             int minuti = Integer.parseInt(testo.substring(3, 5));
