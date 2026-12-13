@@ -10,7 +10,9 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class PrenotazioneTest {
@@ -33,9 +35,10 @@ public class PrenotazioneTest {
     }
 
     /**
-     * @brief Verifica RF11.1: corretta inizializzazione e lettura di tutti i dati
+     * @brief Verifica RF11.1 e RF14: corretta inizializzazione e lettura di tutti i dati
      *        della prenotazione (docente responsabile, denominazione, tipo attività,
-     *        data/ora di inizio e fine, aula assegnata, identificativo serie).
+     *        data/ora di inizio e fine, data singola, ora di inizio e fine, aula assegnata,
+     *        identificativo serie).
      */
     @Test
     void testCostruttoreEGetterRF11_1() {
@@ -47,6 +50,9 @@ public class PrenotazioneTest {
         assertEquals("Lezione", p.getTipo());
         assertEquals(inizioBase, p.getInizio());
         assertEquals(fineBase, p.getFine());
+        assertEquals(LocalDate.of(2026, 12, 15), p.getData());
+        assertEquals(LocalTime.of(10, 0), p.getOraInizio());
+        assertEquals(LocalTime.of(12, 0), p.getOraFine());
         assertEquals(aula1, p.getAula());
         assertNull(p.getSerieId());
         assertFalse(p.isRicorrente());
@@ -76,6 +82,28 @@ public class PrenotazioneTest {
         assertFalse(pSingola.isRicorrente());
         assertTrue(pSerie.isRicorrente());
         assertEquals("SERIE-1", pSerie.getSerieId());
+    }
+
+    /**
+     * @brief Verifica RF11.2 e RF13.1: controllo diretto di sovrapposizione tra la fascia
+     *        oraria della prenotazione e un intervallo temporale dato (sovrapposizione identica,
+     *        parziale iniziale/finale, contenimento interno/esterno, fasce consecutive e disgiunte).
+     */
+    @Test
+    void testSiSovrapponeOrarioRF11_2_RF13_1() {
+        Prenotazione p = new Prenotazione(docente1, "Corso A", "Lezione", inizioBase, fineBase, aula1, null);
+
+        // Sovrapposizioni (devono restituire true)
+        assertTrue(p.siSovrapponeOrario(inizioBase, fineBase));
+        assertTrue(p.siSovrapponeOrario(LocalDateTime.of(2026, 12, 15, 9, 0), LocalDateTime.of(2026, 12, 15, 11, 0)));
+        assertTrue(p.siSovrapponeOrario(LocalDateTime.of(2026, 12, 15, 11, 0), LocalDateTime.of(2026, 12, 15, 13, 0)));
+        assertTrue(p.siSovrapponeOrario(LocalDateTime.of(2026, 12, 15, 10, 30), LocalDateTime.of(2026, 12, 15, 11, 30)));
+        assertTrue(p.siSovrapponeOrario(LocalDateTime.of(2026, 12, 15, 9, 0), LocalDateTime.of(2026, 12, 15, 13, 0)));
+
+        // Non sovrapposizioni: fasce consecutive e disgiunte (devono restituire false)
+        assertFalse(p.siSovrapponeOrario(LocalDateTime.of(2026, 12, 15, 12, 0), LocalDateTime.of(2026, 12, 15, 14, 0)));
+        assertFalse(p.siSovrapponeOrario(LocalDateTime.of(2026, 12, 15, 8, 0), LocalDateTime.of(2026, 12, 15, 10, 0)));
+        assertFalse(p.siSovrapponeOrario(LocalDateTime.of(2026, 12, 15, 14, 0), LocalDateTime.of(2026, 12, 15, 16, 0)));
     }
 
     /**
