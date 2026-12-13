@@ -103,7 +103,7 @@ public class ElencoAule implements Iterable<Aula>, Serializable {
      * @brief Cerca le aule che soddisfano i criteri di filtro specificati.
      *
      * I filtri si possono combinare: un'aula è restituita solo se li rispetta tutti.
-     * Codice, nome ed edificio devono coincidere esattamente con il testo indicato senza distinzione di maiuscole.
+     * Codice, nome ed edificio si possono indicare anche solo in parte, senza distinzione tra maiuscole e minuscole (RF9.1).
      * Un filtro di testo @c null o vuoto e una capienza minima minore o uguale a 0 vengono ignorati.
      *
      * @param codice         Codice identificativo dell'aula da cercare.
