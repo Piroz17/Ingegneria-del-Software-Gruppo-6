@@ -1,7 +1,4 @@
 var searchData=
 [
-  ['percorso_5farchivio_0',['PERCORSO_ARCHIVIO',['../classit_1_1unisa_1_1ids_1_1_app.html#ac600221ad890a8aeb87b5986950f9068',1,'it::unisa::ids::App']]],
-  ['percorsofile_1',['percorsoFile',['../classit_1_1unisa_1_1ids_1_1logic_1_1_memoria_file.html#a17b8ec95fbf40f3f43cb7f77359dbc83',1,'it::unisa::ids::logic::MemoriaFile']]],
-  ['piano_2',['piano',['../classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html#a50a6273722a84bf0f4fd647fe39857ea',1,'it::unisa::ids::logic::Aula']]],
-  ['prenotazioni_3',['prenotazioni',['../classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_prenotazioni.html#a3d55a3d0ad46ee0d454f4da6995060e3',1,'it::unisa::ids::logic::ElencoPrenotazioni']]]
+  ['memoria_0',['memoria',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_aule.html#aaf9c20edd57ab35ef375f03a6c2b4db8',1,'it.unisa.ids.controller.ControllerAule.memoria'],['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#a721aa87798ff4d4d8bf719d840ea95b9',1,'it.unisa.ids.controller.ControllerDocenti.memoria'],['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_prenotazioni.html#a9c9c820b767268403989694e010fa8e7',1,'it.unisa.ids.controller.ControllerPrenotazioni.memoria'],['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_principale.html#ae361446cf4b33533232019374c244adb',1,'it.unisa.ids.controller.ControllerPrincipale.memoria']]]
 ];

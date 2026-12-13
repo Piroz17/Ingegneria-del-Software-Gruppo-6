@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Sistema di Prenotazione Aule
+   <div id="projectname">Sistema di Prenotazione Aule<span id="projectnumber">&#160;1.0</span>
    </div>
   </td>
  </tr>
@@ -136,8 +136,10 @@ Membri pubblici</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pac-methods" class="groupheader"><a id="pac-methods" name="pac-methods"></a>
 Funzioni con visibilità di package</h2></td></tr>
-<tr class="memitem:af7ce68d675cf32fe86bc8c1b4466d260" id="r_af7ce68d675cf32fe86bc8c1b4466d260"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#af7ce68d675cf32fe86bc8c1b4466d260">eliminaDocente</a> (String mail)</td></tr>
-<tr class="memdesc:af7ce68d675cf32fe86bc8c1b4466d260"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina il docente associato all'email specificata.  <br /></td></tr>
+<tr class="memitem:a599d99f1a17104ce48cab6c6cb381115" id="r_a599d99f1a17104ce48cab6c6cb381115"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a599d99f1a17104ce48cab6c6cb381115">eliminaDocente</a> (String email)</td></tr>
+<tr class="memdesc:a599d99f1a17104ce48cab6c6cb381115"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina il docente associato all'email specificata.  <br /></td></tr>
+<tr class="memitem:a1e610479c2863687db5e832915c9550b" id="r_a1e610479c2863687db5e832915c9550b"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html">Docente</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1e610479c2863687db5e832915c9550b">trovaPerEmail</a> (String email)</td></tr>
+<tr class="memdesc:a1e610479c2863687db5e832915c9550b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca il docente con l'email indicata.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Attributi privati</h2></td></tr>
@@ -191,13 +193,14 @@ Attributi privati</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>testo != null </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>la lista è ordinata per cognome e nome e non è modificabile. </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>La lista dei docenti corrispondenti al criterio di ricerca, ordinata. </dd></dl>
 
 </div>
 </div>
-<a id="af7ce68d675cf32fe86bc8c1b4466d260" name="af7ce68d675cf32fe86bc8c1b4466d260"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af7ce68d675cf32fe86bc8c1b4466d260">&#9670;&#160;</a></span>eliminaDocente()</h2>
+<a id="a599d99f1a17104ce48cab6c6cb381115" name="a599d99f1a17104ce48cab6c6cb381115"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a599d99f1a17104ce48cab6c6cb381115">&#9670;&#160;</a></span>eliminaDocente()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -208,7 +211,7 @@ Attributi privati</h2></td></tr>
         <tr>
           <td class="memname">boolean it.unisa.ids.logic.ElencoDocenti.eliminaDocente </td>
           <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>mail</em></span></td><td>)</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>email</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -226,7 +229,7 @@ Attributi privati</h2></td></tr>
 false l'elenco è invariato.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">mail</td><td>L'email istituzionale del docente da eliminare. </td></tr>
+    <tr><td class="paramname">email</td><td>L'email istituzionale del docente da eliminare. </td></tr>
   </table>
   </dd>
 </dl>
@@ -274,7 +277,7 @@ false l'elenco è invariato.</dd></dl>
 <dl class="section pre"><dt>Precondizione</dt><dd>docente != null </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Se restituisce true il docente è stato inserito con successo. </dd>
 <dd>
-Se restituisce false esisteva un docente con la stessa mail e l'inserimento è fallito (RF1.3).</dd></dl>
+Se restituisce <code>false</code> esisteva un docente con la stessa email, senza distinzione tra maiuscole e minuscole, e l'inserimento è fallito (RF1.3).</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">docente</td><td>Il docente da registrare. </td></tr>
@@ -336,6 +339,41 @@ se restituisce false l'elenco è invariato (il docente non esiste o la mail è g
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a1e610479c2863687db5e832915c9550b" name="a1e610479c2863687db5e832915c9550b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e610479c2863687db5e832915c9550b">&#9670;&#160;</a></span>trovaPerEmail()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html">Docente</a> it.unisa.ids.logic.ElencoDocenti.trovaPerEmail </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>email</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cerca il docente con l'email indicata. </p>
+<p>Confronta le email con getEmail(), senza usare <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html#a346231ff7b8c35d85da7de064c751729" title="Verifica l&#39;uguaglianza tra questo docente e un altro oggetto.">Docente.equals()</a>. Il confronto ignora la differenza tra maiuscole e minuscole. Visibilità di package: la usa anche <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html" title="Punto di accesso unico ai dati del sistema: docenti, aule e prenotazioni.">Archivio</a> (rimuoviDocente)</p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">email</td><td>L'email del docente da cercare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Il docente con quell'email, oppure <code>null</code> se non è nell'elenco. </dd></dl>
 
 </div>
 </div>

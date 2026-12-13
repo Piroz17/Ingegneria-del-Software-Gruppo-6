@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Sistema di Prenotazione Aule
+   <div id="projectname">Sistema di Prenotazione Aule<span id="projectnumber">&#160;1.0</span>
    </div>
   </td>
  </tr>
@@ -297,7 +297,7 @@ e con capienza &gt;= capienzaMinima (capienza minima necessaria)(RF13).</dd></dl
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>email (codice) != null. </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>codice != null. </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>se restituisce true né l'aula né le sue prenotazioni sono più presenti. </dd>
 <dd>
 se restituisce false l'archivio è invariato.</dd></dl>
@@ -321,14 +321,14 @@ se restituisce false l'archivio è invariato.</dd></dl>
 </div><div class="memdoc">
 
 <p>Rimuove un docente e tutte le sue prenotazioni (RF3.2). </p>
-<p>Elimina prima le prenotazioni del docente con <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_prenotazioni.html#a4546cf91e20be79ebe06f984a16de5d7" title="Elimina tutte le prenotazioni di un docente (RF3.2).">ElencoPrenotazioni.eliminaPrenotazioniDocente()</a> e poi il docente con <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_docenti.html#af7ce68d675cf32fe86bc8c1b4466d260" title="Elimina il docente associato all&#39;email specificata.">ElencoDocenti.eliminaDocente()</a>, così non restano prenotazioni senza docente.</p>
+<p>Elimina prima le prenotazioni del docente con <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_prenotazioni.html#a4546cf91e20be79ebe06f984a16de5d7" title="Elimina tutte le prenotazioni di un docente (RF3.2).">ElencoPrenotazioni.eliminaPrenotazioniDocente()</a> e poi il docente con <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_docenti.html#a599d99f1a17104ce48cab6c6cb381115" title="Elimina il docente associato all&#39;email specificata.">ElencoDocenti.eliminaDocente()</a>, così non restano prenotazioni senza docente.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">email</td><td>L'email del docente da rimuovere.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>email (codice) != null. </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>email != null. </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>se restituisce true né il docente né le sue prenotazioni sono più presenti. </dd>
 <dd>
 se restituisce false l'archivio è invariato.</dd></dl>

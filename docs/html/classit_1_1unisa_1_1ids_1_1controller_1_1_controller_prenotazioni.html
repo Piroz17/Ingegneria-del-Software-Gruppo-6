@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Sistema di Prenotazione Aule
+   <div id="projectname">Sistema di Prenotazione Aule<span id="projectnumber">&#160;1.0</span>
    </div>
   </td>
  </tr>
@@ -117,8 +117,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
-<tr class="memitem:ae41aef9e7ce66c156b469374d70a09c7" id="r_ae41aef9e7ce66c156b469374d70a09c7"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae41aef9e7ce66c156b469374d70a09c7">ControllerPrenotazioni</a> (<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html">Archivio</a> archivio, <a class="el" href="interfaceit_1_1unisa_1_1ids_1_1logic_1_1_memoria.html">Memoria</a> memoria)</td></tr>
-<tr class="memdesc:ae41aef9e7ce66c156b469374d70a09c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce il controller delle prenotazioni.  <br /></td></tr>
+<tr class="memitem:af04e589c02ca4de350d285e9e3cc9b79" id="r_af04e589c02ca4de350d285e9e3cc9b79"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af04e589c02ca4de350d285e9e3cc9b79">ControllerPrenotazioni</a> (<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html">Archivio</a> archivio, <a class="el" href="interfaceit_1_1unisa_1_1ids_1_1logic_1_1_memoria.html">Memoria</a> memoria, Parent rootHome)</td></tr>
+<tr class="memdesc:af04e589c02ca4de350d285e9e3cc9b79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce il controller delle prenotazioni.  <br /></td></tr>
+<tr class="memitem:ad6bd953e2cba82442828a1af5f864fc4" id="r_ad6bd953e2cba82442828a1af5f864fc4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad6bd953e2cba82442828a1af5f864fc4">inizializza</a> ()</td></tr>
+<tr class="memdesc:ad6bd953e2cba82442828a1af5f864fc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Riempie le tendine di aule e docenti con i dati dell'archivio e prepara anche le colonne e la tabella (va chiamato dopo il load() per evitare NullPointerException).  <br /></td></tr>
 <tr class="memitem:aec1f89191b08840eac517b033f89aa82" id="r_aec1f89191b08840eac517b033f89aa82"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aec1f89191b08840eac517b033f89aa82">selezionaAula</a> (<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a> aula)</td></tr>
 <tr class="memdesc:aec1f89191b08840eac517b033f89aa82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preseleziona un'aula nel modulo della nuova prenotazione.  <br /></td></tr>
 <tr class="memitem:a14ea962c67bec199ee08c294f5d6cb66" id="r_a14ea962c67bec199ee08c294f5d6cb66"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a14ea962c67bec199ee08c294f5d6cb66">confermaPrenotazione</a> ()</td></tr>
@@ -132,9 +134,16 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:af593ad450947d69d9957659b331bc5e4" id="r_af593ad450947d69d9957659b331bc5e4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af593ad450947d69d9957659b331bc5e4">mostraTutteLePrenotazioni</a> ()</td></tr>
 <tr class="memdesc:af593ad450947d69d9957659b331bc5e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Azzera i filtri e mostra tutte le prenotazioni non decorse.  <br /></td></tr>
 <tr class="memitem:ad08d0cede696d51caf2327c899a5845f" id="r_ad08d0cede696d51caf2327c899a5845f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad08d0cede696d51caf2327c899a5845f">pulisciCampi</a> ()</td></tr>
-<tr class="memdesc:ad08d0cede696d51caf2327c899a5845f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Svuota i campi del riquadro "Nuova / Modifica Prenotazione".  <br /></td></tr>
+<tr class="memdesc:ad08d0cede696d51caf2327c899a5845f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Svuota i campi del riquadro "Nuova / Modifica Prenotazione" e toglie la selezione dalla tabella.  <br /></td></tr>
 <tr class="memitem:a30f4ef21d6bfb0b150ec728c9c6d7186" id="r_a30f4ef21d6bfb0b150ec728c9c6d7186"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a30f4ef21d6bfb0b150ec728c9c6d7186">tornaAllaHome</a> ()</td></tr>
-<tr class="memdesc:a30f4ef21d6bfb0b150ec728c9c6d7186"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chiude la schermata delle prenotazioni e torna alla schermata principale.  <br /></td></tr>
+<tr class="memdesc:a30f4ef21d6bfb0b150ec728c9c6d7186"><td class="mdescLeft">&#160;</td><td class="mdescRight">Torna alla schermata principale.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Membri privati</h2></td></tr>
+<tr class="memitem:a2fb4a3c32c1f4ed4d3a256ba1a737920" id="r_a2fb4a3c32c1f4ed4d3a256ba1a737920"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2fb4a3c32c1f4ed4d3a256ba1a737920">mostraNeiCampi</a> (<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html">Prenotazione</a> p)</td></tr>
+<tr class="memdesc:a2fb4a3c32c1f4ed4d3a256ba1a737920"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copia i dati di una prenotazione nei campi del riquadro a destra.  <br /></td></tr>
+<tr class="memitem:a76e1c898936c068e746df2e3065e6d75" id="r_a76e1c898936c068e746df2e3065e6d75"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a76e1c898936c068e746df2e3065e6d75">aggiornaTabella</a> ()</td></tr>
+<tr class="memdesc:a76e1c898936c068e746df2e3065e6d75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna la tabella prendendo le prenotazioni dall'archivio.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Attributi privati</h2></td></tr>
@@ -142,13 +151,59 @@ Attributi privati</h2></td></tr>
 <tr class="memdesc:a5a75176132d6aa075bd18dd1c23f4a97"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html" title="Punto di accesso unico ai dati del sistema: docenti, aule e prenotazioni.">Archivio</a> centrale contenente docenti, aule e prenotazioni.  <br /></td></tr>
 <tr class="memitem:a9c9c820b767268403989694e010fa8e7" id="r_a9c9c820b767268403989694e010fa8e7"><td class="memItemLeft"><a class="el" href="interfaceit_1_1unisa_1_1ids_1_1logic_1_1_memoria.html">Memoria</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9c9c820b767268403989694e010fa8e7">memoria</a></td></tr>
 <tr class="memdesc:a9c9c820b767268403989694e010fa8e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gestore della persistenza per il salvataggio dell'archivio.  <br /></td></tr>
+<tr class="memitem:a6fa08f1682ee5fd871d7fc0204031406" id="r_a6fa08f1682ee5fd871d7fc0204031406"><td class="memItemLeft">Parent&#160;</td><td class="memItemRight"><a class="el" href="#a6fa08f1682ee5fd871d7fc0204031406">rootHome</a></td></tr>
+<tr class="memdesc:a6fa08f1682ee5fd871d7fc0204031406"><td class="mdescLeft">&#160;</td><td class="mdescRight">Radice della schermata principale, da rimettere nella finestra quando si preme Home.  <br /></td></tr>
+<tr class="memitem:a820109b4d64143db88dac6ea92896796" id="r_a820109b4d64143db88dac6ea92896796"><td class="memItemLeft">Button&#160;</td><td class="memItemRight"><a class="el" href="#a820109b4d64143db88dac6ea92896796">btnHome</a></td></tr>
+<tr class="memdesc:a820109b4d64143db88dac6ea92896796"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bottone per tornare alla schermata principale.  <br /></td></tr>
+<tr class="memitem:a959f25f1d34b2ac739783d626e81d62c" id="r_a959f25f1d34b2ac739783d626e81d62c"><td class="memItemLeft">ComboBox&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a959f25f1d34b2ac739783d626e81d62c">cmbAula</a></td></tr>
+<tr class="memdesc:a959f25f1d34b2ac739783d626e81d62c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Menu a tendina per scegliere l'aula da prenotare (obbligatoria, RF11.1).  <br /></td></tr>
+<tr class="memitem:a39fb0e564b9e154d4387127e1c2f49e7" id="r_a39fb0e564b9e154d4387127e1c2f49e7"><td class="memItemLeft">ComboBox&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a39fb0e564b9e154d4387127e1c2f49e7">cmbDocente</a></td></tr>
+<tr class="memdesc:a39fb0e564b9e154d4387127e1c2f49e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Menu a tendina per scegliere il docente responsabile (obbligatorio, RF11.1).  <br /></td></tr>
+<tr class="memitem:a145e5913e5775e9702f9b77ad6832a8b" id="r_a145e5913e5775e9702f9b77ad6832a8b"><td class="memItemLeft">TextField&#160;</td><td class="memItemRight"><a class="el" href="#a145e5913e5775e9702f9b77ad6832a8b">txtTipo</a></td></tr>
+<tr class="memdesc:a145e5913e5775e9702f9b77ad6832a8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipo attività es. Lezione, Esame, Seminario (obbligatorio).  <br /></td></tr>
+<tr class="memitem:aad5306b283b43b74c42697017d6426d1" id="r_aad5306b283b43b74c42697017d6426d1"><td class="memItemLeft">TextField&#160;</td><td class="memItemRight"><a class="el" href="#aad5306b283b43b74c42697017d6426d1">txtDenominazione</a></td></tr>
+<tr class="memdesc:aad5306b283b43b74c42697017d6426d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Denominazione attività, es. Ingegneria del Software (obbligatorio).  <br /></td></tr>
+<tr class="memitem:a66fb2991056df5ae6c50b5e9aee64d90" id="r_a66fb2991056df5ae6c50b5e9aee64d90"><td class="memItemLeft">TextField&#160;</td><td class="memItemRight"><a class="el" href="#a66fb2991056df5ae6c50b5e9aee64d90">txtOraInizio</a></td></tr>
+<tr class="memdesc:a66fb2991056df5ae6c50b5e9aee64d90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Campo per l'ora di inizio della prenotazione, nel formato HH:mm (obbligatorio).  <br /></td></tr>
+<tr class="memitem:a70b5b77b9e306f68ac0aad6f7cfe52a3" id="r_a70b5b77b9e306f68ac0aad6f7cfe52a3"><td class="memItemLeft">TextField&#160;</td><td class="memItemRight"><a class="el" href="#a70b5b77b9e306f68ac0aad6f7cfe52a3">txtOraFine</a></td></tr>
+<tr class="memdesc:a70b5b77b9e306f68ac0aad6f7cfe52a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Campo per l'ora di fine della prenotazione, nel formato HH:mm (obbligatorio).  <br /></td></tr>
+<tr class="memitem:a74a3ea1d6c178bb5ca33a6bc6347c218" id="r_a74a3ea1d6c178bb5ca33a6bc6347c218"><td class="memItemLeft">DatePicker&#160;</td><td class="memItemRight"><a class="el" href="#a74a3ea1d6c178bb5ca33a6bc6347c218">dpData</a></td></tr>
+<tr class="memdesc:a74a3ea1d6c178bb5ca33a6bc6347c218"><td class="mdescLeft">&#160;</td><td class="mdescRight">Campo per la selezione della data di prenotazione (obbligatorio).  <br /></td></tr>
+<tr class="memitem:a0bc119739fc3a1aab4c49215a0a6245d" id="r_a0bc119739fc3a1aab4c49215a0a6245d"><td class="memItemLeft">TableView&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a0bc119739fc3a1aab4c49215a0a6245d">tblPrenotazioni</a></td></tr>
+<tr class="memdesc:a0bc119739fc3a1aab4c49215a0a6245d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mostra le prenotazioni in tabella.  <br /></td></tr>
+<tr class="memitem:abc15f93f43f8169fe63228d53b644e46" id="r_abc15f93f43f8169fe63228d53b644e46"><td class="memItemLeft">TableColumn&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html">Prenotazione</a>, <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#abc15f93f43f8169fe63228d53b644e46">colAula</a></td></tr>
+<tr class="memdesc:abc15f93f43f8169fe63228d53b644e46"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html" title="Entità che modella un&#39;aula del dipartimento.">Aula</a>, colonna della tabella.  <br /></td></tr>
+<tr class="memitem:ab7f7204f5e428a6059f716c8a055a73e" id="r_ab7f7204f5e428a6059f716c8a055a73e"><td class="memItemLeft">TableColumn&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html">Prenotazione</a>, <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab7f7204f5e428a6059f716c8a055a73e">colDocente</a></td></tr>
+<tr class="memdesc:ab7f7204f5e428a6059f716c8a055a73e"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html" title="Entità che modella un docente del dipartimento.">Docente</a>, colonna della tabella.  <br /></td></tr>
+<tr class="memitem:a8253a71c41aaa86f18fe408459c5b378" id="r_a8253a71c41aaa86f18fe408459c5b378"><td class="memItemLeft">TableColumn&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html">Prenotazione</a>, String &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8253a71c41aaa86f18fe408459c5b378">colTipo</a></td></tr>
+<tr class="memdesc:a8253a71c41aaa86f18fe408459c5b378"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipo attività, colonna della tabella.  <br /></td></tr>
+<tr class="memitem:a755856b24449283ae54c57793df31d40" id="r_a755856b24449283ae54c57793df31d40"><td class="memItemLeft">TableColumn&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html">Prenotazione</a>, Boolean &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a755856b24449283ae54c57793df31d40">colRicorrente</a></td></tr>
+<tr class="memdesc:a755856b24449283ae54c57793df31d40"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serie ricorrente, colonna della tabella.  <br /></td></tr>
+<tr class="memitem:ae87909b5addd6b7a8e16ce841b24bb45" id="r_ae87909b5addd6b7a8e16ce841b24bb45"><td class="memItemLeft">TableColumn&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html">Prenotazione</a>, String &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae87909b5addd6b7a8e16ce841b24bb45">colAttivita</a></td></tr>
+<tr class="memdesc:ae87909b5addd6b7a8e16ce841b24bb45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attività, colonna della tabella.  <br /></td></tr>
+<tr class="memitem:a6a59f859864527292115d96a70e812d6" id="r_a6a59f859864527292115d96a70e812d6"><td class="memItemLeft">TableColumn&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html">Prenotazione</a>, LocalDate &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a6a59f859864527292115d96a70e812d6">colData</a></td></tr>
+<tr class="memdesc:a6a59f859864527292115d96a70e812d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Data, colonna della data delle prenotazioni.  <br /></td></tr>
+<tr class="memitem:adcfd1ca63982b16cf4caf02a18abbe7c" id="r_adcfd1ca63982b16cf4caf02a18abbe7c"><td class="memItemLeft">TableColumn&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html">Prenotazione</a>, LocalTime &gt;&#160;</td><td class="memItemRight"><a class="el" href="#adcfd1ca63982b16cf4caf02a18abbe7c">colInizio</a></td></tr>
+<tr class="memdesc:adcfd1ca63982b16cf4caf02a18abbe7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizio prenotazione, dice a che ora inizia una prenotazione.  <br /></td></tr>
+<tr class="memitem:a907125f309194d63fa854181d66e4a62" id="r_a907125f309194d63fa854181d66e4a62"><td class="memItemLeft">TableColumn&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html">Prenotazione</a>, LocalTime &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a907125f309194d63fa854181d66e4a62">colFine</a></td></tr>
+<tr class="memdesc:a907125f309194d63fa854181d66e4a62"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fine prenotazione, dice a che ora finisce una prenotazione.  <br /></td></tr>
+<tr class="memitem:af8dfcd88272a193ae8c8889f9370f260" id="r_af8dfcd88272a193ae8c8889f9370f260"><td class="memItemLeft">DatePicker&#160;</td><td class="memItemRight"><a class="el" href="#af8dfcd88272a193ae8c8889f9370f260">dpFineRicorrenza</a></td></tr>
+<tr class="memdesc:af8dfcd88272a193ae8c8889f9370f260"><td class="mdescLeft">&#160;</td><td class="mdescRight">Campo per la data di fine ricorrenza (RF11.5: non può precedere la data della prima prenotazione).  <br /></td></tr>
+<tr class="memitem:ab26bd328b4432ce608a8f0f2ce434555" id="r_ab26bd328b4432ce608a8f0f2ce434555"><td class="memItemLeft">CheckBox&#160;</td><td class="memItemRight"><a class="el" href="#ab26bd328b4432ce608a8f0f2ce434555">chkRicorrente</a></td></tr>
+<tr class="memdesc:ab26bd328b4432ce608a8f0f2ce434555"><td class="mdescLeft">&#160;</td><td class="mdescRight">Campo per indicare se è una ricorrenza settimanale.  <br /></td></tr>
+<tr class="memitem:a3e4d64a0a15474ae731b429bbd2198f5" id="r_a3e4d64a0a15474ae731b429bbd2198f5"><td class="memItemLeft">CheckBox&#160;</td><td class="memItemRight"><a class="el" href="#a3e4d64a0a15474ae731b429bbd2198f5">chkModificaSerie</a></td></tr>
+<tr class="memdesc:a3e4d64a0a15474ae731b429bbd2198f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Quando viene spuntata applica modifica a serie futura altrimenti la modifica vale solo per l'occorrenza selezionata (RF17.4).  <br /></td></tr>
+<tr class="memitem:a4a089c49776d71e86c899d850b6447e9" id="r_a4a089c49776d71e86c899d850b6447e9"><td class="memItemLeft">ComboBox&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4a089c49776d71e86c899d850b6447e9">cmbFiltroAula</a></td></tr>
+<tr class="memdesc:a4a089c49776d71e86c899d850b6447e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tendina per filtrare le prenotazioni per aula (RF14).  <br /></td></tr>
+<tr class="memitem:adec4ce895f4b126bea9ee62ea77c256b" id="r_adec4ce895f4b126bea9ee62ea77c256b"><td class="memItemLeft">ComboBox&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#adec4ce895f4b126bea9ee62ea77c256b">cmbFiltroDocente</a></td></tr>
+<tr class="memdesc:adec4ce895f4b126bea9ee62ea77c256b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tendina per filtrare le prenotazioni per docente (RF14).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Controller della schermata di gestione delle prenotazioni. </p>
 <p>Riceve le azioni dell'amministratore dalla SchermataPrenotazioni e le traduce in chiamate all'<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html" title="Punto di accesso unico ai dati del sistema: docenti, aule e prenotazioni.">Archivio</a>: inserimento, modifica ed eliminazione delle prenotazioni, singole o ricorrenti, e visualizzazione di quelle non ancora decorse. Dopo ogni operazione confermata salva l'archivio tramite <a class="el" href="interfaceit_1_1unisa_1_1ids_1_1logic_1_1_memoria.html" title="Interfaccia per il salvataggio e il caricamento persistente dell&#39;archivio.">Memoria</a> (RF15.1). Gli errori sono mostrati con finestre di dialogo. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
-<a id="ae41aef9e7ce66c156b469374d70a09c7" name="ae41aef9e7ce66c156b469374d70a09c7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae41aef9e7ce66c156b469374d70a09c7">&#9670;&#160;</a></span>ControllerPrenotazioni()</h2>
+<a id="af04e589c02ca4de350d285e9e3cc9b79" name="af04e589c02ca4de350d285e9e3cc9b79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af04e589c02ca4de350d285e9e3cc9b79">&#9670;&#160;</a></span>ControllerPrenotazioni()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -161,7 +216,12 @@ Attributi privati</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="interfaceit_1_1unisa_1_1ids_1_1logic_1_1_memoria.html">Memoria</a></td>          <td class="paramname"><span class="paramname"><em>memoria</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="interfaceit_1_1unisa_1_1ids_1_1logic_1_1_memoria.html">Memoria</a></td>          <td class="paramname"><span class="paramname"><em>memoria</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Parent</td>          <td class="paramname"><span class="paramname"><em>rootHome</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -172,6 +232,7 @@ Attributi privati</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">archivio</td><td>L'archivio condiviso da tutte le schermate. </td></tr>
     <tr><td class="paramname">memoria</td><td>L'istanza di <a class="el" href="interfaceit_1_1unisa_1_1ids_1_1logic_1_1_memoria.html" title="Interfaccia per il salvataggio e il caricamento persistente dell&#39;archivio.">Memoria</a> da usare per salvare l'archivio. </td></tr>
+    <tr><td class="paramname">rootHome</td><td>Radice della schermata principale. </td></tr>
   </table>
   </dd>
 </dl>
@@ -179,6 +240,33 @@ Attributi privati</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
+<a id="a76e1c898936c068e746df2e3065e6d75" name="a76e1c898936c068e746df2e3065e6d75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76e1c898936c068e746df2e3065e6d75">&#9670;&#160;</a></span>aggiornaTabella()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.ids.controller.ControllerPrenotazioni.aggiornaTabella </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Aggiorna la tabella prendendo le prenotazioni dall'archivio. </p>
+
+</div>
+</div>
 <a id="a7e2ac26e84658144663dfc07061f54a7" name="a7e2ac26e84658144663dfc07061f54a7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7e2ac26e84658144663dfc07061f54a7">&#9670;&#160;</a></span>applicaFiltri()</h2>
 
@@ -195,7 +283,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Mostra le prenotazioni non decorse filtrate per aula e/o docente (RF14). </p>
-<p>Usa ElencoPrenotazioni.getPrenotazioniNonDecorse() con l'aula e il docente scelti nei filtri; "Tutte le aule" e "Tutti i docenti" corrispondono a nessun filtro (RF14.3). </p>
+<p>Usa ElencoPrenotazioni.getPrenotazioniNonDecorse() con l'aula e il docente scelti nei filtri; nessuna scelta nella tendina (null) corrisponde a nessun filtro (RF14.3). </p>
 
 </div>
 </div>
@@ -239,6 +327,59 @@ Attributi privati</h2></td></tr>
 
 </div>
 </div>
+<a id="ad6bd953e2cba82442828a1af5f864fc4" name="ad6bd953e2cba82442828a1af5f864fc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6bd953e2cba82442828a1af5f864fc4">&#9670;&#160;</a></span>inizializza()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.ids.controller.ControllerPrenotazioni.inizializza </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Riempie le tendine di aule e docenti con i dati dell'archivio e prepara anche le colonne e la tabella (va chiamato dopo il load() per evitare NullPointerException). </p>
+
+</div>
+</div>
+<a id="a2fb4a3c32c1f4ed4d3a256ba1a737920" name="a2fb4a3c32c1f4ed4d3a256ba1a737920"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fb4a3c32c1f4ed4d3a256ba1a737920">&#9670;&#160;</a></span>mostraNeiCampi()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.ids.controller.ControllerPrenotazioni.mostraNeiCampi </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copia i dati di una prenotazione nei campi del riquadro a destra. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>La prenotazione selezionata nella tabella. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>p != null </dd></dl>
+
+</div>
+</div>
 <a id="af593ad450947d69d9957659b331bc5e4" name="af593ad450947d69d9957659b331bc5e4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af593ad450947d69d9957659b331bc5e4">&#9670;&#160;</a></span>mostraTutteLePrenotazioni()</h2>
 
@@ -273,7 +414,7 @@ Attributi privati</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Svuota i campi del riquadro "Nuova / Modifica Prenotazione". </p>
+<p>Svuota i campi del riquadro "Nuova / Modifica Prenotazione" e toglie la selezione dalla tabella. </p>
 
 </div>
 </div>
@@ -339,7 +480,7 @@ Selezionata" della SchermataAule.</p>
       </table>
 </div><div class="memdoc">
 
-<p>Chiude la schermata delle prenotazioni e torna alla schermata principale. </p>
+<p>Torna alla schermata principale. </p>
 
 </div>
 </div>
@@ -368,6 +509,415 @@ Selezionata" della SchermataAule.</p>
 
 </div>
 </div>
+<a id="a820109b4d64143db88dac6ea92896796" name="a820109b4d64143db88dac6ea92896796"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a820109b4d64143db88dac6ea92896796">&#9670;&#160;</a></span>btnHome</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Button it.unisa.ids.controller.ControllerPrenotazioni.btnHome</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bottone per tornare alla schermata principale. </p>
+
+</div>
+</div>
+<a id="a3e4d64a0a15474ae731b429bbd2198f5" name="a3e4d64a0a15474ae731b429bbd2198f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e4d64a0a15474ae731b429bbd2198f5">&#9670;&#160;</a></span>chkModificaSerie</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">CheckBox it.unisa.ids.controller.ControllerPrenotazioni.chkModificaSerie</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Quando viene spuntata applica modifica a serie futura altrimenti la modifica vale solo per l'occorrenza selezionata (RF17.4). </p>
+
+</div>
+</div>
+<a id="ab26bd328b4432ce608a8f0f2ce434555" name="ab26bd328b4432ce608a8f0f2ce434555"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab26bd328b4432ce608a8f0f2ce434555">&#9670;&#160;</a></span>chkRicorrente</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">CheckBox it.unisa.ids.controller.ControllerPrenotazioni.chkRicorrente</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Campo per indicare se è una ricorrenza settimanale. </p>
+
+</div>
+</div>
+<a id="a959f25f1d34b2ac739783d626e81d62c" name="a959f25f1d34b2ac739783d626e81d62c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a959f25f1d34b2ac739783d626e81d62c">&#9670;&#160;</a></span>cmbAula</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ComboBox&lt;<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a>&gt; it.unisa.ids.controller.ControllerPrenotazioni.cmbAula</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Menu a tendina per scegliere l'aula da prenotare (obbligatoria, RF11.1). </p>
+
+</div>
+</div>
+<a id="a39fb0e564b9e154d4387127e1c2f49e7" name="a39fb0e564b9e154d4387127e1c2f49e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39fb0e564b9e154d4387127e1c2f49e7">&#9670;&#160;</a></span>cmbDocente</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ComboBox&lt;<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html">Docente</a>&gt; it.unisa.ids.controller.ControllerPrenotazioni.cmbDocente</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Menu a tendina per scegliere il docente responsabile (obbligatorio, RF11.1). </p>
+
+</div>
+</div>
+<a id="a4a089c49776d71e86c899d850b6447e9" name="a4a089c49776d71e86c899d850b6447e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a089c49776d71e86c899d850b6447e9">&#9670;&#160;</a></span>cmbFiltroAula</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ComboBox&lt;<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a>&gt; it.unisa.ids.controller.ControllerPrenotazioni.cmbFiltroAula</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tendina per filtrare le prenotazioni per aula (RF14). </p>
+
+</div>
+</div>
+<a id="adec4ce895f4b126bea9ee62ea77c256b" name="adec4ce895f4b126bea9ee62ea77c256b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adec4ce895f4b126bea9ee62ea77c256b">&#9670;&#160;</a></span>cmbFiltroDocente</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ComboBox&lt;<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html">Docente</a>&gt; it.unisa.ids.controller.ControllerPrenotazioni.cmbFiltroDocente</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tendina per filtrare le prenotazioni per docente (RF14). </p>
+
+</div>
+</div>
+<a id="ae87909b5addd6b7a8e16ce841b24bb45" name="ae87909b5addd6b7a8e16ce841b24bb45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae87909b5addd6b7a8e16ce841b24bb45">&#9670;&#160;</a></span>colAttivita</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TableColumn&lt;<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html">Prenotazione</a>, String&gt; it.unisa.ids.controller.ControllerPrenotazioni.colAttivita</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Attività, colonna della tabella. </p>
+
+</div>
+</div>
+<a id="abc15f93f43f8169fe63228d53b644e46" name="abc15f93f43f8169fe63228d53b644e46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc15f93f43f8169fe63228d53b644e46">&#9670;&#160;</a></span>colAula</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TableColumn&lt;<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html">Prenotazione</a>, <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a>&gt; it.unisa.ids.controller.ControllerPrenotazioni.colAula</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html" title="Entità che modella un&#39;aula del dipartimento.">Aula</a>, colonna della tabella. </p>
+
+</div>
+</div>
+<a id="a6a59f859864527292115d96a70e812d6" name="a6a59f859864527292115d96a70e812d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a59f859864527292115d96a70e812d6">&#9670;&#160;</a></span>colData</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TableColumn&lt;<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html">Prenotazione</a>, LocalDate&gt; it.unisa.ids.controller.ControllerPrenotazioni.colData</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Data, colonna della data delle prenotazioni. </p>
+
+</div>
+</div>
+<a id="ab7f7204f5e428a6059f716c8a055a73e" name="ab7f7204f5e428a6059f716c8a055a73e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7f7204f5e428a6059f716c8a055a73e">&#9670;&#160;</a></span>colDocente</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TableColumn&lt;<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html">Prenotazione</a>, <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html">Docente</a>&gt; it.unisa.ids.controller.ControllerPrenotazioni.colDocente</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html" title="Entità che modella un docente del dipartimento.">Docente</a>, colonna della tabella. </p>
+
+</div>
+</div>
+<a id="a907125f309194d63fa854181d66e4a62" name="a907125f309194d63fa854181d66e4a62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a907125f309194d63fa854181d66e4a62">&#9670;&#160;</a></span>colFine</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TableColumn&lt;<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html">Prenotazione</a>, LocalTime&gt; it.unisa.ids.controller.ControllerPrenotazioni.colFine</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Fine prenotazione, dice a che ora finisce una prenotazione. </p>
+
+</div>
+</div>
+<a id="adcfd1ca63982b16cf4caf02a18abbe7c" name="adcfd1ca63982b16cf4caf02a18abbe7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adcfd1ca63982b16cf4caf02a18abbe7c">&#9670;&#160;</a></span>colInizio</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TableColumn&lt;<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html">Prenotazione</a>, LocalTime&gt; it.unisa.ids.controller.ControllerPrenotazioni.colInizio</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Inizio prenotazione, dice a che ora inizia una prenotazione. </p>
+
+</div>
+</div>
+<a id="a755856b24449283ae54c57793df31d40" name="a755856b24449283ae54c57793df31d40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a755856b24449283ae54c57793df31d40">&#9670;&#160;</a></span>colRicorrente</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TableColumn&lt;<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html">Prenotazione</a>, Boolean&gt; it.unisa.ids.controller.ControllerPrenotazioni.colRicorrente</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Serie ricorrente, colonna della tabella. </p>
+
+</div>
+</div>
+<a id="a8253a71c41aaa86f18fe408459c5b378" name="a8253a71c41aaa86f18fe408459c5b378"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8253a71c41aaa86f18fe408459c5b378">&#9670;&#160;</a></span>colTipo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TableColumn&lt;<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html">Prenotazione</a>, String&gt; it.unisa.ids.controller.ControllerPrenotazioni.colTipo</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tipo attività, colonna della tabella. </p>
+
+</div>
+</div>
+<a id="a74a3ea1d6c178bb5ca33a6bc6347c218" name="a74a3ea1d6c178bb5ca33a6bc6347c218"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74a3ea1d6c178bb5ca33a6bc6347c218">&#9670;&#160;</a></span>dpData</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">DatePicker it.unisa.ids.controller.ControllerPrenotazioni.dpData</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Campo per la selezione della data di prenotazione (obbligatorio). </p>
+
+</div>
+</div>
+<a id="af8dfcd88272a193ae8c8889f9370f260" name="af8dfcd88272a193ae8c8889f9370f260"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8dfcd88272a193ae8c8889f9370f260">&#9670;&#160;</a></span>dpFineRicorrenza</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">DatePicker it.unisa.ids.controller.ControllerPrenotazioni.dpFineRicorrenza</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Campo per la data di fine ricorrenza (RF11.5: non può precedere la data della prima prenotazione). </p>
+<p>Questo campo conta solo se è spuntata chkRicorrente; per una prenotazione singola viene ignorato </p>
+
+</div>
+</div>
 <a id="a9c9c820b767268403989694e010fa8e7" name="a9c9c820b767268403989694e010fa8e7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9c9c820b767268403989694e010fa8e7">&#9670;&#160;</a></span>memoria</h2>
 
@@ -389,6 +939,150 @@ Selezionata" della SchermataAule.</p>
 </div><div class="memdoc">
 
 <p>Gestore della persistenza per il salvataggio dell'archivio. </p>
+
+</div>
+</div>
+<a id="a6fa08f1682ee5fd871d7fc0204031406" name="a6fa08f1682ee5fd871d7fc0204031406"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fa08f1682ee5fd871d7fc0204031406">&#9670;&#160;</a></span>rootHome</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Parent it.unisa.ids.controller.ControllerPrenotazioni.rootHome</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Radice della schermata principale, da rimettere nella finestra quando si preme Home. </p>
+
+</div>
+</div>
+<a id="a0bc119739fc3a1aab4c49215a0a6245d" name="a0bc119739fc3a1aab4c49215a0a6245d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0bc119739fc3a1aab4c49215a0a6245d">&#9670;&#160;</a></span>tblPrenotazioni</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TableView&lt;<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html">Prenotazione</a>&gt; it.unisa.ids.controller.ControllerPrenotazioni.tblPrenotazioni</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Mostra le prenotazioni in tabella. </p>
+
+</div>
+</div>
+<a id="aad5306b283b43b74c42697017d6426d1" name="aad5306b283b43b74c42697017d6426d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad5306b283b43b74c42697017d6426d1">&#9670;&#160;</a></span>txtDenominazione</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TextField it.unisa.ids.controller.ControllerPrenotazioni.txtDenominazione</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Denominazione attività, es. Ingegneria del Software (obbligatorio). </p>
+
+</div>
+</div>
+<a id="a70b5b77b9e306f68ac0aad6f7cfe52a3" name="a70b5b77b9e306f68ac0aad6f7cfe52a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70b5b77b9e306f68ac0aad6f7cfe52a3">&#9670;&#160;</a></span>txtOraFine</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TextField it.unisa.ids.controller.ControllerPrenotazioni.txtOraFine</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Campo per l'ora di fine della prenotazione, nel formato HH:mm (obbligatorio). </p>
+
+</div>
+</div>
+<a id="a66fb2991056df5ae6c50b5e9aee64d90" name="a66fb2991056df5ae6c50b5e9aee64d90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66fb2991056df5ae6c50b5e9aee64d90">&#9670;&#160;</a></span>txtOraInizio</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TextField it.unisa.ids.controller.ControllerPrenotazioni.txtOraInizio</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Campo per l'ora di inizio della prenotazione, nel formato HH:mm (obbligatorio). </p>
+
+</div>
+</div>
+<a id="a145e5913e5775e9702f9b77ad6832a8b" name="a145e5913e5775e9702f9b77ad6832a8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a145e5913e5775e9702f9b77ad6832a8b">&#9670;&#160;</a></span>txtTipo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TextField it.unisa.ids.controller.ControllerPrenotazioni.txtTipo</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tipo attività es. Lezione, Esame, Seminario (obbligatorio). </p>
 
 </div>
 </div>

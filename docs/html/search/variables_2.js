@@ -1,4 +1,27 @@
 var searchData=
 [
-  ['docenti_0',['docenti',['../classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_docenti.html#aa63fc590b1a58b21d477a1197f13fe1b',1,'it::unisa::ids::logic::ElencoDocenti']]]
+  ['capienza_0',['capienza',['../classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html#adfd587d404f9086b2cf7b6fb8bed2018',1,'it::unisa::ids::logic::Aula']]],
+  ['chkmodificaserie_1',['chkModificaSerie',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_prenotazioni.html#a3e4d64a0a15474ae731b429bbd2198f5',1,'it::unisa::ids::controller::ControllerPrenotazioni']]],
+  ['chkricorrente_2',['chkRicorrente',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_prenotazioni.html#ab26bd328b4432ce608a8f0f2ce434555',1,'it::unisa::ids::controller::ControllerPrenotazioni']]],
+  ['cmbaula_3',['cmbAula',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_prenotazioni.html#a959f25f1d34b2ac739783d626e81d62c',1,'it::unisa::ids::controller::ControllerPrenotazioni']]],
+  ['cmbdocente_4',['cmbDocente',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_prenotazioni.html#a39fb0e564b9e154d4387127e1c2f49e7',1,'it::unisa::ids::controller::ControllerPrenotazioni']]],
+  ['cmbfiltroaula_5',['cmbFiltroAula',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_prenotazioni.html#a4a089c49776d71e86c899d850b6447e9',1,'it::unisa::ids::controller::ControllerPrenotazioni']]],
+  ['cmbfiltrodocente_6',['cmbFiltroDocente',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_prenotazioni.html#adec4ce895f4b126bea9ee62ea77c256b',1,'it::unisa::ids::controller::ControllerPrenotazioni']]],
+  ['codice_7',['codice',['../classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html#aed25a4d48ca1672884c322403ad3292c',1,'it.unisa.ids.logic.Aula.codice'],['../classit_1_1unisa_1_1ids_1_1logic_1_1_prenotazione.html#a1e0bea752e3834087704ebb360019993',1,'it.unisa.ids.logic.Prenotazione.codice']]],
+  ['cognome_8',['cognome',['../classit_1_1unisa_1_1ids_1_1logic_1_1_docente.html#adc766273f4fddaaa82f90f6942bd3b1d',1,'it::unisa::ids::logic::Docente']]],
+  ['colattivita_9',['colAttivita',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_prenotazioni.html#ae87909b5addd6b7a8e16ce841b24bb45',1,'it::unisa::ids::controller::ControllerPrenotazioni']]],
+  ['colaula_10',['colAula',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_prenotazioni.html#abc15f93f43f8169fe63228d53b644e46',1,'it::unisa::ids::controller::ControllerPrenotazioni']]],
+  ['colcapienza_11',['colCapienza',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_aule.html#aa8b34093193d4b5963d69a61d9f92b67',1,'it::unisa::ids::controller::ControllerAule']]],
+  ['colcodice_12',['colCodice',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_aule.html#a5361b3e747a4a2df84459a3cc80ec009',1,'it::unisa::ids::controller::ControllerAule']]],
+  ['colcognome_13',['colCognome',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#ae15bfb1319de79e01fb8c4d75318ea75',1,'it::unisa::ids::controller::ControllerDocenti']]],
+  ['coldata_14',['colData',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_prenotazioni.html#a6a59f859864527292115d96a70e812d6',1,'it::unisa::ids::controller::ControllerPrenotazioni']]],
+  ['coldocente_15',['colDocente',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_prenotazioni.html#ab7f7204f5e428a6059f716c8a055a73e',1,'it::unisa::ids::controller::ControllerPrenotazioni']]],
+  ['coledificio_16',['colEdificio',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_aule.html#ae514af0b39ea46a6e7801c36edae766a',1,'it::unisa::ids::controller::ControllerAule']]],
+  ['colemail_17',['colEmail',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#ad9b1c587fdf9ce8315fabe86f74dee15',1,'it::unisa::ids::controller::ControllerDocenti']]],
+  ['colfine_18',['colFine',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_prenotazioni.html#a907125f309194d63fa854181d66e4a62',1,'it::unisa::ids::controller::ControllerPrenotazioni']]],
+  ['colinizio_19',['colInizio',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_prenotazioni.html#adcfd1ca63982b16cf4caf02a18abbe7c',1,'it::unisa::ids::controller::ControllerPrenotazioni']]],
+  ['colnome_20',['colNome',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_aule.html#a52696f379deaf4bfa0997332af69d9a2',1,'it.unisa.ids.controller.ControllerAule.colNome'],['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#a1128f187552fc3ed8168701fc268378c',1,'it.unisa.ids.controller.ControllerDocenti.colNome']]],
+  ['colpiano_21',['colPiano',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_aule.html#a9019ee226afcdcbada2018a8914ec15b',1,'it::unisa::ids::controller::ControllerAule']]],
+  ['colricorrente_22',['colRicorrente',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_prenotazioni.html#a755856b24449283ae54c57793df31d40',1,'it::unisa::ids::controller::ControllerPrenotazioni']]],
+  ['coltipo_23',['colTipo',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_prenotazioni.html#a8253a71c41aaa86f18fe408459c5b378',1,'it::unisa::ids::controller::ControllerPrenotazioni']]]
 ];
