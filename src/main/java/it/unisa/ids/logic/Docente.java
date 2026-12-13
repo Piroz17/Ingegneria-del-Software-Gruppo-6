@@ -45,7 +45,7 @@ public class Docente implements Comparable<Docente>, Serializable {
         this.cognome = inizialeMaiuscola(cognome);
         String e = email.trim().toLowerCase(); // l'email si salva sempre in minuscolo
         if(isMailUnisa(e)) this.email = e;
-        else throw new EmailNonValidaException("Inserimento non andato a buon fine, email non nel formato @unisa.it");
+        else throw new EmailNonValidaException("Inserimento non andato a buon fine, la mail non ha un formato valido");
     }
 
     /**
@@ -106,7 +106,7 @@ public class Docente implements Comparable<Docente>, Serializable {
     public void setEmail(String email) throws EmailNonValidaException {
         String e = email.trim().toLowerCase(); // l'email si salva sempre in minuscolo
         if(isMailUnisa(e)) this.email = e;
-        else throw new EmailNonValidaException ("Cambio non andato a buon fine, la mail non termina con @unisa.it");
+        else throw new EmailNonValidaException ("Cambio non andato a buon fine, la mail non ha un formato valido.");
     }
 
     /**
