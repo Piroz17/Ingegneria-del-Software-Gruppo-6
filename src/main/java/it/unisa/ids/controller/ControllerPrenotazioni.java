@@ -434,15 +434,15 @@ public class ControllerPrenotazioni {
             mostraErrore("Selezione mancante", "Riga non selezionata", "Seleziona una prenotazione dalla tabella");
             return;
         }
-        
-        if(!(chiediConferma("Conferma eliminazione", "Eliminare la prenotazione selezionata?"))) {
-            return;
-        }
-        
+      
         boolean eliminaSerie = false;
         
         if(selezionata.isRicorrente()) {
             eliminaSerie = chiediConferma("Prenotazione ricorrente", "Eliminare anche le occorrenze future della serie?\nOK = tutta la serie futura, Cancel = solo questa");
+        }
+        
+        if(!(chiediConferma("Conferma eliminazione", "Eliminare la prenotazione selezionata?"))) {
+            return;
         }
         
         archivio.getElencoPrenotazioni().eliminaPrenotazione(selezionata.getCodice(), eliminaSerie);
