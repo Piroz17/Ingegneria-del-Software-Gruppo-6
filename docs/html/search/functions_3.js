@@ -4,7 +4,7 @@ var searchData=
   ['elencodocenti_1',['ElencoDocenti',['../classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_docenti.html#a10c6139163c5937298f3a435dac08a53',1,'it::unisa::ids::logic::ElencoDocenti']]],
   ['elencoprenotazioni_2',['ElencoPrenotazioni',['../classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_prenotazioni.html#a3b78b238e0bc314b5925f7463f313ebe',1,'it::unisa::ids::logic::ElencoPrenotazioni']]],
   ['eliminaaula_3',['eliminaAula',['../classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_aule.html#ab33fc913c39df4d19a2aec372f4326c7',1,'it::unisa::ids::logic::ElencoAule']]],
-  ['eliminadocente_4',['eliminaDocente',['../classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_docenti.html#af7ce68d675cf32fe86bc8c1b4466d260',1,'it::unisa::ids::logic::ElencoDocenti']]],
+  ['eliminadocente_4',['eliminaDocente',['../classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_docenti.html#a599d99f1a17104ce48cab6c6cb381115',1,'it::unisa::ids::logic::ElencoDocenti']]],
   ['eliminaprenotazione_5',['eliminaPrenotazione',['../classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_prenotazioni.html#ac8a63c1d98fe5f24c8278a6e8d210113',1,'it::unisa::ids::logic::ElencoPrenotazioni']]],
   ['eliminaprenotazioneselezionata_6',['eliminaPrenotazioneSelezionata',['../classit_1_1unisa_1_1ids_1_1controller_1_1_controller_prenotazioni.html#ae0fb8548d37e0e7be2e39e47fbff94de',1,'it::unisa::ids::controller::ControllerPrenotazioni']]],
   ['eliminaprenotazioniaula_7',['eliminaPrenotazioniAula',['../classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_prenotazioni.html#a52c0f990930c9d36d9716c4800ec8113',1,'it::unisa::ids::logic::ElencoPrenotazioni']]],

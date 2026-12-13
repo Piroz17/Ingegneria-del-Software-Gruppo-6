@@ -1,7 +1,9 @@
 var classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti =
 [
-    [ "ControllerDocenti", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#a4057fe63d8aa46ac1f11dd297fbec1d7", null ],
+    [ "ControllerDocenti", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#ae800104f6018ddef4ec068f1f2dd4716", null ],
     [ "cercaDocenti", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#a8bd286feebd31e9b33fd2bcf1ad15d4c", null ],
+    [ "inizializza", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#a6b1dabbfd4711b5e77a290e7281dd485", null ],
+    [ "mostraInTabella", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#a5a32f99b9fbf29c123dad52142e37f4b", null ],
     [ "mostraTuttiIDocenti", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#a4e54db7436c5994c62c6a5cd1034d169", null ],
     [ "pulisciCampi", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#aaa9b2ab882076c6256bb700c10357699", null ],
     [ "registraDocente", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#aadc362d61ad309865c05080c9da5596e", null ],
@@ -9,5 +11,15 @@ var classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti =
     [ "salvaModifiche", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#a292852b571b5d4114cd697dceb3be779", null ],
     [ "tornaAllaHome", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#a6ec51042ced5974c8000c09f97c6cf09", null ],
     [ "archivio", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#ad3718e41b74881594927a298ca665cdc", null ],
-    [ "memoria", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#a721aa87798ff4d4d8bf719d840ea95b9", null ]
+    [ "btnHome", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#aaab5a749ae2704ab0d34d13c105fd520", null ],
+    [ "colCognome", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#ae15bfb1319de79e01fb8c4d75318ea75", null ],
+    [ "colEmail", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#ad9b1c587fdf9ce8315fabe86f74dee15", null ],
+    [ "colNome", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#a1128f187552fc3ed8168701fc268378c", null ],
+    [ "memoria", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#a721aa87798ff4d4d8bf719d840ea95b9", null ],
+    [ "rootHome", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#ae93511bf040e5d136f7f62191f57398f", null ],
+    [ "tblDocenti", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#ab38e83e7838e7901c4eff65d1b548d9a", null ],
+    [ "txtCognome", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#adc4103c7a9b0b2a3f6cfda254b04dc3b", null ],
+    [ "txtEmail", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#abc4d47d74c6a8d36e10d8852354cce01", null ],
+    [ "txtNome", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#aa4ff4f0a3ec83caaf1385a66d94e644d", null ],
+    [ "txtRicerca", "classit_1_1unisa_1_1ids_1_1controller_1_1_controller_docenti.html#ac7fe6a426a04a7ea1131b347b70209da", null ]
 ];

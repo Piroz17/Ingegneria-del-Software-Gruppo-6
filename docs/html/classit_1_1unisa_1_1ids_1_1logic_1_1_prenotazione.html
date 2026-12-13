@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Sistema di Prenotazione Aule
+   <div id="projectname">Sistema di Prenotazione Aule<span id="projectnumber">&#160;1.0</span>
    </div>
   </td>
  </tr>
@@ -135,17 +135,22 @@ Membri pubblici</h2></td></tr>
 <tr class="memdesc:ac33287b90c3d8463a8b05980f936d681"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la data e l'ora di inizio della prenotazione.  <br /></td></tr>
 <tr class="memitem:a405e38706ce356f6c11a037da44819b8" id="r_a405e38706ce356f6c11a037da44819b8"><td class="memItemLeft">LocalDateTime&#160;</td><td class="memItemRight"><a class="el" href="#a405e38706ce356f6c11a037da44819b8">getFine</a> ()</td></tr>
 <tr class="memdesc:a405e38706ce356f6c11a037da44819b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la data e l'ora di fine della prenotazione.  <br /></td></tr>
+<tr class="memitem:a9067836de5ca90b7810c95985c04fd65" id="r_a9067836de5ca90b7810c95985c04fd65"><td class="memItemLeft">LocalDate&#160;</td><td class="memItemRight"><a class="el" href="#a9067836de5ca90b7810c95985c04fd65">getData</a> ()</td></tr>
+<tr class="memdesc:a9067836de5ca90b7810c95985c04fd65"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce solo la data della prenotazione.  <br /></td></tr>
+<tr class="memitem:a288f44125c62a737308634fd71142640" id="r_a288f44125c62a737308634fd71142640"><td class="memItemLeft">LocalTime&#160;</td><td class="memItemRight"><a class="el" href="#a288f44125c62a737308634fd71142640">getOraInizio</a> ()</td></tr>
+<tr class="memdesc:a288f44125c62a737308634fd71142640"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce solo l'ora di inizio della prenotazione.  <br /></td></tr>
+<tr class="memitem:aab0407a7b69c0f6ff513b5843a7f3d5f" id="r_aab0407a7b69c0f6ff513b5843a7f3d5f"><td class="memItemLeft">LocalTime&#160;</td><td class="memItemRight"><a class="el" href="#aab0407a7b69c0f6ff513b5843a7f3d5f">getOraFine</a> ()</td></tr>
+<tr class="memdesc:aab0407a7b69c0f6ff513b5843a7f3d5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce solo l'ora di fine della prenotazione.  <br /></td></tr>
 <tr class="memitem:af02bba5cba5c8dc2d862bf97d1a97c0a" id="r_af02bba5cba5c8dc2d862bf97d1a97c0a"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a>&#160;</td><td class="memItemRight"><a class="el" href="#af02bba5cba5c8dc2d862bf97d1a97c0a">getAula</a> ()</td></tr>
 <tr class="memdesc:af02bba5cba5c8dc2d862bf97d1a97c0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'aula assegnata alla prenotazione.  <br /></td></tr>
 <tr class="memitem:ac4e51a6eccf3ca6e2259bba26fd11548" id="r_ac4e51a6eccf3ca6e2259bba26fd11548"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#ac4e51a6eccf3ca6e2259bba26fd11548">getSerieId</a> ()</td></tr>
 <tr class="memdesc:ac4e51a6eccf3ca6e2259bba26fd11548"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'identificativo della serie ricorrente.  <br /></td></tr>
 <tr class="memitem:a21af5859cc2e61cca6281b106d51b013" id="r_a21af5859cc2e61cca6281b106d51b013"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a21af5859cc2e61cca6281b106d51b013">getCodice</a> ()</td></tr>
 <tr class="memdesc:a21af5859cc2e61cca6281b106d51b013"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il codice univoco della prenotazione.  <br /></td></tr>
-<tr class="memitem:a996a37c72c0457c42553a5f99d6fee23" id="r_a996a37c72c0457c42553a5f99d6fee23"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a996a37c72c0457c42553a5f99d6fee23">setInizio</a> (LocalDateTime inizio)</td></tr>
-<tr class="memitem:ab255d4d7eb1a676d5991d15b34ecea81" id="r_ab255d4d7eb1a676d5991d15b34ecea81"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab255d4d7eb1a676d5991d15b34ecea81">setFine</a> (LocalDateTime fine)</td></tr>
-<tr class="memitem:a196989e7a1d5cc49c869a54f6186659a" id="r_a196989e7a1d5cc49c869a54f6186659a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a196989e7a1d5cc49c869a54f6186659a">setSerieId</a> (String serieId)</td></tr>
 <tr class="memitem:a9794d3e87c27c2ca98e3e7822cae0eda" id="r_a9794d3e87c27c2ca98e3e7822cae0eda"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a9794d3e87c27c2ca98e3e7822cae0eda">isRicorrente</a> ()</td></tr>
 <tr class="memdesc:a9794d3e87c27c2ca98e3e7822cae0eda"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se la prenotazione fa parte di una serie ricorrente.  <br /></td></tr>
+<tr class="memitem:a7cc364d27fa0b679769646fafc52fff8" id="r_a7cc364d27fa0b679769646fafc52fff8"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a7cc364d27fa0b679769646fafc52fff8">siSovrapponeOrario</a> (LocalDateTime inizio, LocalDateTime fine)</td></tr>
+<tr class="memdesc:a7cc364d27fa0b679769646fafc52fff8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se la fascia oraria di questa prenotazione si sovrappone a una fascia data.  <br /></td></tr>
 <tr class="memitem:a4b60afe9ef323d7385450ccf129537a7" id="r_a4b60afe9ef323d7385450ccf129537a7"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a4b60afe9ef323d7385450ccf129537a7">siSovrappone</a> (<a class="el" href="#a3f5523e6cdd063b0d94e86e98a8fbfec">Prenotazione</a> p)</td></tr>
 <tr class="memdesc:a4b60afe9ef323d7385450ccf129537a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se questa prenotazione è in conflitto con un'altra.  <br /></td></tr>
 <tr class="memitem:a8e305946438e2730efa524b1d5a89e3f" id="r_a8e305946438e2730efa524b1d5a89e3f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a8e305946438e2730efa524b1d5a89e3f">hashCode</a> ()</td></tr>
@@ -309,6 +314,26 @@ Attributi privati</h2></td></tr>
 
 </div>
 </div>
+<a id="a9067836de5ca90b7810c95985c04fd65" name="a9067836de5ca90b7810c95985c04fd65"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9067836de5ca90b7810c95985c04fd65">&#9670;&#160;</a></span>getData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">LocalDate it.unisa.ids.logic.Prenotazione.getData </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce solo la data della prenotazione. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Il giorno di inizio come LocalDate. </dd></dl>
+
+</div>
+</div>
 <a id="a405e38706ce356f6c11a037da44819b8" name="a405e38706ce356f6c11a037da44819b8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a405e38706ce356f6c11a037da44819b8">&#9670;&#160;</a></span>getFine()</h2>
 
@@ -366,6 +391,46 @@ Attributi privati</h2></td></tr>
 
 <p>Restituisce il nome dell'attività prenotata. </p>
 <dl class="section return"><dt>Restituisce</dt><dd>Il nome dell'attività. </dd></dl>
+
+</div>
+</div>
+<a id="aab0407a7b69c0f6ff513b5843a7f3d5f" name="aab0407a7b69c0f6ff513b5843a7f3d5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab0407a7b69c0f6ff513b5843a7f3d5f">&#9670;&#160;</a></span>getOraFine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">LocalTime it.unisa.ids.logic.Prenotazione.getOraFine </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce solo l'ora di fine della prenotazione. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>L'ora di fine come LocalTime. </dd></dl>
+
+</div>
+</div>
+<a id="a288f44125c62a737308634fd71142640" name="a288f44125c62a737308634fd71142640"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a288f44125c62a737308634fd71142640">&#9670;&#160;</a></span>getOraInizio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">LocalTime it.unisa.ids.logic.Prenotazione.getOraInizio </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce solo l'ora di inizio della prenotazione. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>L'ora di inizio come LocalTime. </dd></dl>
 
 </div>
 </div>
@@ -469,57 +534,6 @@ Attributi privati</h2></td></tr>
 
 </div>
 </div>
-<a id="ab255d4d7eb1a676d5991d15b34ecea81" name="ab255d4d7eb1a676d5991d15b34ecea81"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab255d4d7eb1a676d5991d15b34ecea81">&#9670;&#160;</a></span>setFine()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void it.unisa.ids.logic.Prenotazione.setFine </td>
-          <td>(</td>
-          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>fine</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a996a37c72c0457c42553a5f99d6fee23" name="a996a37c72c0457c42553a5f99d6fee23"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a996a37c72c0457c42553a5f99d6fee23">&#9670;&#160;</a></span>setInizio()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void it.unisa.ids.logic.Prenotazione.setInizio </td>
-          <td>(</td>
-          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>inizio</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a196989e7a1d5cc49c869a54f6186659a" name="a196989e7a1d5cc49c869a54f6186659a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a196989e7a1d5cc49c869a54f6186659a">&#9670;&#160;</a></span>setSerieId()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void it.unisa.ids.logic.Prenotazione.setSerieId </td>
-          <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>serieId</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a4b60afe9ef323d7385450ccf129537a7" name="a4b60afe9ef323d7385450ccf129537a7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4b60afe9ef323d7385450ccf129537a7">&#9670;&#160;</a></span>siSovrappone()</h2>
 
@@ -548,6 +562,40 @@ Attributi privati</h2></td></tr>
 <dl class="section post"><dt>Postcondizione</dt><dd>restituisce true se e solo se le fasce si sovrappongono (ciascuna inizia prima che l'altra finisca) </dd>
 <dd>
 e hanno la stessa aula o responsabile. </dd></dl>
+
+</div>
+</div>
+<a id="a7cc364d27fa0b679769646fafc52fff8" name="a7cc364d27fa0b679769646fafc52fff8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7cc364d27fa0b679769646fafc52fff8">&#9670;&#160;</a></span>siSovrapponeOrario()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boolean it.unisa.ids.logic.Prenotazione.siSovrapponeOrario </td>
+          <td>(</td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>inizio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>fine</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verifica se la fascia oraria di questa prenotazione si sovrappone a una fascia data. </p>
+<p>Le due fasce si sovrappongono, anche solo in parte, se ciascuna inizia prima che l'altra finisca. Due fasce consecutive non si sovrappongono. È il controllo comune usato da <a class="el" href="#a4b60afe9ef323d7385450ccf129537a7" title="siSovrappone">siSovrappone</a> e da <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_elenco_prenotazioni.html#a1663fbc40583e4ed07be0f714c8496e0" title="ElencoPrenotazioni.isAulaOccupata">ElencoPrenotazioni.isAulaOccupata</a>.</p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">inizio</td><td>Data e ora di inizio della fascia da confrontare. </td></tr>
+    <tr><td class="paramname">fine</td><td>Data e ora di fine della fascia da confrontare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>true se le due fasce si sovrappongono, false altrimenti.</dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>inizio != null, fine != null, inizio è prima di fine. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>restituisce true se e solo se this.inizio è prima di fine e this.fine è dopo inizio. </dd></dl>
 
 </div>
 </div>

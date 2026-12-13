@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Sistema di Prenotazione Aule
+   <div id="projectname">Sistema di Prenotazione Aule<span id="projectnumber">&#160;1.0</span>
    </div>
   </td>
  </tr>
@@ -114,7 +114,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_app_8java.htm
 
 <p>Contiene la classe principale che avvia l'applicazione.  
 <a href="#details">Continua...</a></p>
-<div class="textblock"><code>import javafx.application.Application;</code><br />
+<div class="textblock"><code>import it.unisa.ids.controller.ControllerPrincipale;</code><br />
+<code>import it.unisa.ids.logic.Memoria;</code><br />
+<code>import it.unisa.ids.logic.MemoriaFile;</code><br />
+<code>import javafx.application.Application;</code><br />
+<code>import javafx.fxml.FXMLLoader;</code><br />
+<code>import javafx.scene.Parent;</code><br />
+<code>import javafx.scene.Scene;</code><br />
 <code>import javafx.stage.Stage;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>

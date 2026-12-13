@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Sistema di Prenotazione Aule
+   <div id="projectname">Sistema di Prenotazione Aule<span id="projectnumber">&#160;1.0</span>
    </div>
   </td>
  </tr>
@@ -115,7 +115,23 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_controller_au
 <p>Definizione della classe ControllerAule per la gestione della schermata delle aule.  
 <a href="#details">Continua...</a></p>
 <div class="textblock"><code>import it.unisa.ids.logic.Archivio;</code><br />
+<code>import it.unisa.ids.logic.Aula;</code><br />
 <code>import it.unisa.ids.logic.Memoria;</code><br />
+<code>import java.io.IOException;</code><br />
+<code>import java.time.LocalDateTime;</code><br />
+<code>import java.time.LocalTime;</code><br />
+<code>import java.util.List;</code><br />
+<code>import javafx.collections.FXCollections;</code><br />
+<code>import javafx.fxml.FXML;</code><br />
+<code>import javafx.fxml.FXMLLoader;</code><br />
+<code>import javafx.scene.Parent;</code><br />
+<code>import javafx.scene.control.Button;</code><br />
+<code>import javafx.scene.control.DatePicker;</code><br />
+<code>import javafx.scene.control.TableColumn;</code><br />
+<code>import javafx.scene.control.TableView;</code><br />
+<code>import javafx.scene.control.TextField;</code><br />
+<code>import javafx.scene.control.cell.PropertyValueFactory;</code><br />
+<code>import javafx.stage.Stage;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>

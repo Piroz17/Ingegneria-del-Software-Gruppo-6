@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Sistema di Prenotazione Aule
+   <div id="projectname">Sistema di Prenotazione Aule<span id="projectnumber">&#160;1.0</span>
    </div>
   </td>
  </tr>
@@ -117,8 +117,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
-<tr class="memitem:a9d1b9c8a97e9457a9d81c293c34d9001" id="r_a9d1b9c8a97e9457a9d81c293c34d9001"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9d1b9c8a97e9457a9d81c293c34d9001">ControllerAule</a> (<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html">Archivio</a> archivio, <a class="el" href="interfaceit_1_1unisa_1_1ids_1_1logic_1_1_memoria.html">Memoria</a> memoria)</td></tr>
-<tr class="memdesc:a9d1b9c8a97e9457a9d81c293c34d9001"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce il controller delle aule.  <br /></td></tr>
+<tr class="memitem:a77dc5cc4d4dc0b467072cb711cebb913" id="r_a77dc5cc4d4dc0b467072cb711cebb913"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a77dc5cc4d4dc0b467072cb711cebb913">ControllerAule</a> (<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html">Archivio</a> archivio, <a class="el" href="interfaceit_1_1unisa_1_1ids_1_1logic_1_1_memoria.html">Memoria</a> memoria, Parent rootHome)</td></tr>
+<tr class="memdesc:a77dc5cc4d4dc0b467072cb711cebb913"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce il controller delle aule.  <br /></td></tr>
+<tr class="memitem:a41ead7d89c928f00196e49552a048966" id="r_a41ead7d89c928f00196e49552a048966"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a41ead7d89c928f00196e49552a048966">inizializza</a> ()</td></tr>
+<tr class="memdesc:a41ead7d89c928f00196e49552a048966"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepara la schermata dopo il caricamento del file FXML.  <br /></td></tr>
 <tr class="memitem:a9eac6b118b83ec6eb5f7a51258c22767" id="r_a9eac6b118b83ec6eb5f7a51258c22767"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9eac6b118b83ec6eb5f7a51258c22767">registraAula</a> ()</td></tr>
 <tr class="memdesc:a9eac6b118b83ec6eb5f7a51258c22767"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra una nuova aula con i dati inseriti nei campi (RF6).  <br /></td></tr>
 <tr class="memitem:a9fe3ba0c8d31b87d12bd945f2ea717fe" id="r_a9fe3ba0c8d31b87d12bd945f2ea717fe"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9fe3ba0c8d31b87d12bd945f2ea717fe">salvaModifiche</a> ()</td></tr>
@@ -136,7 +138,14 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:af74ec2cf944e37d4e4ede51b174baa67" id="r_af74ec2cf944e37d4e4ede51b174baa67"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af74ec2cf944e37d4e4ede51b174baa67">pulisciCampi</a> ()</td></tr>
 <tr class="memdesc:af74ec2cf944e37d4e4ede51b174baa67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Svuota i campi del riquadro "Dettagli Aula".  <br /></td></tr>
 <tr class="memitem:a41b34f43089d741e94e0a63a0ab33e57" id="r_a41b34f43089d741e94e0a63a0ab33e57"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a41b34f43089d741e94e0a63a0ab33e57">tornaAllaHome</a> ()</td></tr>
-<tr class="memdesc:a41b34f43089d741e94e0a63a0ab33e57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chiude la schermata delle aule e torna alla schermata principale.  <br /></td></tr>
+<tr class="memdesc:a41b34f43089d741e94e0a63a0ab33e57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Torna alla schermata principale.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Membri privati</h2></td></tr>
+<tr class="memitem:af5077bcba9c1e99b65d2eb804d217d50" id="r_af5077bcba9c1e99b65d2eb804d217d50"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af5077bcba9c1e99b65d2eb804d217d50">mostraInTabella</a> (List&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a> &gt; aule)</td></tr>
+<tr class="memdesc:af5077bcba9c1e99b65d2eb804d217d50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mostra nella tabella la lista di aule indicata.  <br /></td></tr>
+<tr class="memitem:a558e45ef719c1d3e367c8c36bef27924" id="r_a558e45ef719c1d3e367c8c36bef27924"><td class="memItemLeft">Integer&#160;</td><td class="memItemRight"><a class="el" href="#a558e45ef719c1d3e367c8c36bef27924">leggiIntero</a> (TextField campo)</td></tr>
+<tr class="memdesc:a558e45ef719c1d3e367c8c36bef27924"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converte il testo di un campo in un numero intero.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Attributi privati</h2></td></tr>
@@ -144,13 +153,55 @@ Attributi privati</h2></td></tr>
 <tr class="memdesc:af43916b059def9af568a724ab83f4c57"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html" title="Punto di accesso unico ai dati del sistema: docenti, aule e prenotazioni.">Archivio</a> centrale contenente docenti, aule e prenotazioni.  <br /></td></tr>
 <tr class="memitem:aaf9c20edd57ab35ef375f03a6c2b4db8" id="r_aaf9c20edd57ab35ef375f03a6c2b4db8"><td class="memItemLeft"><a class="el" href="interfaceit_1_1unisa_1_1ids_1_1logic_1_1_memoria.html">Memoria</a>&#160;</td><td class="memItemRight"><a class="el" href="#aaf9c20edd57ab35ef375f03a6c2b4db8">memoria</a></td></tr>
 <tr class="memdesc:aaf9c20edd57ab35ef375f03a6c2b4db8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gestore della persistenza per il salvataggio dell'archivio.  <br /></td></tr>
+<tr class="memitem:a0f14f8b45a19ab5c51db5699b25bc9a7" id="r_a0f14f8b45a19ab5c51db5699b25bc9a7"><td class="memItemLeft">Parent&#160;</td><td class="memItemRight"><a class="el" href="#a0f14f8b45a19ab5c51db5699b25bc9a7">rootHome</a></td></tr>
+<tr class="memdesc:a0f14f8b45a19ab5c51db5699b25bc9a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Radice della schermata principale, da rimettere nella finestra quando si preme Home.  <br /></td></tr>
+<tr class="memitem:a3c63312a99abd9597d4490b3660a04ca" id="r_a3c63312a99abd9597d4490b3660a04ca"><td class="memItemLeft">Button&#160;</td><td class="memItemRight"><a class="el" href="#a3c63312a99abd9597d4490b3660a04ca">btnHome</a></td></tr>
+<tr class="memdesc:a3c63312a99abd9597d4490b3660a04ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pulsante per tornare alla schermata principale.  <br /></td></tr>
+<tr class="memitem:ac2c5bb9ec968f4479c80494f418b0351" id="r_ac2c5bb9ec968f4479c80494f418b0351"><td class="memItemLeft">TextField&#160;</td><td class="memItemRight"><a class="el" href="#ac2c5bb9ec968f4479c80494f418b0351">txtFiltroCodice</a></td></tr>
+<tr class="memdesc:ac2c5bb9ec968f4479c80494f418b0351"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filtro per codice (RF9.1).  <br /></td></tr>
+<tr class="memitem:ab94f71848964208a743c8c8a6e246c3b" id="r_ab94f71848964208a743c8c8a6e246c3b"><td class="memItemLeft">TextField&#160;</td><td class="memItemRight"><a class="el" href="#ab94f71848964208a743c8c8a6e246c3b">txtFiltroNome</a></td></tr>
+<tr class="memdesc:ab94f71848964208a743c8c8a6e246c3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filtro per nome (RF9.1).  <br /></td></tr>
+<tr class="memitem:a2584b4d6e9d7bdfa94da31530080c4b8" id="r_a2584b4d6e9d7bdfa94da31530080c4b8"><td class="memItemLeft">TextField&#160;</td><td class="memItemRight"><a class="el" href="#a2584b4d6e9d7bdfa94da31530080c4b8">txtFiltroEdificio</a></td></tr>
+<tr class="memdesc:a2584b4d6e9d7bdfa94da31530080c4b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filtro per edificio (RF9.1).  <br /></td></tr>
+<tr class="memitem:ad2d20139e722d50058eb4f4485d31f5e" id="r_ad2d20139e722d50058eb4f4485d31f5e"><td class="memItemLeft">TextField&#160;</td><td class="memItemRight"><a class="el" href="#ad2d20139e722d50058eb4f4485d31f5e">txtFiltroCapienza</a></td></tr>
+<tr class="memdesc:ad2d20139e722d50058eb4f4485d31f5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filtro per capienza minima (RF9.1).  <br /></td></tr>
+<tr class="memitem:a5169dea3cb250de6ee983481d6c83db9" id="r_a5169dea3cb250de6ee983481d6c83db9"><td class="memItemLeft">DatePicker&#160;</td><td class="memItemRight"><a class="el" href="#a5169dea3cb250de6ee983481d6c83db9">dpData</a></td></tr>
+<tr class="memdesc:a5169dea3cb250de6ee983481d6c83db9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Data della ricerca delle aule disponibili (RF13).  <br /></td></tr>
+<tr class="memitem:a68cee14f30ea06d65c25520fbdeea35e" id="r_a68cee14f30ea06d65c25520fbdeea35e"><td class="memItemLeft">TextField&#160;</td><td class="memItemRight"><a class="el" href="#a68cee14f30ea06d65c25520fbdeea35e">txtOraInizio</a></td></tr>
+<tr class="memdesc:a68cee14f30ea06d65c25520fbdeea35e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ora di inizio della fascia oraria, nel formato HH:mm.  <br /></td></tr>
+<tr class="memitem:a94fa48e90e0acdd34032999aff5b3ccf" id="r_a94fa48e90e0acdd34032999aff5b3ccf"><td class="memItemLeft">TextField&#160;</td><td class="memItemRight"><a class="el" href="#a94fa48e90e0acdd34032999aff5b3ccf">txtOraFine</a></td></tr>
+<tr class="memdesc:a94fa48e90e0acdd34032999aff5b3ccf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ora di fine della fascia oraria, nel formato HH:mm.  <br /></td></tr>
+<tr class="memitem:ab4257f26407af1d667dc629777339e4c" id="r_ab4257f26407af1d667dc629777339e4c"><td class="memItemLeft">TextField&#160;</td><td class="memItemRight"><a class="el" href="#ab4257f26407af1d667dc629777339e4c">txtCapienzaMinima</a></td></tr>
+<tr class="memdesc:ab4257f26407af1d667dc629777339e4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capienza minima delle aule disponibili (RF13.2).  <br /></td></tr>
+<tr class="memitem:a05dcee8fc2f68d2770e0316a5c6998a1" id="r_a05dcee8fc2f68d2770e0316a5c6998a1"><td class="memItemLeft">TableView&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a05dcee8fc2f68d2770e0316a5c6998a1">tblAule</a></td></tr>
+<tr class="memdesc:a05dcee8fc2f68d2770e0316a5c6998a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tabella delle aule.  <br /></td></tr>
+<tr class="memitem:a5361b3e747a4a2df84459a3cc80ec009" id="r_a5361b3e747a4a2df84459a3cc80ec009"><td class="memItemLeft">TableColumn&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a>, String &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a5361b3e747a4a2df84459a3cc80ec009">colCodice</a></td></tr>
+<tr class="memdesc:a5361b3e747a4a2df84459a3cc80ec009"><td class="mdescLeft">&#160;</td><td class="mdescRight">Colonna del codice.  <br /></td></tr>
+<tr class="memitem:a52696f379deaf4bfa0997332af69d9a2" id="r_a52696f379deaf4bfa0997332af69d9a2"><td class="memItemLeft">TableColumn&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a>, String &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a52696f379deaf4bfa0997332af69d9a2">colNome</a></td></tr>
+<tr class="memdesc:a52696f379deaf4bfa0997332af69d9a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Colonna del nome.  <br /></td></tr>
+<tr class="memitem:ae514af0b39ea46a6e7801c36edae766a" id="r_ae514af0b39ea46a6e7801c36edae766a"><td class="memItemLeft">TableColumn&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a>, String &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae514af0b39ea46a6e7801c36edae766a">colEdificio</a></td></tr>
+<tr class="memdesc:ae514af0b39ea46a6e7801c36edae766a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Colonna dell'edificio.  <br /></td></tr>
+<tr class="memitem:a9019ee226afcdcbada2018a8914ec15b" id="r_a9019ee226afcdcbada2018a8914ec15b"><td class="memItemLeft">TableColumn&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a>, Integer &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9019ee226afcdcbada2018a8914ec15b">colPiano</a></td></tr>
+<tr class="memdesc:a9019ee226afcdcbada2018a8914ec15b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Colonna del piano.  <br /></td></tr>
+<tr class="memitem:aa8b34093193d4b5963d69a61d9f92b67" id="r_aa8b34093193d4b5963d69a61d9f92b67"><td class="memItemLeft">TableColumn&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a>, Integer &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa8b34093193d4b5963d69a61d9f92b67">colCapienza</a></td></tr>
+<tr class="memdesc:aa8b34093193d4b5963d69a61d9f92b67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Colonna della capienza.  <br /></td></tr>
+<tr class="memitem:ab748b825de3ec41432c3667fd0a1fb23" id="r_ab748b825de3ec41432c3667fd0a1fb23"><td class="memItemLeft">TextField&#160;</td><td class="memItemRight"><a class="el" href="#ab748b825de3ec41432c3667fd0a1fb23">txtCodice</a></td></tr>
+<tr class="memdesc:ab748b825de3ec41432c3667fd0a1fb23"><td class="mdescLeft">&#160;</td><td class="mdescRight">Campo del codice nel riquadro "Dettagli Aula".  <br /></td></tr>
+<tr class="memitem:a60aea87b1aaeea998bfe6b89af6e82de" id="r_a60aea87b1aaeea998bfe6b89af6e82de"><td class="memItemLeft">TextField&#160;</td><td class="memItemRight"><a class="el" href="#a60aea87b1aaeea998bfe6b89af6e82de">txtNome</a></td></tr>
+<tr class="memdesc:a60aea87b1aaeea998bfe6b89af6e82de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Campo del nome nel riquadro "Dettagli Aula".  <br /></td></tr>
+<tr class="memitem:a33bd58a5d86c39c848767de1253dc6f5" id="r_a33bd58a5d86c39c848767de1253dc6f5"><td class="memItemLeft">TextField&#160;</td><td class="memItemRight"><a class="el" href="#a33bd58a5d86c39c848767de1253dc6f5">txtEdificio</a></td></tr>
+<tr class="memdesc:a33bd58a5d86c39c848767de1253dc6f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Campo dell'edificio nel riquadro "Dettagli Aula".  <br /></td></tr>
+<tr class="memitem:a866019e89fa4ca82da769bd3c4b0b7c3" id="r_a866019e89fa4ca82da769bd3c4b0b7c3"><td class="memItemLeft">TextField&#160;</td><td class="memItemRight"><a class="el" href="#a866019e89fa4ca82da769bd3c4b0b7c3">txtPiano</a></td></tr>
+<tr class="memdesc:a866019e89fa4ca82da769bd3c4b0b7c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Campo del piano nel riquadro "Dettagli Aula".  <br /></td></tr>
+<tr class="memitem:aad34cd8eb18fa780c52f7751bb10b502" id="r_aad34cd8eb18fa780c52f7751bb10b502"><td class="memItemLeft">TextField&#160;</td><td class="memItemRight"><a class="el" href="#aad34cd8eb18fa780c52f7751bb10b502">txtCapienza</a></td></tr>
+<tr class="memdesc:aad34cd8eb18fa780c52f7751bb10b502"><td class="mdescLeft">&#160;</td><td class="mdescRight">Campo della capienza nel riquadro "Dettagli Aula".  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Controller della schermata di gestione delle aule. </p>
 <p>Riceve le azioni dell'amministratore dalla SchermataAule e le traduce in chiamate all'<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html" title="Punto di accesso unico ai dati del sistema: docenti, aule e prenotazioni.">Archivio</a>: registrazione, modifica, rimozione e ricerca delle aule e delle aule disponibili. Dopo ogni operazione confermata salva l'archivio tramite <a class="el" href="interfaceit_1_1unisa_1_1ids_1_1logic_1_1_memoria.html" title="Interfaccia per il salvataggio e il caricamento persistente dell&#39;archivio.">Memoria</a> (RF15.1). Gli errori sono mostrati con finestre di dialogo. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
-<a id="a9d1b9c8a97e9457a9d81c293c34d9001" name="a9d1b9c8a97e9457a9d81c293c34d9001"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9d1b9c8a97e9457a9d81c293c34d9001">&#9670;&#160;</a></span>ControllerAule()</h2>
+<a id="a77dc5cc4d4dc0b467072cb711cebb913" name="a77dc5cc4d4dc0b467072cb711cebb913"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77dc5cc4d4dc0b467072cb711cebb913">&#9670;&#160;</a></span>ControllerAule()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -163,7 +214,12 @@ Attributi privati</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="interfaceit_1_1unisa_1_1ids_1_1logic_1_1_memoria.html">Memoria</a></td>          <td class="paramname"><span class="paramname"><em>memoria</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="interfaceit_1_1unisa_1_1ids_1_1logic_1_1_memoria.html">Memoria</a></td>          <td class="paramname"><span class="paramname"><em>memoria</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Parent</td>          <td class="paramname"><span class="paramname"><em>rootHome</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -174,6 +230,7 @@ Attributi privati</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">archivio</td><td>L'archivio condiviso da tutte le schermate. </td></tr>
     <tr><td class="paramname">memoria</td><td>L'istanza di <a class="el" href="interfaceit_1_1unisa_1_1ids_1_1logic_1_1_memoria.html" title="Interfaccia per il salvataggio e il caricamento persistente dell&#39;archivio.">Memoria</a> da usare per salvare l'archivio. </td></tr>
+    <tr><td class="paramname">rootHome</td><td>Radice della schermata principale. </td></tr>
   </table>
   </dd>
 </dl>
@@ -218,6 +275,94 @@ Attributi privati</h2></td></tr>
 
 <p>Cerca le aule libere nella data e fascia oraria indicate (RF13). </p>
 <p>Usa <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html#a0b2993657ba83be638b5e7e2b9639a17" title="Restituisce le aule libere in una fascia oraria (RF13.1).">Archivio.getAuleDisponibili()</a> e mostra i risultati nella tabella. </p>
+
+</div>
+</div>
+<a id="a41ead7d89c928f00196e49552a048966" name="a41ead7d89c928f00196e49552a048966"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41ead7d89c928f00196e49552a048966">&#9670;&#160;</a></span>inizializza()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.ids.controller.ControllerAule.inizializza </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Prepara la schermata dopo il caricamento del file FXML. </p>
+<p>Collega le colonne della tabella ai dati dell'aula, mostra tutte le aule e, quando l'amministratore seleziona una riga, ne copia i dati nei campi.</p>
+<dl class="section pre"><dt>Precondizione</dt><dd>il file FXML è stato caricato (i campi FXML non sono null) </dd></dl>
+
+</div>
+</div>
+<a id="a558e45ef719c1d3e367c8c36bef27924" name="a558e45ef719c1d3e367c8c36bef27924"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a558e45ef719c1d3e367c8c36bef27924">&#9670;&#160;</a></span>leggiIntero()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Integer it.unisa.ids.controller.ControllerAule.leggiIntero </td>
+          <td>(</td>
+          <td class="paramtype">TextField</td>          <td class="paramname"><span class="paramname"><em>campo</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Converte il testo di un campo in un numero intero. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">campo</td><td>Il campo di testo da leggere. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Il numero letto, oppure null se il testo non è un numero intero. </dd></dl>
+
+</div>
+</div>
+<a id="af5077bcba9c1e99b65d2eb804d217d50" name="af5077bcba9c1e99b65d2eb804d217d50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5077bcba9c1e99b65d2eb804d217d50">&#9670;&#160;</a></span>mostraInTabella()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.ids.controller.ControllerAule.mostraInTabella </td>
+          <td>(</td>
+          <td class="paramtype">List&lt; <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>aule</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Mostra nella tabella la lista di aule indicata. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">aule</td><td>Le aule da mostrare. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -353,7 +498,7 @@ Attributi privati</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Chiude la schermata delle aule e torna alla schermata principale. </p>
+<p>Torna alla schermata principale. </p>
 
 </div>
 </div>
@@ -382,6 +527,174 @@ Attributi privati</h2></td></tr>
 
 </div>
 </div>
+<a id="a3c63312a99abd9597d4490b3660a04ca" name="a3c63312a99abd9597d4490b3660a04ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c63312a99abd9597d4490b3660a04ca">&#9670;&#160;</a></span>btnHome</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Button it.unisa.ids.controller.ControllerAule.btnHome</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pulsante per tornare alla schermata principale. </p>
+
+</div>
+</div>
+<a id="aa8b34093193d4b5963d69a61d9f92b67" name="aa8b34093193d4b5963d69a61d9f92b67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8b34093193d4b5963d69a61d9f92b67">&#9670;&#160;</a></span>colCapienza</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TableColumn&lt;<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a>, Integer&gt; it.unisa.ids.controller.ControllerAule.colCapienza</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Colonna della capienza. </p>
+
+</div>
+</div>
+<a id="a5361b3e747a4a2df84459a3cc80ec009" name="a5361b3e747a4a2df84459a3cc80ec009"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5361b3e747a4a2df84459a3cc80ec009">&#9670;&#160;</a></span>colCodice</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TableColumn&lt;<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a>, String&gt; it.unisa.ids.controller.ControllerAule.colCodice</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Colonna del codice. </p>
+
+</div>
+</div>
+<a id="ae514af0b39ea46a6e7801c36edae766a" name="ae514af0b39ea46a6e7801c36edae766a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae514af0b39ea46a6e7801c36edae766a">&#9670;&#160;</a></span>colEdificio</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TableColumn&lt;<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a>, String&gt; it.unisa.ids.controller.ControllerAule.colEdificio</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Colonna dell'edificio. </p>
+
+</div>
+</div>
+<a id="a52696f379deaf4bfa0997332af69d9a2" name="a52696f379deaf4bfa0997332af69d9a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52696f379deaf4bfa0997332af69d9a2">&#9670;&#160;</a></span>colNome</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TableColumn&lt;<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a>, String&gt; it.unisa.ids.controller.ControllerAule.colNome</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Colonna del nome. </p>
+
+</div>
+</div>
+<a id="a9019ee226afcdcbada2018a8914ec15b" name="a9019ee226afcdcbada2018a8914ec15b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9019ee226afcdcbada2018a8914ec15b">&#9670;&#160;</a></span>colPiano</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TableColumn&lt;<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a>, Integer&gt; it.unisa.ids.controller.ControllerAule.colPiano</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Colonna del piano. </p>
+
+</div>
+</div>
+<a id="a5169dea3cb250de6ee983481d6c83db9" name="a5169dea3cb250de6ee983481d6c83db9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5169dea3cb250de6ee983481d6c83db9">&#9670;&#160;</a></span>dpData</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">DatePicker it.unisa.ids.controller.ControllerAule.dpData</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Data della ricerca delle aule disponibili (RF13). </p>
+
+</div>
+</div>
 <a id="aaf9c20edd57ab35ef375f03a6c2b4db8" name="aaf9c20edd57ab35ef375f03a6c2b4db8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaf9c20edd57ab35ef375f03a6c2b4db8">&#9670;&#160;</a></span>memoria</h2>
 
@@ -403,6 +716,342 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Gestore della persistenza per il salvataggio dell'archivio. </p>
+
+</div>
+</div>
+<a id="a0f14f8b45a19ab5c51db5699b25bc9a7" name="a0f14f8b45a19ab5c51db5699b25bc9a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f14f8b45a19ab5c51db5699b25bc9a7">&#9670;&#160;</a></span>rootHome</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Parent it.unisa.ids.controller.ControllerAule.rootHome</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Radice della schermata principale, da rimettere nella finestra quando si preme Home. </p>
+
+</div>
+</div>
+<a id="a05dcee8fc2f68d2770e0316a5c6998a1" name="a05dcee8fc2f68d2770e0316a5c6998a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05dcee8fc2f68d2770e0316a5c6998a1">&#9670;&#160;</a></span>tblAule</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TableView&lt;<a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a>&gt; it.unisa.ids.controller.ControllerAule.tblAule</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tabella delle aule. </p>
+
+</div>
+</div>
+<a id="aad34cd8eb18fa780c52f7751bb10b502" name="aad34cd8eb18fa780c52f7751bb10b502"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad34cd8eb18fa780c52f7751bb10b502">&#9670;&#160;</a></span>txtCapienza</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TextField it.unisa.ids.controller.ControllerAule.txtCapienza</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Campo della capienza nel riquadro "Dettagli Aula". </p>
+
+</div>
+</div>
+<a id="ab4257f26407af1d667dc629777339e4c" name="ab4257f26407af1d667dc629777339e4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4257f26407af1d667dc629777339e4c">&#9670;&#160;</a></span>txtCapienzaMinima</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TextField it.unisa.ids.controller.ControllerAule.txtCapienzaMinima</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Capienza minima delle aule disponibili (RF13.2). </p>
+
+</div>
+</div>
+<a id="ab748b825de3ec41432c3667fd0a1fb23" name="ab748b825de3ec41432c3667fd0a1fb23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab748b825de3ec41432c3667fd0a1fb23">&#9670;&#160;</a></span>txtCodice</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TextField it.unisa.ids.controller.ControllerAule.txtCodice</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Campo del codice nel riquadro "Dettagli Aula". </p>
+
+</div>
+</div>
+<a id="a33bd58a5d86c39c848767de1253dc6f5" name="a33bd58a5d86c39c848767de1253dc6f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33bd58a5d86c39c848767de1253dc6f5">&#9670;&#160;</a></span>txtEdificio</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TextField it.unisa.ids.controller.ControllerAule.txtEdificio</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Campo dell'edificio nel riquadro "Dettagli Aula". </p>
+
+</div>
+</div>
+<a id="ad2d20139e722d50058eb4f4485d31f5e" name="ad2d20139e722d50058eb4f4485d31f5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2d20139e722d50058eb4f4485d31f5e">&#9670;&#160;</a></span>txtFiltroCapienza</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TextField it.unisa.ids.controller.ControllerAule.txtFiltroCapienza</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Filtro per capienza minima (RF9.1). </p>
+
+</div>
+</div>
+<a id="ac2c5bb9ec968f4479c80494f418b0351" name="ac2c5bb9ec968f4479c80494f418b0351"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2c5bb9ec968f4479c80494f418b0351">&#9670;&#160;</a></span>txtFiltroCodice</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TextField it.unisa.ids.controller.ControllerAule.txtFiltroCodice</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Filtro per codice (RF9.1). </p>
+
+</div>
+</div>
+<a id="a2584b4d6e9d7bdfa94da31530080c4b8" name="a2584b4d6e9d7bdfa94da31530080c4b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2584b4d6e9d7bdfa94da31530080c4b8">&#9670;&#160;</a></span>txtFiltroEdificio</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TextField it.unisa.ids.controller.ControllerAule.txtFiltroEdificio</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Filtro per edificio (RF9.1). </p>
+
+</div>
+</div>
+<a id="ab94f71848964208a743c8c8a6e246c3b" name="ab94f71848964208a743c8c8a6e246c3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab94f71848964208a743c8c8a6e246c3b">&#9670;&#160;</a></span>txtFiltroNome</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TextField it.unisa.ids.controller.ControllerAule.txtFiltroNome</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Filtro per nome (RF9.1). </p>
+
+</div>
+</div>
+<a id="a60aea87b1aaeea998bfe6b89af6e82de" name="a60aea87b1aaeea998bfe6b89af6e82de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60aea87b1aaeea998bfe6b89af6e82de">&#9670;&#160;</a></span>txtNome</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TextField it.unisa.ids.controller.ControllerAule.txtNome</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Campo del nome nel riquadro "Dettagli Aula". </p>
+
+</div>
+</div>
+<a id="a94fa48e90e0acdd34032999aff5b3ccf" name="a94fa48e90e0acdd34032999aff5b3ccf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94fa48e90e0acdd34032999aff5b3ccf">&#9670;&#160;</a></span>txtOraFine</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TextField it.unisa.ids.controller.ControllerAule.txtOraFine</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Ora di fine della fascia oraria, nel formato HH:mm. </p>
+
+</div>
+</div>
+<a id="a68cee14f30ea06d65c25520fbdeea35e" name="a68cee14f30ea06d65c25520fbdeea35e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68cee14f30ea06d65c25520fbdeea35e">&#9670;&#160;</a></span>txtOraInizio</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TextField it.unisa.ids.controller.ControllerAule.txtOraInizio</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Ora di inizio della fascia oraria, nel formato HH:mm. </p>
+
+</div>
+</div>
+<a id="a866019e89fa4ca82da769bd3c4b0b7c3" name="a866019e89fa4ca82da769bd3c4b0b7c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a866019e89fa4ca82da769bd3c4b0b7c3">&#9670;&#160;</a></span>txtPiano</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TextField it.unisa.ids.controller.ControllerAule.txtPiano</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Campo del piano nel riquadro "Dettagli Aula". </p>
 
 </div>
 </div>

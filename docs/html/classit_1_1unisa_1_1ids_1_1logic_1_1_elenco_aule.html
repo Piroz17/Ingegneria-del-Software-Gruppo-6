@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Sistema di Prenotazione Aule
+   <div id="projectname">Sistema di Prenotazione Aule<span id="projectnumber">&#160;1.0</span>
    </div>
   </td>
  </tr>
@@ -140,6 +140,13 @@ Membri pubblici</h2></td></tr>
 Funzioni con visibilità di package</h2></td></tr>
 <tr class="memitem:ab33fc913c39df4d19a2aec372f4326c7" id="r_ab33fc913c39df4d19a2aec372f4326c7"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#ab33fc913c39df4d19a2aec372f4326c7">eliminaAula</a> (String codice)</td></tr>
 <tr class="memdesc:ab33fc913c39df4d19a2aec372f4326c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina l'aula associata al codice identificativo specificato.  <br /></td></tr>
+<tr class="memitem:a5129ec265bf8b029b2e8d90b56526830" id="r_a5129ec265bf8b029b2e8d90b56526830"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5129ec265bf8b029b2e8d90b56526830">trovaPerCodice</a> (String codice)</td></tr>
+<tr class="memdesc:a5129ec265bf8b029b2e8d90b56526830"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca l'aula con il codice indicato.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Membri privati</h2></td></tr>
+<tr class="memitem:ad17fb23df23132f49782e37b0add2c32" id="r_ad17fb23df23132f49782e37b0add2c32"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#ad17fb23df23132f49782e37b0add2c32">rispettaFiltro</a> (String valore, String filtro)</td></tr>
+<tr class="memdesc:ad17fb23df23132f49782e37b0add2c32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controlla se un valore dell'aula rispetta un filtro di testo.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Attributi privati</h2></td></tr>
@@ -200,7 +207,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Cerca le aule che soddisfano i criteri di filtro specificati. </p>
-<p>I risultati vengono restituiti ordinati in ordine alfabetico crescente per edificio e, a parità di edificio, per capienza crescente.</p>
+<p>I filtri si possono combinare: un'aula è restituita solo se li rispetta tutti. Codice, nome ed edificio devono coincidere esattamente con il testo indicato senza distinzione di maiuscole. Un filtro di testo <code>null</code> o vuoto e una capienza minima minore o uguale a 0 vengono ignorati.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">codice</td><td>Codice identificativo dell'aula da cercare. </td></tr>
@@ -210,7 +217,7 @@ Attributi privati</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>contiene solo le aule che rispettano i filtri indicati, ordinate per edificio e capienza (RF9.3)</dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>contiene solo le aule che rispettano i filtri indicati, ordinate per edificio e capienza (RF9.3), e non è modificabile.</dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>La lista delle aule corrispondenti ai criteri di ricerca, ordinata per edificio e capienza. </dd></dl>
 
 </div>
@@ -269,6 +276,7 @@ se restituisce false l'elenco è invariato.</dd></dl>
 </div><div class="memdoc">
 
 <p>Restituisce tutte le aule registrate nell'elenco. </p>
+<dl class="section post"><dt>Postcondizione</dt><dd>la lista non è modificabile. </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>La lista completa delle aule. </dd></dl>
 
 </div>
@@ -318,7 +326,9 @@ se restituisce false l'elenco è invariato.</dd></dl>
 
 <p>Restituisce un iteratore per scorrere le aule presenti nell'elenco. </p>
 <dl class="section return"><dt>Restituisce</dt><dd>Un <code>Iterator</code> sugli oggetti <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html" title="Aula">Aula</a> contenuti nella lista.</dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>si riescono a scorrere tutte le aule dell'elenco(facoltativo). </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>si riescono a scorrere tutte le aule dell'elenco. </dd>
+<dd>
+l'iteratore non permette di rimuovere aule (remove() lancia UnsupportedOperationException). </dd></dl>
 
 </div>
 </div>
@@ -359,6 +369,80 @@ se restituisce false l'elenco è invariato.</dd></dl>
 <dl class="section pre"><dt>Precondizione</dt><dd>nuovoNome non vuoto; nuovaCapienza &gt;0 </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>se ritorna true nome e/o capienza sono aggiornati, gli altri rimangono invariati (RF7.1)</dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se la modifica riesce, <code>false</code> se l'aula non esiste. </dd></dl>
+
+</div>
+</div>
+<a id="ad17fb23df23132f49782e37b0add2c32" name="ad17fb23df23132f49782e37b0add2c32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad17fb23df23132f49782e37b0add2c32">&#9670;&#160;</a></span>rispettaFiltro()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">boolean it.unisa.ids.logic.ElencoAule.rispettaFiltro </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>valore</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>filtro</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Controlla se un valore dell'aula rispetta un filtro di testo. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">valore</td><td>Il valore dell'aula (codice, nome o edificio). </td></tr>
+    <tr><td class="paramname">filtro</td><td>Il testo cercato; se <code>null</code> o vuoto il filtro è ignorato. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code>true</code> se il filtro è vuoto o se <code class="param">valore</code> coincide con <code class="param">filtro</code>, senza distinzione tra maiuscole e minuscole. </dd></dl>
+
+</div>
+</div>
+<a id="a5129ec265bf8b029b2e8d90b56526830" name="a5129ec265bf8b029b2e8d90b56526830"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5129ec265bf8b029b2e8d90b56526830">&#9670;&#160;</a></span>trovaPerCodice()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_aula.html">Aula</a> it.unisa.ids.logic.ElencoAule.trovaPerCodice </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>codice</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cerca l'aula con il codice indicato. </p>
+<p>Visibilità di package: la usa anche <a class="el" href="classit_1_1unisa_1_1ids_1_1logic_1_1_archivio.html" title="Punto di accesso unico ai dati del sistema: docenti, aule e prenotazioni.">Archivio</a> (rimuoviAula)</p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">codice</td><td>Il codice identificativo dell'aula da cercare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>L'aula con quel codice, oppure <code>null</code> se non è nell'elenco. </dd></dl>
 
 </div>
 </div>
