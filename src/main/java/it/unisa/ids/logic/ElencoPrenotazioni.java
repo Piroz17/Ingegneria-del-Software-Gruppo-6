@@ -293,9 +293,9 @@ public class ElencoPrenotazioni implements Serializable {
      */
     public boolean isAulaOccupata(Aula aula, LocalDateTime inizio, LocalDateTime fine) {
         
-        // Semplice ciclo for per la ricerca di conflitti elemento per elemento.
+        // L'aula è occupata se una sua prenotazione si sovrappone alla fascia indicata.
         for (Prenotazione p : this.prenotazioni) {
-            if (p.getAula().equals(aula) && p.getInizio().isBefore(fine) && p.getFine().isAfter(inizio)) {
+            if (p.getAula().equals(aula) && p.siSovrapponeOrario(inizio, fine)) {
                 return true;
             }
         }
