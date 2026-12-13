@@ -54,7 +54,7 @@ public class ControllerPrincipale {
         } catch(IOException e) {
             archivio = new Archivio();
             lblStato.setText("Stato: archivio vuoto (file non leggibile). ");
-            mostraErrore("Errore di caricamento", "Impossibile caricare l'archivio", e.getMessage());
+            Finestre.mostraErrore("Errore di caricamento", "Impossibile caricare l'archivio", e.getMessage());
         }
     }
     
@@ -73,7 +73,7 @@ public class ControllerPrincipale {
             stage.setTitle("Gestione Docenti");
             stage.getScene().setRoot(root);
         }catch(IOException e){
-            mostraErrore("Errore di apertura.", "Impossibile aprire la schermata dei docenti", e.getMessage());
+            Finestre.mostraErrore("Errore di apertura.", "Impossibile aprire la schermata dei docenti", e.getMessage());
         }
     }
     
@@ -92,7 +92,7 @@ public class ControllerPrincipale {
             stage.setTitle("Gestione Aule");
             stage.getScene().setRoot(root);
         } catch (IOException e) {
-            mostraErrore("Errore di apertura", "Impossibile aprire la schermata delle aule", e.getMessage());
+            Finestre.mostraErrore("Errore di apertura", "Impossibile aprire la schermata delle aule", e.getMessage());
         }
     }
     
@@ -111,7 +111,7 @@ public class ControllerPrincipale {
             stage.setTitle("Gestione Prenotazioni");
             stage.getScene().setRoot(root);
         } catch(IOException e) {
-            mostraErrore("Errore di apertura", "Impossibile aprire la schermata delle prenotazioni", e.getMessage());
+            Finestre.mostraErrore("Errore di apertura", "Impossibile aprire la schermata delle prenotazioni", e.getMessage());
         }
     }
     
@@ -131,18 +131,4 @@ public class ControllerPrincipale {
         return this.memoria;
     }
     
-    /**
-     * @brief Mostra una finestra di dialogo di errore (NF3).
-     * 
-     * @param titolo Il titolo della finestra.
-     * @param intestazione Il testo in grassetto in alto.
-     * @param messaggio Il dettaglio dell'errore.
-     */
-    private void mostraErrore(String titolo, String intestazione, String messaggio) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle(titolo);
-        alert.setHeaderText(intestazione);
-        alert.setContentText(messaggio);
-        alert.showAndWait();
-    }
 }

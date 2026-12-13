@@ -184,31 +184,31 @@ public class ControllerAule {
 
         // RF6.5: codice alfanumerico non vuoto
         if (!codice.matches("[A-Za-z0-9]+")) {
-            mostraErrore("Dati non validi", "Codice non valido", "Il codice deve contenere solo lettere e numeri.");
+            Finestre.mostraErrore("Dati non validi", "Codice non valido", "Il codice deve contenere solo lettere e numeri.");
             return;
         }
         if (nome.isEmpty()) {
-            mostraErrore("Dati non validi", "Nome mancante", "Inserisci il nome dell'aula.");
+            Finestre.mostraErrore("Dati non validi", "Nome mancante", "Inserisci il nome dell'aula.");
             return;
         }
         if (edificio.isEmpty()) {
-            mostraErrore("Dati non validi", "Edificio mancante", "Inserisci l'edificio dell'aula.");
+            Finestre.mostraErrore("Dati non validi", "Edificio mancante", "Inserisci l'edificio dell'aula.");
             return;
         }
         Integer piano = leggiIntero(txtPiano);
         if (piano == null) {
-            mostraErrore("Dati non validi", "Piano non valido", "Il piano deve essere un numero intero.");
+            Finestre.mostraErrore("Dati non validi", "Piano non valido", "Il piano deve essere un numero intero.");
             return;
         }
         Integer capienza = leggiIntero(txtCapienza);
         if (capienza == null || capienza <= 0) {
-            mostraErrore("Dati non validi", "Capienza non valida", "La capienza deve essere un numero maggiore di 0.");
+            Finestre.mostraErrore("Dati non validi", "Capienza non valida", "La capienza deve essere un numero maggiore di 0.");
             return;
         }
 
         Aula nuova = new Aula(codice, nome, edificio, piano, capienza);
         if (!archivio.getElencoAule().inserisciAula(nuova)) {
-            mostraErrore("Registrazione non riuscita", "Codice già registrato", "Esiste già un'aula con il codice " + codice + ".");
+            Finestre.mostraErrore("Registrazione non riuscita", "Codice già registrato", "Esiste già un'aula con il codice " + codice + ".");
             return;
         }
 
@@ -228,7 +228,7 @@ public class ControllerAule {
     public void salvaModifiche() {
         Aula selezionata = tblAule.getSelectionModel().getSelectedItem();
         if (selezionata == null) {
-            mostraErrore("Nessuna aula selezionata", "Seleziona un'aula", "Seleziona nella tabella l'aula da modificare.");
+            Finestre.mostraErrore("Nessuna aula selezionata", "Seleziona un'aula", "Seleziona nella tabella l'aula da modificare.");
             return;
         }
 
@@ -241,7 +241,7 @@ public class ControllerAule {
         if (!txtCapienza.getText().trim().isEmpty()) {
             Integer letta = leggiIntero(txtCapienza);
             if (letta == null || letta <= 0) {
-                mostraErrore("Dati non validi", "Capienza non valida", "La capienza deve essere un numero maggiore di 0.");
+                Finestre.mostraErrore("Dati non validi", "Capienza non valida", "La capienza deve essere un numero maggiore di 0.");
                 return;
             }
             capienza = letta;
@@ -265,7 +265,7 @@ public class ControllerAule {
     public void rimuoviAulaSelezionata() {
         Aula selezionata = tblAule.getSelectionModel().getSelectedItem();
         if (selezionata == null) {
-            mostraErrore("Nessuna aula selezionata", "Seleziona un'aula", "Seleziona nella tabella l'aula da rimuovere.");
+            Finestre.mostraErrore("Nessuna aula selezionata", "Seleziona un'aula", "Seleziona nella tabella l'aula da rimuovere.");
             return;
         }
 
@@ -298,7 +298,7 @@ public class ControllerAule {
         if (!txtFiltroCapienza.getText().trim().isEmpty()) {
             Integer letta = leggiIntero(txtFiltroCapienza);
             if (letta == null || letta < 0) {
-                mostraErrore("Filtro non valido", "Capienza non valida", "La capienza minima deve essere un numero.");
+                Finestre.mostraErrore("Filtro non valido", "Capienza non valida", "La capienza minima deve essere un numero.");
                 return;
             }
             capienzaMinima = letta;
@@ -325,25 +325,25 @@ public class ControllerAule {
      */
     public void cercaAuleLibere() {
         if (dpData.getValue() == null) {
-            mostraErrore("Dati non validi", "Data mancante", "Seleziona la data.");
+            Finestre.mostraErrore("Dati non validi", "Data mancante", "Seleziona la data.");
             return;
         }
         LocalTime oraInizio = leggiOra(txtOraInizio);
         LocalTime oraFine = leggiOra(txtOraFine);
         if (oraInizio == null || oraFine == null) {
-            mostraErrore("Dati non validi", "Orario non valido", "Inserisci ora di inizio e di fine nel formato HH:mm.");
+            Finestre.mostraErrore("Dati non validi", "Orario non valido", "Inserisci ora di inizio e di fine nel formato HH:mm.");
             return;
         }
         // UC-13 2A: la fine deve essere successiva all'inizio
         if (!oraFine.isAfter(oraInizio)) {
-            mostraErrore("Dati non validi", "Orario non valido", "L'ora di fine deve essere dopo quella di inizio.");
+            Finestre.mostraErrore("Dati non validi", "Orario non valido", "L'ora di fine deve essere dopo quella di inizio.");
             return;
         }
         int capienzaMinima = 0;
         if (!txtCapienzaMinima.getText().trim().isEmpty()) {
             Integer letta = leggiIntero(txtCapienzaMinima);
             if (letta == null || letta < 0) {
-                mostraErrore("Dati non validi", "Capienza non valida", "La capienza minima deve essere un numero.");
+                Finestre.mostraErrore("Dati non validi", "Capienza non valida", "La capienza minima deve essere un numero.");
                 return;
             }
             capienzaMinima = letta;
@@ -366,7 +366,7 @@ public class ControllerAule {
     public void prenotaAulaSelezionata() {
         Aula selezionata = tblAule.getSelectionModel().getSelectedItem();
         if (selezionata == null) {
-            mostraErrore("Nessuna aula selezionata", "Seleziona un'aula", "Seleziona nella tabella l'aula da prenotare.");
+            Finestre.mostraErrore("Nessuna aula selezionata", "Seleziona un'aula", "Seleziona nella tabella l'aula da prenotare.");
             return;
         }
         try {
@@ -380,7 +380,7 @@ public class ControllerAule {
             stage.setTitle("Gestione Prenotazioni");
             stage.getScene().setRoot(root);
         } catch (IOException e) {
-            mostraErrore("Errore di apertura", "Impossibile aprire la schermata delle prenotazioni", e.getMessage());
+            Finestre.mostraErrore("Errore di apertura", "Impossibile aprire la schermata delle prenotazioni", e.getMessage());
         }
     }
 
@@ -451,23 +451,8 @@ public class ControllerAule {
         try {
             memoria.salva(archivio);
         } catch (IOException e) {
-            mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
+            Finestre.mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
         }
-    }
-
-    /**
-     * @brief Mostra una finestra di dialogo di errore (IU2).
-     *
-     * @param titolo Il titolo della finestra.
-     * @param intestazione Il testo in grassetto in alto.
-     * @param messaggio Il dettaglio dell'errore.
-     */
-    private void mostraErrore(String titolo, String intestazione, String messaggio) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle(titolo);
-        alert.setHeaderText(intestazione);
-        alert.setContentText(messaggio);
-        alert.showAndWait();
     }
 
     /**

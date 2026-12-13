@@ -133,15 +133,15 @@ public class ControllerDocenti {
         String email = txtEmail.getText().trim();
 
         if (nome.isEmpty()) {
-            mostraErrore("Dati non validi", "Nome mancante", "Inserisci il nome del docente.");
+            Finestre.mostraErrore("Dati non validi", "Nome mancante", "Inserisci il nome del docente.");
             return;
         }
         if (cognome.isEmpty()) {
-            mostraErrore("Dati non validi", "Cognome mancante", "Inserisci il cognome del docente.");
+            Finestre.mostraErrore("Dati non validi", "Cognome mancante", "Inserisci il cognome del docente.");
             return;
         }
         if (email.isEmpty()) {
-            mostraErrore("Dati non validi", "Email mancante", "Inserisci l'email istituzionale del docente.");
+            Finestre.mostraErrore("Dati non validi", "Email mancante", "Inserisci l'email istituzionale del docente.");
             return;
         }
 
@@ -149,12 +149,12 @@ public class ControllerDocenti {
         try {
             nuovo = new Docente(email, nome, cognome);
         } catch (EmailNonValidaException e) {
-            mostraErrore("Dati non validi", "Email non valida", "L'email deve terminare con @unisa.it.");
+            Finestre.mostraErrore("Dati non validi", "Email non valida", "L'email deve terminare con @unisa.it.");
             return;
         }
 
         if (!archivio.getElencoDocenti().inserisciDocente(nuovo)) {
-            mostraErrore("Registrazione non riuscita", "Email già registrata", "Esiste già un docente con l'email " + email + ".");
+            Finestre.mostraErrore("Registrazione non riuscita", "Email già registrata", "Esiste già un docente con l'email " + email + ".");
             return;
         }
 
@@ -175,7 +175,7 @@ public class ControllerDocenti {
     public void salvaModifiche() {
         Docente selezionato = tblDocenti.getSelectionModel().getSelectedItem();
         if (selezionato == null) {
-            mostraErrore("Nessun docente selezionato", "Seleziona un docente", "Seleziona nella tabella il docente da modificare.");
+            Finestre.mostraErrore("Nessun docente selezionato", "Seleziona un docente", "Seleziona nella tabella il docente da modificare.");
             return;
         }
 
@@ -197,12 +197,12 @@ public class ControllerDocenti {
         try {
             modificato = archivio.getElencoDocenti().modificaDocente(selezionato.getEmail(), nome, cognome, email);
         } catch (EmailNonValidaException e) {
-            mostraErrore("Dati non validi", "Email non valida", "L'email deve terminare con @unisa.it.");
+            Finestre.mostraErrore("Dati non validi", "Email non valida", "L'email deve terminare con @unisa.it.");
             return;
         }
 
         if (!modificato) {
-            mostraErrore("Modifica non riuscita", "Email già usata", "L'email " + email + " appartiene a un altro docente.");
+            Finestre.mostraErrore("Modifica non riuscita", "Email già usata", "L'email " + email + " appartiene a un altro docente.");
             return;
         }
 
@@ -220,7 +220,7 @@ public class ControllerDocenti {
     public void rimuoviDocenteSelezionato() {
         Docente selezionato = tblDocenti.getSelectionModel().getSelectedItem();
         if (selezionato == null) {
-            mostraErrore("Nessun docente selezionato", "Seleziona un docente", "Seleziona nella tabella il docente da rimuovere.");
+            Finestre.mostraErrore("Nessun docente selezionato", "Seleziona un docente", "Seleziona nella tabella il docente da rimuovere.");
             return;
         }
 
@@ -300,23 +300,8 @@ public class ControllerDocenti {
         try {
             memoria.salva(archivio);
         } catch (IOException e) {
-            mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
+            Finestre.mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
         }
-    }
-
-    /**
-     * @brief Mostra una finestra di dialogo di errore (IU2).
-     *
-     * @param titolo Il titolo della finestra.
-     * @param intestazione Il testo in grassetto in alto.
-     * @param messaggio Il dettaglio dell'errore.
-     */
-    private void mostraErrore(String titolo, String intestazione, String messaggio) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle(titolo);
-        alert.setHeaderText(intestazione);
-        alert.setContentText(messaggio);
-        alert.showAndWait();
     }
 
     /**
