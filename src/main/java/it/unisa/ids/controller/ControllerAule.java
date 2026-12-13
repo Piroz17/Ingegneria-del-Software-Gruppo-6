@@ -209,10 +209,11 @@ public class ControllerAule {
             return;
         }
 
-        salvaArchivio();
         mostraTutteLeAule();
         pulisciCampi();
-        Finestre.mostraInfo("Aula registrata", "L'aula " + codice + " è stata registrata.");
+        if(Salvataggio.salvaArchivio(memoria, archivio)) {
+            Finestre.mostraInfo("Aula registrata", "L'aula " + codice + " è stata registrata.");
+        }       
     }
 
     /**
@@ -247,10 +248,11 @@ public class ControllerAule {
         // RF7.1: codice, edificio e piano non si modificano
         archivio.getElencoAule().modificaAula(selezionata.getCodice(), nome, capienza);
 
-        salvaArchivio();
         mostraTutteLeAule();
         pulisciCampi();
-        Finestre.mostraInfo("Aula modificata", "I dati dell'aula sono stati aggiornati.");
+        if(Salvataggio.salvaArchivio(memoria, archivio)) {
+            Finestre.mostraInfo("Modifiche salvate", "Le modifiche sono state salvate.");
+        }   
     }
 
     /**
@@ -272,10 +274,11 @@ public class ControllerAule {
         }
  
         archivio.rimuoviAula(selezionata.getCodice());
-        salvaArchivio();
         mostraTutteLeAule();
         pulisciCampi();
-        Finestre.mostraInfo("Aula rimossa", "L'aula e le sue prenotazioni sono state eliminate.");
+        if(Salvataggio.salvaArchivio(memoria, archivio)) {
+            Finestre.mostraInfo("Aula rimossa", "L'aula e le sue prenotazioni sono state eliminate.");
+        }   
     }
 
     /**
@@ -431,19 +434,6 @@ public class ControllerAule {
             return LocalTime.parse(campo.getText().trim());
         } catch (DateTimeParseException e) {
             return null;
-        }
-    }
-
-    /**
-     * @brief Salva l'archivio su file dopo un'operazione confermata (RF15.1).
-     *
-     * Se il salvataggio non riesce avvisa l'amministratore senza chiudere il programma (NF3).
-     */
-    private void salvaArchivio() {
-        try {
-            memoria.salva(archivio);
-        } catch (IOException e) {
-            Finestre.mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
         }
     }
 }

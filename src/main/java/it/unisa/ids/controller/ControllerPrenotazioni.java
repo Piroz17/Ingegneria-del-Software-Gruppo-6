@@ -9,7 +9,6 @@ import it.unisa.ids.logic.Aula;
 import it.unisa.ids.logic.Docente;
 import it.unisa.ids.logic.Memoria;
 import it.unisa.ids.logic.Prenotazione;
-import java.io.IOException;
 import java.util.List;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -291,7 +290,7 @@ public class ControllerPrenotazioni {
                 messaggio += d + "\n";
             }
             List<Aula> alternative = archivio.suggerisciAuleAlternative(p);
-            messaggio += "\nAule alternative libere il" + " " + p.getData().toString() + ":\n";
+            messaggio += "\n" + "Aule alternative libere il" + p.getData().toString() + ":\n";
             for(Aula a : alternative) {
                 messaggio += a + "\n";
             }
@@ -302,11 +301,8 @@ public class ControllerPrenotazioni {
             return;
         }
         
-        try {
-            memoria.salva(archivio);
+        if(Salvataggio.salvaArchivio(memoria, archivio)) {
             Finestre.mostraInfo("Prenotazione registrata", "La prenotazione è stata registrata.");
-        } catch(IOException e) {
-            Finestre.mostraErrore("Errore di Salvataggio", "Impossibile salvare l'archivio", e.getMessage());
         }
         
         aggiornaTabella();
@@ -408,12 +404,10 @@ public class ControllerPrenotazioni {
             return;
         }
 
-        try {
-            memoria.salva(archivio);
+        if(Salvataggio.salvaArchivio(memoria, archivio)) {
             Finestre.mostraInfo("Modifica Salvata", "La modifica è stata salvata");
-        } catch (IOException e) {
-            Finestre.mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
         }
+
         aggiornaTabella();
         pulisciCampi();
     }
@@ -445,16 +439,14 @@ public class ControllerPrenotazioni {
         
         archivio.getElencoPrenotazioni().eliminaPrenotazione(selezionata.getCodice(), eliminaSerie);
         
-        try {
-            memoria.salva(archivio);
-            if(eliminaSerie) { 
+        if(Salvataggio.salvaArchivio(memoria, archivio)) {
+           if(eliminaSerie) { 
                 Finestre.mostraInfo("Serie eliminata", "La prenotazione e le occorrenze future della serie sono state eliminate");
             } else {
                 Finestre.mostraInfo("Prenotazione eliminata", "La prenotazione è stata eliminata");
             }
-        } catch(IOException e) {
-            Finestre.mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
         }
+
         aggiornaTabella();
         pulisciCampi();
     }

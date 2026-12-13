@@ -8,7 +8,6 @@ import it.unisa.ids.logic.Archivio;
 import it.unisa.ids.logic.Memoria;
 import it.unisa.ids.logic.Docente;
 import it.unisa.ids.logic.EmailNonValidaException;
-import java.io.IOException;
 import java.util.List;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -155,10 +154,11 @@ public class ControllerDocenti {
             return;
         }
 
-        salvaArchivio();
         mostraTuttiIDocenti();
         pulisciCampi();
-        Finestre.mostraInfo("Docente registrato", cognome + " " + nome + " è stato registrato.");
+        if(Salvataggio.salvaArchivio(memoria, archivio)) {
+            Finestre.mostraInfo("Docente registrato", "Il docente " + nome + " " + cognome + " è stato registrato.");
+        }   
     }
 
     /**
@@ -203,10 +203,11 @@ public class ControllerDocenti {
             return;
         }
 
-        salvaArchivio();
         mostraTuttiIDocenti();
         pulisciCampi();
-        Finestre.mostraInfo("Docente modificato", "I dati del docente sono stati aggiornati.");
+        if(Salvataggio.salvaArchivio(memoria, archivio)) {
+            Finestre.mostraInfo("Docente modificato", "I dati del docente sono stati aggiornati.");
+        }   
     }
 
     /**
@@ -227,10 +228,11 @@ public class ControllerDocenti {
         }
 
         archivio.rimuoviDocente(selezionato.getEmail());
-        salvaArchivio();
         mostraTuttiIDocenti();
         pulisciCampi();
-        Finestre.mostraInfo("Docente rimosso", "Il docente e le sue prenotazioni sono stati eliminati.");
+        if(Salvataggio.salvaArchivio(memoria, archivio)) {
+            Finestre.mostraInfo("Docente rimosso", "Il docente e le sue prenotazioni sono stati eliminati.");
+        }
     }
 
     /**
@@ -281,18 +283,5 @@ public class ControllerDocenti {
         // equals confronta solo l'identificativo: senza refresh la tabella non ridisegna
         // le righe di un oggetto modificato (stesso codice/email, nome diverso)
         tblDocenti.refresh();
-    }
-
-    /**
-     * @brief Salva l'archivio su file dopo un'operazione confermata (RF15.1).
-     *
-     * Se il salvataggio non riesce avvisa l'amministratore senza chiudere il programma (NF3).
-     */
-    private void salvaArchivio() {
-        try {
-            memoria.salva(archivio);
-        } catch (IOException e) {
-            Finestre.mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
-        }
     }
 }
