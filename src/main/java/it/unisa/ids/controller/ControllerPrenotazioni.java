@@ -240,8 +240,8 @@ public class ControllerPrenotazioni {
             return;
         }
         
-        LocalTime oraInizio = leggiOra(txtOraInizio);
-        LocalTime oraFine = leggiOra(txtOraFine);
+        LocalTime oraInizio = LettoreCampi.leggiOra(txtOraInizio);
+        LocalTime oraFine = LettoreCampi.leggiOra(txtOraFine);
         
         if(oraInizio == null) {
             Finestre.mostraErrore("Dati non validi", "Ora di inizio non valida", "Ora non valida, usa il formato HH:mm");
@@ -355,7 +355,7 @@ public class ControllerPrenotazioni {
         if(txtOraInizio.getText().trim().isEmpty()) {
             oraInizio = selezionata.getOraInizio();
         } else {
-            oraInizio = leggiOra(txtOraInizio);
+            oraInizio = LettoreCampi.leggiOra(txtOraInizio);
             if(oraInizio == null) {
                 Finestre.mostraErrore("Dati non validi", "Ora di inizio non valida", "Usa il formato HH:mm oppure lascia il campo vuoto");
                 return;
@@ -366,7 +366,7 @@ public class ControllerPrenotazioni {
         if(txtOraFine.getText().trim().isEmpty()) {
             oraFine = selezionata.getOraFine();
         } else {
-            oraFine = leggiOra(txtOraFine);
+            oraFine = LettoreCampi.leggiOra(txtOraFine);
             if(oraFine == null) {
                 Finestre.mostraErrore("Dati non validi", "Ora di fine non valida", "Usa il formato HH:mm oppure lascia il campo vuoto");
                 return;
@@ -519,37 +519,5 @@ public class ControllerPrenotazioni {
         List<Prenotazione> prenotazioni = archivio.getElencoPrenotazioni().getPrenotazioniNonDecorse(cmbFiltroAula.getValue(), cmbFiltroDocente.getValue());
         ObservableList<Prenotazione> prenotazioniOsservabili = FXCollections.observableArrayList(prenotazioni);        
         tblPrenotazioni.setItems(prenotazioniOsservabili);
-    }
-    
-    /**
-     * @brief Converte il testo scritto dall'utente, per esempio "09:30" (HH:mm),
-     * in un LocalTime. Se il testo non è valido restituisce null.
-     * 
-     * @param campo Il campo di testo che contiene l'ora nel formato HH:mm.
-     * @return Un LocalTime oppure un null se il testo non è valido.
-     */
-    private LocalTime leggiOra(TextField campo) {
-        String testo = campo.getText();
-        
-        if(testo.length() != 5) {
-            return null;
-        }
-        
-        if(testo.charAt(2) != ':') {
-            return null;
-        }
-        
-        try {
-            int ore = Integer.parseInt(testo.substring(0,2));
-            int minuti = Integer.parseInt(testo.substring(3, 5));
-
-            if(!(ore >= 0 && ore <=23) || !(minuti >= 0 && minuti <=59)) {
-                return null;
-            }
-            
-            return LocalTime.of(ore, minuti);
-        } catch(NumberFormatException e) {
-            return null;
-        }
     }
 }
