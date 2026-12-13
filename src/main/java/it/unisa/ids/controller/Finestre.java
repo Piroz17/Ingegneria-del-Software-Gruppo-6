@@ -25,4 +25,18 @@ public class Finestre {
         alert.setContentText(messaggio);
         alert.showAndWait();
     }
+    
+   /**
+     * @brief Mostra una finestra di dialogo informativa, ad esempio con l'esito di un'operazione (IU4, IU5). 
+     * 
+     * @param titolo Il titolo della finestra.
+     * @param messaggio Il dettaglio dell'info.
+     */
+    static void mostraInfo(String titolo, String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
+    }
 }

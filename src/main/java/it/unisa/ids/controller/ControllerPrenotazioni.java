@@ -306,7 +306,7 @@ public class ControllerPrenotazioni {
         
         try {
             memoria.salva(archivio);
-            mostraInfo("Prenotazione registrata", "La prenotazione è stata registrata.");
+            Finestre.mostraInfo("Prenotazione registrata", "La prenotazione è stata registrata.");
         } catch(IOException e) {
             Finestre.mostraErrore("Errore di Salvataggio", "Impossibile salvare l'archivio", e.getMessage());
         }
@@ -412,7 +412,7 @@ public class ControllerPrenotazioni {
 
         try {
             memoria.salva(archivio);
-            mostraInfo("Modifica Salvata", "La modifica è stata salvata");
+            Finestre.mostraInfo("Modifica Salvata", "La modifica è stata salvata");
         } catch (IOException e) {
             Finestre.mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
         }
@@ -450,9 +450,9 @@ public class ControllerPrenotazioni {
         try {
             memoria.salva(archivio);
             if(eliminaSerie) { 
-                mostraInfo("Serie eliminata", "La prenotazione e le occorrenze future della serie sono state eliminate");
+                Finestre.mostraInfo("Serie eliminata", "La prenotazione e le occorrenze future della serie sono state eliminate");
             } else {
-                mostraInfo("Prenotazione eliminata", "La prenotazione è stata eliminata");
+                Finestre.mostraInfo("Prenotazione eliminata", "La prenotazione è stata eliminata");
             }
         } catch(IOException e) {
             Finestre.mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
@@ -529,20 +529,6 @@ public class ControllerPrenotazioni {
         List<Prenotazione> prenotazioni = archivio.getElencoPrenotazioni().getPrenotazioniNonDecorse(cmbFiltroAula.getValue(), cmbFiltroDocente.getValue());
         ObservableList<Prenotazione> prenotazioniOsservabili = FXCollections.observableArrayList(prenotazioni);        
         tblPrenotazioni.setItems(prenotazioniOsservabili);
-    }
-    
-    /**
-     * @brief Mostra una finestra di dialogo informativa, ad esempio con l'esito di un'operazione (IU4, IU5). 
-     * 
-     * @param titolo Il titolo della finestra.
-     * @param messaggio Il dettaglio dell'info.
-     */
-    private void mostraInfo(String titolo, String messaggio) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(titolo);
-        alert.setHeaderText(null);
-        alert.setContentText(messaggio);
-        alert.showAndWait();
     }
     
     /**

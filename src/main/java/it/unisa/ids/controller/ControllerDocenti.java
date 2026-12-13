@@ -161,7 +161,7 @@ public class ControllerDocenti {
         salvaArchivio();
         mostraTuttiIDocenti();
         pulisciCampi();
-        mostraInfo("Docente registrato", cognome + " " + nome + " è stato registrato.");
+        Finestre.mostraInfo("Docente registrato", cognome + " " + nome + " è stato registrato.");
     }
 
     /**
@@ -209,7 +209,7 @@ public class ControllerDocenti {
         salvaArchivio();
         mostraTuttiIDocenti();
         pulisciCampi();
-        mostraInfo("Docente modificato", "I dati del docente sono stati aggiornati.");
+        Finestre.mostraInfo("Docente modificato", "I dati del docente sono stati aggiornati.");
     }
 
     /**
@@ -238,7 +238,7 @@ public class ControllerDocenti {
         salvaArchivio();
         mostraTuttiIDocenti();
         pulisciCampi();
-        mostraInfo("Docente rimosso", "Il docente e le sue prenotazioni sono stati eliminati.");
+        Finestre.mostraInfo("Docente rimosso", "Il docente e le sue prenotazioni sono stati eliminati.");
     }
 
     /**
@@ -302,19 +302,5 @@ public class ControllerDocenti {
         } catch (IOException e) {
             Finestre.mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
         }
-    }
-
-    /**
-     * @brief Mostra una finestra di dialogo con l'esito di un'operazione (IU5).
-     *
-     * @param titolo Il titolo della finestra.
-     * @param messaggio Il testo dell'esito.
-     */
-    private void mostraInfo(String titolo, String messaggio) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(titolo);
-        alert.setHeaderText(null);
-        alert.setContentText(messaggio);
-        alert.showAndWait();
     }
 }

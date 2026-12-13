@@ -215,7 +215,7 @@ public class ControllerAule {
         salvaArchivio();
         mostraTutteLeAule();
         pulisciCampi();
-        mostraInfo("Aula registrata", "L'aula " + codice + " è stata registrata.");
+        Finestre.mostraInfo("Aula registrata", "L'aula " + codice + " è stata registrata.");
     }
 
     /**
@@ -253,7 +253,7 @@ public class ControllerAule {
         salvaArchivio();
         mostraTutteLeAule();
         pulisciCampi();
-        mostraInfo("Aula modificata", "I dati dell'aula sono stati aggiornati.");
+        Finestre.mostraInfo("Aula modificata", "I dati dell'aula sono stati aggiornati.");
     }
 
     /**
@@ -283,7 +283,7 @@ public class ControllerAule {
         salvaArchivio();
         mostraTutteLeAule();
         pulisciCampi();
-        mostraInfo("Aula rimossa", "L'aula e le sue prenotazioni sono state eliminate.");
+        Finestre.mostraInfo("Aula rimossa", "L'aula e le sue prenotazioni sono state eliminate.");
     }
 
     /**
@@ -356,7 +356,7 @@ public class ControllerAule {
 
         // IU4: messaggio informativo se non ci sono aule libere
         if (libere.isEmpty()) {
-            mostraInfo("Nessuna aula disponibile", "Non ci sono aule libere nella fascia oraria indicata.");
+            Finestre.mostraInfo("Nessuna aula disponibile", "Non ci sono aule libere nella fascia oraria indicata.");
         }
     }
 
@@ -453,19 +453,5 @@ public class ControllerAule {
         } catch (IOException e) {
             Finestre.mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
         }
-    }
-
-    /**
-     * @brief Mostra una finestra di dialogo con l'esito di un'operazione (IU5).
-     *
-     * @param titolo Il titolo della finestra.
-     * @param messaggio Il testo dell'esito.
-     */
-    private void mostraInfo(String titolo, String messaggio) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(titolo);
-        alert.setHeaderText(null);
-        alert.setContentText(messaggio);
-        alert.showAndWait();
     }
 }

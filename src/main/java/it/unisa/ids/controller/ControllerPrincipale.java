@@ -8,7 +8,6 @@ import it.unisa.ids.logic.Archivio;
 import it.unisa.ids.logic.Memoria;
 import java.io.IOException;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
