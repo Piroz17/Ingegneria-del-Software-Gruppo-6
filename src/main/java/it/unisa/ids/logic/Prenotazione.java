@@ -5,8 +5,8 @@
 package it.unisa.ids.logic;
 
 import java.io.Serializable;
-import java.time.LocalDateTime;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.UUID;
 
@@ -169,6 +169,25 @@ public class Prenotazione implements Serializable {
     }
 
     /**
+     * @brief Verifica se la fascia oraria di questa prenotazione si sovrappone a una fascia data.
+     *
+     * Le due fasce si sovrappongono, anche solo in parte, se ciascuna inizia prima
+     * che l'altra finisca. Due fasce consecutive non si sovrappongono. 
+     * È il controllo comune usato da @ref siSovrappone e da
+     * @ref ElencoPrenotazioni::isAulaOccupata.
+     *
+     * @param inizio Data e ora di inizio della fascia da confrontare.
+     * @param fine   Data e ora di fine della fascia da confrontare.
+     * @return true se le due fasce si sovrappongono, false altrimenti.
+     *
+     * @pre inizio != null, fine != null, inizio è prima di fine.
+     * @post restituisce true se e solo se this.inizio è prima di fine e this.fine è dopo inizio.
+     */
+    public boolean siSovrapponeOrario(LocalDateTime inizio, LocalDateTime fine) {
+        return this.inizio.isBefore(fine) && this.fine.isAfter(inizio);
+    }
+
+    /**
      * @brief Verifica se questa prenotazione è in conflitto con un'altra.
      *
      * Due prenotazioni sono in conflitto se le loro fasce orarie si sovrappongono
@@ -183,7 +202,7 @@ public class Prenotazione implements Serializable {
      * @post e hanno la stessa aula o responsabile.
      */
     public boolean siSovrappone(Prenotazione p) {
-        boolean sovrappostoOrario = this.inizio.isBefore(p.getFine()) && this.fine.isAfter(p.getInizio()); // Controllo fascia oraria
+        boolean sovrappostoOrario = siSovrapponeOrario(p.getInizio(), p.getFine()); // Controllo fascia oraria
         boolean sovrappostoDocente = p.getResponsabile().equals(this.responsabile); // Controllo docente
         boolean sovrappostoAula = p.getAula().equals(this.aula); // Controllo aula
         
