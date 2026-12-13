@@ -219,27 +219,27 @@ public class ControllerPrenotazioni {
      */
     public void confermaPrenotazione() {
         if(cmbAula.getValue() == null) {
-            mostraErrore("Dati non validi", "Aula mancante", "Seleziona un'aula");
+            Finestre.mostraErrore("Dati non validi", "Aula mancante", "Seleziona un'aula");
             return;
         }
         
         if(cmbDocente.getValue() == null) {
-            mostraErrore("Dati non validi", "Docente mancante", "Seleziona un docente");
+            Finestre.mostraErrore("Dati non validi", "Docente mancante", "Seleziona un docente");
             return;
         }
         
         if(txtTipo.getText().trim().isEmpty()) {
-            mostraErrore("Dati non validi", "Attività mancante", "Inserisci il tipo di attività");
+            Finestre.mostraErrore("Dati non validi", "Attività mancante", "Inserisci il tipo di attività");
             return;
         }
         
         if(txtDenominazione.getText().trim().isEmpty()) {
-            mostraErrore("Dati non validi", "Denominazione mancante", "Inserisci la denominazione");
+            Finestre.mostraErrore("Dati non validi", "Denominazione mancante", "Inserisci la denominazione");
             return;
         }
         
         if(dpData.getValue() == null) {
-            mostraErrore("Dati non validi", "Data mancante", "Seleziona una data");
+            Finestre.mostraErrore("Dati non validi", "Data mancante", "Seleziona una data");
             return;
         }
         
@@ -247,23 +247,23 @@ public class ControllerPrenotazioni {
         LocalTime oraFine = leggiOra(txtOraFine);
         
         if(oraInizio == null) {
-            mostraErrore("Dati non validi", "Ora di inizio non valida", "Ora non valida, usa il formato HH:mm");
+            Finestre.mostraErrore("Dati non validi", "Ora di inizio non valida", "Ora non valida, usa il formato HH:mm");
             return;
         }
         
         if(oraFine == null) {
-            mostraErrore("Dati non validi", "Ora di fine non valida", "Ora non valida, usa il formato HH:mm");
+            Finestre.mostraErrore("Dati non validi", "Ora di fine non valida", "Ora non valida, usa il formato HH:mm");
             return;
         }
         
         if(!(oraFine.isAfter(oraInizio))) {
-            mostraErrore("Dati non validi", "Orario di fine non valido", "L'ora di fine deve essere dopo quella di inizio");
+            Finestre.mostraErrore("Dati non validi", "Orario di fine non valido", "L'ora di fine deve essere dopo quella di inizio");
             return;
         }
         
         if(chkRicorrente.isSelected()) {
             if(dpFineRicorrenza.getValue() == null || dpFineRicorrenza.getValue().isBefore(dpData.getValue())) {
-                mostraErrore("Dati non validi", "Data di ricorrenza non valida", "Seleziona una data di ricorrenza corretta");   
+                Finestre.mostraErrore("Dati non validi", "Data di ricorrenza non valida", "Seleziona una data di ricorrenza corretta");   
             return;
             }
         }
@@ -272,7 +272,7 @@ public class ControllerPrenotazioni {
         LocalDateTime fine = LocalDateTime.of(dpData.getValue(), oraFine);
         
         if(inizio.isBefore(LocalDateTime.now())) {
-            mostraErrore("Dati non validi", "Inizio nel passato", "La data e l'ora di inizio non possono essere già passate");
+            Finestre.mostraErrore("Dati non validi", "Inizio nel passato", "La data e l'ora di inizio non possono essere già passate");
             return;
         }
         
@@ -300,7 +300,7 @@ public class ControllerPrenotazioni {
             if(alternative.isEmpty()) {
                 messaggio += "Nessuna aula alternativa disponibile.";  
             }
-            mostraErrore("Conflitto", "La prenotazione non è stata registrata", messaggio);
+            Finestre.mostraErrore("Conflitto", "La prenotazione non è stata registrata", messaggio);
             return;
         }
         
@@ -308,7 +308,7 @@ public class ControllerPrenotazioni {
             memoria.salva(archivio);
             mostraInfo("Prenotazione registrata", "La prenotazione è stata registrata.");
         } catch(IOException e) {
-            mostraErrore("Errore di Salvataggio", "Impossibile salvare l'archivio", e.getMessage());
+            Finestre.mostraErrore("Errore di Salvataggio", "Impossibile salvare l'archivio", e.getMessage());
         }
         
         aggiornaTabella();
@@ -328,7 +328,7 @@ public class ControllerPrenotazioni {
     public void salvaModifica() {
         Prenotazione selezionata = tblPrenotazioni.getSelectionModel().getSelectedItem();
         if(selezionata == null) {
-            mostraErrore("Selezione mancante", "Riga non selezionata", "Seleziona dalla tabella una prenotazione da modificare");
+            Finestre.mostraErrore("Selezione mancante", "Riga non selezionata", "Seleziona dalla tabella una prenotazione da modificare");
             return;
         }
         
@@ -363,7 +363,7 @@ public class ControllerPrenotazioni {
         } else {
             oraInizio = leggiOra(txtOraInizio);
             if(oraInizio == null) {
-                mostraErrore("Dati non validi", "Ora di inizio non valida", "Usa il formato HH:mm oppure lascia il campo vuoto");
+                Finestre.mostraErrore("Dati non validi", "Ora di inizio non valida", "Usa il formato HH:mm oppure lascia il campo vuoto");
                 return;
             }
         }
@@ -374,12 +374,12 @@ public class ControllerPrenotazioni {
         } else {
             oraFine = leggiOra(txtOraFine);
             if(oraFine == null) {
-                mostraErrore("Dati non validi", "Ora di fine non valida", "Usa il formato HH:mm oppure lascia il campo vuoto");
+                Finestre.mostraErrore("Dati non validi", "Ora di fine non valida", "Usa il formato HH:mm oppure lascia il campo vuoto");
                 return;
             }
         }
         if(!(oraFine.isAfter(oraInizio))) {
-            mostraErrore("Dati non validi", "Orario di fine non valido", "L'ora di fine deve essere dopo quella di inizio");
+            Finestre.mostraErrore("Dati non validi", "Orario di fine non valido", "L'ora di fine deve essere dopo quella di inizio");
             return;
         }
         
@@ -390,7 +390,7 @@ public class ControllerPrenotazioni {
         boolean inizioPassato = inizio.isBefore(LocalDateTime.now());
         
         if(inizioCambiato && inizioPassato) {
-            mostraErrore("Dati non validi", "Inizio nel passato", "La data e l'ora di inizio non possono essere già passate");
+            Finestre.mostraErrore("Dati non validi", "Inizio nel passato", "La data e l'ora di inizio non possono essere già passate");
             return;
         }
         
@@ -406,7 +406,7 @@ public class ControllerPrenotazioni {
             for (LocalDate d : conflitti) {
                 messaggio += d + "\n";
             }
-            mostraErrore("Conflitto", "La modifica non è stata salvata", messaggio);
+            Finestre.mostraErrore("Conflitto", "La modifica non è stata salvata", messaggio);
             return;
         }
 
@@ -414,7 +414,7 @@ public class ControllerPrenotazioni {
             memoria.salva(archivio);
             mostraInfo("Modifica Salvata", "La modifica è stata salvata");
         } catch (IOException e) {
-            mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
+            Finestre.mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
         }
         aggiornaTabella();
         pulisciCampi();
@@ -431,7 +431,7 @@ public class ControllerPrenotazioni {
         Prenotazione selezionata = tblPrenotazioni.getSelectionModel().getSelectedItem();
         
         if(selezionata == null) {
-            mostraErrore("Selezione mancante", "Riga non selezionata", "Seleziona una prenotazione dalla tabella");
+            Finestre.mostraErrore("Selezione mancante", "Riga non selezionata", "Seleziona una prenotazione dalla tabella");
             return;
         }
       
@@ -455,7 +455,7 @@ public class ControllerPrenotazioni {
                 mostraInfo("Prenotazione eliminata", "La prenotazione è stata eliminata");
             }
         } catch(IOException e) {
-            mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
+            Finestre.mostraErrore("Errore di salvataggio", "Impossibile salvare l'archivio", e.getMessage());
         }
         aggiornaTabella();
         pulisciCampi();
@@ -529,21 +529,6 @@ public class ControllerPrenotazioni {
         List<Prenotazione> prenotazioni = archivio.getElencoPrenotazioni().getPrenotazioniNonDecorse(cmbFiltroAula.getValue(), cmbFiltroDocente.getValue());
         ObservableList<Prenotazione> prenotazioniOsservabili = FXCollections.observableArrayList(prenotazioni);        
         tblPrenotazioni.setItems(prenotazioniOsservabili);
-    }
-    
-    /**
-     * @brief Mostra una finestra di dialogo di errore (NF3).
-     * 
-     * @param titolo Il titolo della finestra.
-     * @param intestazione Il testo in grassetto in alto.
-     * @param messaggio Il dettaglio dell'errore.
-     */
-    private void mostraErrore(String titolo, String intestazione, String messaggio) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle(titolo);
-        alert.setHeaderText(intestazione);
-        alert.setContentText(messaggio);
-        alert.showAndWait();
     }
     
     /**
