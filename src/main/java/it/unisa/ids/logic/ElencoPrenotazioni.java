@@ -182,14 +182,15 @@ public class ElencoPrenotazioni implements Serializable {
                     conflitto = true;
                     break;
                 }
-            }
             
-            // Controllo delle prenotazioni generate dalla modifica
-            if (!conflitto) {
-                for (int j = 0; j < nuovo.size(); j++) {
-                    if (i != j && nuovo.get(j).siSovrappone(c)) {
-                        conflitto = true;
-                        break;
+            
+                // Controllo delle prenotazioni generate dalla modifica
+                if (!conflitto) {
+                    for (Prenotazione altro : nuovo) {
+                        if (altro != c && altro.siSovrappone(c)) {
+                            conflitto = true;
+                            break;
+                        }
                     }
                 }
             }
